@@ -7529,6 +7529,84 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "model": "gemini-2.5-flash (legacy key, live search)",
+      "items": [
+        {
+          "title": "Super Bowl LXI to Play Live in IMAX Theaters",
+          "category": "film",
+          "summary": "For the first time ever, Super Bowl LXI will be screened live in IMAX theaters on February 14, 2027. This is a chance to experience the biggest game of the year on the biggest screen. Tickets are expected to go on sale in January 2027.",
+          "url": "https://www.google.com/search?q=Super+Bowl+LXI+to+Play+Live+in+IMAX+Theaters",
+          "date_info": "February 14, 2027 (Tickets expected Jan 2027)",
+          "urgency": "heads-up",
+          "link_status": "search"
+        },
+        {
+          "title": "Win a Rare £750,000 Ford GT Supercar",
+          "category": "other",
+          "summary": "A rare £750,000 Ford GT supercar is part of a giveaway event. While the main event in Manchester on Nov 27-28 has passed, the online prize draw for the car itself runs until December 12, offering a chance to win a high-value item for a low-effort entry.",
+          "url": "https://www.google.com/search?q=Win+a+Rare+%C2%A3750%2C000+Ford+GT+Supercar",
+          "date_info": "Online draw closes December 12, 9pm",
+          "urgency": "act-fast",
+          "link_status": "search"
+        },
+        {
+          "title": "UGREEN Liquid-Cooled Magnetic Power Bank Launches",
+          "category": "product",
+          "summary": "UGREEN has launched the MagFlow Pro, a 10,000 mAh liquid-cooled magnetic power bank with 45W charging. This innovative gadget features a visible flowing coolant system to keep your device cool during high-speed wireless charging.",
+          "url": "https://www.google.com/search?q=UGREEN+Liquid-Cooled+Magnetic+Power+Bank+Launches",
+          "date_info": "Available now",
+          "urgency": "heads-up",
+          "link_status": "search"
+        },
+        {
+          "title": "Aldi's Black Friday Premium LED Face/Neck Mask for £39.99 (Save £260)",
+          "category": "product",
+          "summary": "Aldi is offering a Premium LED Face/Neck Mask as part of its Black Friday Specialbuys for £39.99, a significant saving of £260 compared to branded alternatives like the CurrentBody LED Blue Light Therapy Face Mask. This smart-home beauty tech is available in stores, but act fast as Specialbuys are limited.",
+          "url": "https://www.google.com/search?q=Aldi%27s+Black+Friday+Premium+LED+Face%2FNeck+Mask+for+%C2%A339.99+%28Save+%C2%A3260%29",
+          "date_info": "Available in stores from November 26 (limited stock)",
+          "urgency": "act-fast",
+          "link_status": "search"
+        },
+        {
+          "title": "Radio Ga Ga: AI Audio Device with Analog Dials and E-Ink Display",
+          "category": "product",
+          "summary": "A new device called Radio Ga Ga reimagines AI audio with a tactile interface, replacing smartphone screens with analog dials and an e-ink display. Designed for living rooms, it offers real-time audio channels and aims to be a shared domestic appliance.",
+          "url": "https://www.designboom.com/technology/radio-ga-ga-smartphone-screens-analog-dials-e-ink-display-ai-audio/",
+          "date_info": "Recently announced",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "COMME des GARÇONS x Marimekko Capsule Collection of Bags",
+          "category": "drop",
+          "summary": "COMME des GARÇONS has collaborated with Finnish design house Marimekko on a capsule collection of everyday bags, featuring four distinctive Finnish prints. This limited-edition designer collaboration offers unique and stylish accessories.",
+          "url": "https://hypebeast.com/2026/11/comme-des-garcons-marimekko-tote-bag-collaboration-collection-release-info",
+          "date_info": "Recently released",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "V.A. x WILD THINGS Military-Inspired Streetwear Drop",
+          "category": "drop",
+          "summary": "V.A. and WILD THINGS have teamed up for a collaboration that updates three military-inspired classic pieces in an urban black aesthetic. This limited-edition streetwear drop is perfect for those seeking unique and functional designs.",
+          "url": "https://hypebeast.com/2026/11/v-a-x-wild-things-collaboration-black-eddition-info",
+          "date_info": "Recently released",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Backstreet Boys Announce Four-Night London O2 Residency in June 2027",
+          "category": "event",
+          "summary": "The Backstreet Boys are bringing their 'Into the Millennium - Homecoming: Live in London' show to The O2 Arena for four nights in June 2027. General sale for tickets begins on Friday, December 4, 2026, at midday, with presales starting December 1.",
+          "url": "https://www.google.com/search?q=Backstreet+Boys+Announce+Four-Night+London+O2+Residency+in+June+2027",
+          "date_info": "General tickets on sale Fri 4 Dec 2026, 12pm UK (Presales from Tue 1 Dec)",
+          "urgency": "this-week",
+          "link_status": "search"
+        }
+      ]
     }
   ]
 }
