@@ -7607,6 +7607,75 @@
           "link_status": "search"
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "model": "gemini-2.5-flash (legacy key, live search)",
+      "items": [
+        {
+          "title": "A.P.C. x Gregory \"Urban Hiking\" Bag Collaboration Drops Soon",
+          "category": "drop",
+          "summary": "The second 'Urban Hiking' collection from A.P.C. and Gregory features sleek, monochrome black nylon and denim bags. Pre-orders are currently open, with official releases on December 11 (A.P.C.) and December 18 (Gregory), offering a blend of minimalist design and utilitarian style for urban explorers.",
+          "url": "https://hypebeast.com/2026/11/apc-gregory-urban-hiking-collab-release-info",
+          "date_info": "Pre-orders open now; drops Dec 11 (A.P.C.) / Dec 18 (Gregory)",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Elephant Exchange Food Hall Now Open in Elephant and Castle",
+          "category": "food",
+          "summary": "A new food hall, The Elephant Exchange, has opened very close to you in Elephant and Castle, featuring 14 independent kitchens offering diverse cuisines like Japanese, Nepalese, and Peruvian, plus a self-pour wine bar. It's a great spot to explore new food experiences locally.",
+          "url": "https://www.theupcoming.co.uk/2026/11/03/elephant-exchange-food-hall-names-14-independent-traders-ahead-of-12-november-opening-in-elephant-and-castle/",
+          "date_info": "Opened Nov 12",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "One-Day London Christmas Markets for Unique Finds",
+          "category": "event",
+          "summary": "Discover unique gifts and festive treats at several upcoming one-day London Christmas markets. Don't miss the Evening of Cheese at Borough Market on December 9, or the DIY Christmas Art Market and Christmas Independent Ceramics Market in Peckham on December 12 and 13 respectively.",
+          "url": "https://www.timeout.com/london/news/one-day-christmas-markets-full-list-2026-112726",
+          "date_info": "Dec 6, Dec 9, Dec 12, Dec 13",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "ReMarkable Paper Pro: Digital Notebook with Color Ink",
+          "category": "product",
+          "summary": "The ReMarkable Paper Pro is a genuinely clever e-ink digital notebook that offers a paper-like writing experience with a real pen, now featuring color ink. It's perfect for notes and reading, even in bright sunlight.",
+          "url": "https://www.google.com/search?q=ReMarkable+Paper+Pro%3A+Digital+Notebook+with+Color+Ink",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "search"
+        },
+        {
+          "title": "SwitchBot Hub 2: Affordable Smart Home Automation",
+          "category": "product",
+          "summary": "Make your home smarter with the SwitchBot Hub 2, an affordable gadget that acts as a universal remote for old appliances, connecting them to Wi-Fi for phone or voice control. It's a clever way to automate your home for around $60.",
+          "url": "https://www.google.com/search?q=SwitchBot+Hub+2%3A+Affordable+Smart+Home+Automation",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "search"
+        },
+        {
+          "title": "Last Chance for IHG & Hilton Debit Card Sign-up Bonuses",
+          "category": "free sign-up stuff",
+          "summary": "Act fast to grab valuable hotel points with these debit card sign-up offers. Get 30,000 IHG One Rewards points with the IHG x Revolut Elite Debit Card (offer ends Dec 3) or 50,000 Hilton Honors points with the Hilton Honors Plus Debit Card (offer ends Dec 14).",
+          "url": "https://www.google.com/search?q=Last+Chance+for+IHG+%26+Hilton+Debit+Card+Sign-up+Bonuses",
+          "date_info": "IHG offer ends Dec 3; Hilton offer ends Dec 14",
+          "urgency": "act-fast",
+          "link_status": "search"
+        },
+        {
+          "title": "London Football Matches Throughout December",
+          "category": "football",
+          "summary": "London's Premier League and Championship teams have a packed schedule in December. Keep an eye on ticket releases for local clubs like Millwall (Bermondsey), with tickets typically allocated through season ticket holders and loyalty points before any general sale.",
+          "url": "https://www.google.com/search?q=London+Football+Matches+Throughout+December",
+          "date_info": "Matches throughout December",
+          "urgency": "heads-up",
+          "link_status": "search"
+        }
+      ]
     }
   ]
 }
