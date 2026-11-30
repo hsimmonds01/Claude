@@ -28,6 +28,15 @@ you'll be able to dock your bike at Tooley Street later:
     *after* an alert was sent, you get an "all clear" notification.
   - The 08:10 and 08:25 snapshot slots take the place of that slot's
     threshold check (they report the count anyway).
+  - The same 08:00-08:45 check also independently watches available
+    **bikes** at **Bricklayers Arms, Borough** -- the actual morning
+    pickup dock. If it drops below `LOW_BRICKLAYERS_BIKES_THRESHOLD`
+    (default **2**), you get a separate high-priority "Bricklayers Arms
+    bikes - LOW" alert telling you to consider a different dock, with its
+    own cooldown and an "all clear" once it recovers to
+    `ALL_CLEAR_BRICKLAYERS_BIKES_THRESHOLD` (default **3**) or more. This
+    lookup is best-effort -- if it fails, the Tooley Street docks check
+    above still runs normally.
 
 **Evening (return commute) -- watches available bikes**, so you know if
 you'll be able to pick one up to ride home:

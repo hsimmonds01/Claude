@@ -91,6 +91,15 @@ CRITICAL_BIKES_THRESHOLD = 3
 # number (only if we'd previously sent a low-bikes alert).
 ALL_CLEAR_BIKES_THRESHOLD = 6
 
+# Morning: alert when bikes at Bricklayers Arms -- the actual pickup dock
+# for the morning commute -- drop below this number, with enough margin to
+# still have time to walk to a different dock rather than arrive to find it
+# empty (seen repeatedly empty some mornings in late 2026). Checked
+# alongside the existing Tooley Street docks check, same window, own
+# independent cooldown/all-clear.
+LOW_BRICKLAYERS_BIKES_THRESHOLD = 2
+ALL_CLEAR_BRICKLAYERS_BIKES_THRESHOLD = 3
+
 # Set True to count only standard (non-electric) bikes. TfL returns NbEBikes
 # alongside NbBikes; when True, the reported count is NbBikes - NbEBikes.
 # If the NbEBikes field is ever missing from the API response, the script
@@ -214,6 +223,8 @@ class State:
     evening_alerted: bool = False
     evening_critical_alerted: bool = False  # True once the second-tier critical alert fires
     evening_last_alert_time: str | None = None  # ISO 8601, UTC
+    bricklayers_alerted: bool = False
+    bricklayers_last_alert_time: str | None = None  # ISO 8601, UTC
 
     @classmethod
     def load(cls, path: Path) -> "State":
@@ -431,6 +442,28 @@ def fetch_secondary_bikes() -> tuple[int, str] | None:
         return _count_bikes(props), data.get("commonName", SECONDARY_STATION_QUERY)
     except requests.RequestException as exc:
         print(f"WARNING: secondary station lookup failed: {exc}", file=sys.stderr)
+        return None
+
+
+def fetch_bricklayers_bikes() -> tuple[int, str] | None:
+    """Bike count at Bricklayers Arms, Borough -- the actual morning pickup
+    dock, checked independently of the Tooley Street docks reading.
+
+    Returns None on any failure, same contract as fetch_secondary_bikes --
+    this check runs alongside the main morning check and shouldn't be able
+    to take it down.
+    """
+    try:
+        data = _search_bikepoint(GYM_ROUTE_BIKE_QUERY)
+        if data is None:
+            print(f"WARNING: no BikePoint found matching '{GYM_ROUTE_BIKE_QUERY}'.", file=sys.stderr)
+            return None
+        props = _props(data)
+        if "NbBikes" not in props:
+            return None
+        return _count_bikes(props), data.get("commonName", GYM_ROUTE_BIKE_QUERY)
+    except requests.RequestException as exc:
+        print(f"WARNING: Bricklayers Arms lookup failed: {exc}", file=sys.stderr)
         return None
 
 
@@ -1150,6 +1183,51 @@ def run(mode: str, dry_run: bool) -> None:
                 send_notification(title, message, priority="default", tags="bike,white_check_mark")
             state.alerted = False
             state.last_alert_time = None
+
+        # Separate check: bikes at Bricklayers Arms, the actual morning
+        # pickup dock. Independent threshold/cooldown from the Tooley Street
+        # docks check above -- the two stations can be low at different
+        # times, and this one is a nice-to-have, not something that should
+        # ever block the main docks check above if the lookup fails.
+        bricklayers_result = fetch_bricklayers_bikes()
+        if bricklayers_result is not None:
+            bricklayers_bikes, bricklayers_name = bricklayers_result
+            bike_label = "standard bikes" if EXCLUDE_EBIKES else "bikes"
+            print(f"[{mode}] {bricklayers_name}: {bricklayers_bikes} {bike_label} available")
+
+            if bricklayers_bikes < LOW_BRICKLAYERS_BIKES_THRESHOLD:
+                cooldown_active = False
+                if state.bricklayers_alerted and state.bricklayers_last_alert_time:
+                    last_alert = datetime.fromisoformat(state.bricklayers_last_alert_time)
+                    cooldown_active = (now_utc - last_alert) < timedelta(minutes=ALERT_COOLDOWN_MINUTES)
+
+                if not cooldown_active:
+                    bike_word = bike_label[:-1] if bricklayers_bikes == 1 else bike_label
+                    title = "Bricklayers Arms bikes - LOW"
+                    message = (
+                        f"Only {bricklayers_bikes} {bike_word} left at {bricklayers_name} "
+                        f"(threshold {LOW_BRICKLAYERS_BIKES_THRESHOLD}). Consider a different dock."
+                    )
+                    if dry_run:
+                        print(f"DRY RUN -- would send: {title} / {message}")
+                    else:
+                        send_notification(title, message, priority="high", tags="bike,warning")
+                    state.bricklayers_alerted = True
+                    state.bricklayers_last_alert_time = now_utc.isoformat()
+                else:
+                    print("Bricklayers Arms low, but still within cooldown -- not re-alerting.")
+
+            elif bricklayers_bikes >= ALL_CLEAR_BRICKLAYERS_BIKES_THRESHOLD and state.bricklayers_alerted:
+                title = "Bricklayers Arms bikes - all clear"
+                message = f"Back up to {bricklayers_bikes} {bike_label} available at {bricklayers_name}."
+                if dry_run:
+                    print(f"DRY RUN -- would send: {title} / {message}")
+                else:
+                    send_notification(title, message, priority="default", tags="bike,white_check_mark")
+                state.bricklayers_alerted = False
+                state.bricklayers_last_alert_time = None
+        else:
+            print(f"[{mode}] Bricklayers Arms lookup failed -- skipping that check this run.")
 
         if not dry_run:
             state.save(STATE_FILE)
