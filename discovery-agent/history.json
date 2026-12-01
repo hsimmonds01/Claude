@@ -7676,6 +7676,66 @@
           "link_status": "search"
         }
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "model": "gemini-2.5-flash (legacy key, live search)",
+      "items": [
+        {
+          "title": "Lord of the Rings: The Two Towers in Concert at The O2, London",
+          "category": "film",
+          "summary": "Experience Peter Jackson's epic film 'The Two Towers' on a huge HD screen with Howard Shore's Academy Award-winning score performed live by a full orchestra and choir at The O2 in November 2027. Presale tickets are available today, with general sale starting tomorrow.",
+          "url": "https://www.google.com/search?q=Lord+of+the+Rings%3A+The+Two+Towers+in+Concert+at+The+O2%2C+London",
+          "date_info": "Presale tickets on sale Tuesday, Dec 1, 9 am GMT; General sale Wednesday, Dec 2, 9 am GMT",
+          "urgency": "act-fast",
+          "link_status": "search"
+        },
+        {
+          "title": "FULLCOUNT's World-Exclusive 16-Piece M43 Setup Drops",
+          "category": "drop",
+          "summary": "Japanese streetwear brand FULLCOUNT has released a highly limited, world-exclusive 16-piece M43 setup, featuring unique hand embroidery with Japanese and American cultural motifs. This small-brand limited run is available now.",
+          "url": "https://hypebeast.com/2026/12/fullcount-m43-otakara-nyc-limited-16-pieces-worldwide-info",
+          "date_info": "Released today, December 1, 2026",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Palace Skateboards Holiday 2026 Collection - Week 2 Drop",
+          "category": "drop",
+          "summary": "The second installment of Palace's Holiday 2026 collection is dropping this week. Expect new cold-weather apparel and accessories, including technical outerwear, graphic hoodies, and unique headwear from the London-based skate label.",
+          "url": "https://www.google.com/search?q=Palace+Skateboards+Holiday+2026+Collection+-+Week+2+Drop",
+          "date_info": "Drops Friday, December 4",
+          "urgency": "this-week",
+          "link_status": "search"
+        },
+        {
+          "title": "Phoebe Bridgers at London O2 Arena: Last-Minute Ticket Guide",
+          "category": "event",
+          "summary": "If you're looking for last-minute tickets to Phoebe Bridgers' upcoming London O2 Arena gig this December, Time Out has a guide with timings and availability details.",
+          "url": "https://www.timeout.com/london/news/phoebe-bridgers-o2-december-2026-timings-tickets-setlist-guide-113026",
+          "date_info": "December 2026 (imminent)",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "One of London’s Best Pizza Restaurants, Breadstall, Opening New Hackney Slice Shop",
+          "category": "food",
+          "summary": "Breadstall, renowned as one of London's top pizza restaurants, is set to open a new slice shop in Hackney Central, offering another exciting spot for delicious food in the city.",
+          "url": "https://www.timeout.com/london/news/breadstall-pizza-hackney-central-third-location-113026",
+          "date_info": "Opening soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "The 12 Best Restaurants in Bermondsey for 2026",
+          "category": "food",
+          "summary": "Discover the top dining establishments in Bermondsey, conveniently located near your area, with Time Out's updated list of the best restaurants for 2026.",
+          "url": "https://www.timeout.com/london/restaurants/the-best-restaurants-in-bermondsey",
+          "date_info": "Current (2026 list)",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
