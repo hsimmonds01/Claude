@@ -1468,3 +1468,4 @@ timestamp_utc,mode,metric,value,station,temp_c,precip_mm
 2026-12-01T08:15:43.217255+00:00,check,empty_docks,14,"Tooley Street, Bermondsey",11.0,0.05
 2026-12-01T08:20:49.065893+00:00,check,empty_docks,14,"Tooley Street, Bermondsey",11.0,0.05
 2026-12-01T08:25:32.670140+00:00,morning_bikes,empty_docks,13,"Tooley Street, Bermondsey",11.0,0.05
+2026-12-01T08:31:25.267902+00:00,check,empty_docks,14,"Tooley Street, Bermondsey",,
