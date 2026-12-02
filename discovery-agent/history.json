@@ -7736,6 +7736,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Ugreen's New Affordable 20K Power Bank with Built-in Screen",
+          "category": "product",
+          "summary": "Ugreen has dropped an ultra-compact, budget-friendly 20,000mAh power bank featuring a built-in status screen—a brilliant, genuinely useful piece of everyday carry tech.",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQN2Y0bzQ1Vm1OY3hKWUd6MXhjMU5hRlZRV05ieVhjS2ZYX1FHU1huajFGTFFxeVhWTkxFcFZZMW5qNEcybnhhdE41UEhRU09QWG1rS1hVNm9Cc1c4OGpDNWJzN2VYZVJIYjM2akVUb0RramlzRFlMVUoxejU0QTBJLUVOV0pNSkd2QUNOTmh6cDFRMVNEQ1hUcWJiWmFOanpWdThmOFRSTExvTFFxVmtzbnl0X2g0aVZiSnptbEdRU2RFeGdS?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "MSCHF Swivel-Wheel Monobloc Chair at Design Miami",
+          "category": "product",
+          "summary": "Design agent provocateurs MSCHF have struck again, retrofitting the ubiquitous plastic monobloc chair with functional swivel wheels for Design Miami.",
+          "url": "https://www.designboom.com/design/mschf-iconic-monobloc-chair-swivel-wheels-design-miami/",
+          "date_info": "Exhibition on now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "AEW Presents 'The Last Match: A Pro-Wrestling Rock Experience' Tickets",
+          "category": "event",
+          "summary": "Tickets go on sale this Friday for an immersive fusion of high-octane pro-wrestling and live rock music that makes for an elite night out.",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVWlXNDY1UDBjMWpCVkF1S2NhM0ZIQ3dsX1BsQl9FLWtVcnBYd3hNRU9ZbGh1YXM3dGxYODNkcFJzVmdPSU5zT1QtdlFFU1pYNmhJVngtblVoSmZqZl9JNkFJRUF3OGx1cWVwOEVwcEhGMl9kVzhQZ0ZsRVhoOERMc3JRMDJabWJ5cWNMNG9BRWJUbzNSYktfTjB2MjQ4enV1dUYwZ1pGR2xxV2tVV3NyelhOZHpENHVsYnpFMlFxTUE4ZHFVbk50RFJHTzlIeF81Q2M1WkFoQndpa2M?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale Friday 4th December",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "The Cow Crowned London's Best Pub by the Good Food Guide",
+          "category": "other",
+          "summary": "Located in Notting Hill, legendary gastropub The Cow has just been officially crowned London's best pub for 2026—prime timing to head over for their famous Guinness and oysters.",
+          "url": "https://www.timeout.com/london/news/good-food-guide-2026-best-pub-london-the-cow-120126",
+          "date_info": "Announced this week",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
