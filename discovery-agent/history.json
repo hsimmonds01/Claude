@@ -7778,6 +7778,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "G-SHOCK x J Balvin Limited-Edition GM5600 Timepiece",
+          "category": "drop",
+          "summary": "G-SHOCK has teamed up with J Balvin for a vibrant, limited-edition GM5600 timepiece featuring striking Roman numerals. A sharp accessory cop that skips the trainers entirely.",
+          "url": "https://hypebeast.com/2026/12/g-shock-j-balvin-limited-edition-gm5600-timepiece-roman-numerals-release-info",
+          "date_info": "Dropping soon",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Supreme & Virgil Abloh Foundation Pan-African Box Logo Sweatshirt",
+          "category": "drop",
+          "summary": "Supreme is collaborating with the Virgil Abloh Foundation to release a rare Pan-African box logo sweatshirt. A major heavyweight streetwear drop with immense cultural weight.",
+          "url": "https://hypebeast.com/2026/12/supreme-virgil-abloh-foundation-release-rare-pan-african-box-logo-sweatshirt-info",
+          "date_info": "Releasing this week",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Cecilie Bahnsen x Alpha Industries Hybrid Tea Rose MA-1 Bomber",
+          "category": "drop",
+          "summary": "Cecilie Bahnsen and Alpha Industries have scattered hybrid tea roses across the classic MA-1 bomber silhouette. A brilliant, elevated outerwear mashup worth grabbing.",
+          "url": "https://hypebeast.com/2026/12/alpha-industries-cecilie-bahnsen-collaboration-capsule-release-info",
+          "date_info": "Available now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "PROJECT HAIL MARY Returns to IMAX Theaters for One Week",
+          "category": "film",
+          "summary": "If you missed it on the biggest screen possible, sci-fi epic Project Hail Mary is heading back to IMAX theaters for a strict one-week engagement.",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOU1JKNnc2cG5JV2xFUk1NN19CX3hlOExkTmxjREZKQXZUSjhLNGw3Qk12SEVma3VkQ0JINENmb3l4ZDVBVkZORU9wbjVud3JvdzU2Z2o0MG9jRXo0aDd2TWUtMk13enRhTEJ3U09HQU1zaFdCVTR6VFNla3h2S1gyTEVDeEdYbUdtY1ROeGpTeUFPQkp1UEl2WFd2Zw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "One-week run starting soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
