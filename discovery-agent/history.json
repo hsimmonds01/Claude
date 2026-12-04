@@ -7820,6 +7820,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Primitive x Naruto Shippuden 15-Variant Limited Edition Blind Bag Decks",
+          "category": "drop",
+          "summary": "Primitive Skateboarding has unleashed a 15-variant limited edition blind bag deck series celebrating Naruto Shippuden, perfect for a high-concept collectible drop.",
+          "url": "https://hypebeast.com/2026/12/primitive-naruto-shippuden-15-variant-limited-edition-skateboard-deck-blind-bag-release-info",
+          "date_info": "Available now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Anti-AI Typeference: The Typeface That Turns Words into Gibberish for LLMs",
+          "category": "product",
+          "summary": "Developed by researchers, this clever new typeface lets human eyes read your text normally while scraping algorithms and AI models see absolute gibberish.",
+          "url": "https://www.designboom.com/design/typeface-humans-words-gibberish-sans-ai-artificial-intelligence-rmit-university-eino-korkala-daniel-coull/",
+          "date_info": "Just released",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "CHUMS x Monster Hunter Wilds 8-Piece Collab",
+          "category": "drop",
+          "summary": "Outdoor label CHUMS has teamed up with Monster Hunter Wilds for an 8-piece collection featuring the iconic Booby Bird and Palico graphics.",
+          "url": "https://hypebeast.com/2026/12/chums-monster-hunter-wilds-collaboration-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Oakley and Action Bronson's BAKLAVA 'Everything in Between' Collection",
+          "category": "drop",
+          "summary": "Action Bronson's BAKLAVA imprint and Oakley have officially dropped their collaborative debut apparel and eyewear capsule.",
+          "url": "https://hypebeast.com/2026/12/oakley-action-bronson-baklava-everything-in-between-apparel-sunglasses-collection-collab-release-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
