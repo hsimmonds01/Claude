@@ -7862,6 +7862,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "BEAMS PLUS x Suntory Whisky Toki Bowling Shirt Collection",
+          "category": "drop",
+          "summary": "BEAMS PLUS has teamed up with Suntory Whisky Toki for a sharp, detail-focused bowling shirt collection that hits all the right lifestyle and design notes.",
+          "url": "https://hypebeast.com/2026/12/beams-plus-suntory-whisky-toki-bowling-shirt-collection",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Levi’s x L'Art de l'Automobile Collection",
+          "category": "drop",
+          "summary": "Levi's has collaborated with French car club and lifestyle brand L'Art de l'Automobile to reimagine the classic mechanic's uniform with a heavy dose of car-culture cool.",
+          "url": "https://www.highsnobiety.com/p/levis-x-lart-de-lautomobile/",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "WIND AND SEA x 'The Mandalorian and Grogu' Collab",
+          "category": "drop",
+          "summary": "WIND AND SEA is back with a second Star Wars capsule collection inspired by the Outer Rim, blending streetwear cuts with cult sci-fi iconography.",
+          "url": "https://hypebeast.com/2026/12/star-wars-the-mandalorian-and-grogu-wind-and-sea-second-collaboration-collection-release-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Good Food Guide 2026: London Pubs Crowned Best in Britain",
+          "category": "event",
+          "summary": "The Good Food Guide has officially dropped its rankings for Britain's best pubs, giving you a definitive, curated map of top-tier spots across London to check out this weekend.",
+          "url": "https://www.timeout.com/london/news/good-food-guide-all-london-pubs-2026-120526",
+          "date_info": "Published December 5, 2026",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
