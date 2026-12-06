@@ -7904,6 +7904,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "model": "gemini-3.8-flash",
+      "items": [
+        {
+          "title": "Srixon x MANORS 'The Lost Swing' Apparel & Equipment Capsule",
+          "category": "drop",
+          "summary": "London-born cult golf apparel label MANORS has teamed up with heritage equipment maker Srixon for a nostalgic, limited-edition 1970s-inspired capsule featuring knitwear, vintage-cut polos, headwear, and bespoke clubs.",
+          "url": "https://hypebeast.com/2026/12/srixon-manors-golf-the-lost-swing-equipment-apparel-collaboration-release-info",
+          "date_info": "Dropping early December 2026",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "The Strokes Headline BST Hyde Park 2027",
+          "category": "event",
+          "summary": "The Strokes have been confirmed to headline BST Hyde Park in summer 2027, with general admission tickets going live this weekend following high presale demand.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNmxzeFFCblBvTk9ycC00MjltS3VnMUhRdXNrdk9LNlJCS2d4RExoODJTWFQzV0F5a1hTa0hMc2F3WXdpMzZySXBXZ09HWC1udEFvTzVhbloyZ19FRllocUZoSDgwSk9jd1dXb0RKaHBjZVB3d2l0ZVBKWGpRdEZaSENleXkxUDRv?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "General on-sale available now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Evi’s Brings Casual Aegean Dining to South London",
+          "category": "other",
+          "summary": "A warm, design-forward new Greek spot serving fresh loukoumades, slow-cooked stews, and creative Aegean small plates in South London.",
+          "url": "https://www.timeout.com/london/restaurants/evis",
+          "date_info": "Bookings and walk-ins open now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Battersea's Barking Mad Carol Concert at St Luke's",
+          "category": "event",
+          "summary": "Battersea Dogs & Cats Home's annual Christmas carol service where attendees can bring their dogs to church alongside a canine guard of honour, brass band, and mulled wine.",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWTZkYTlpMkgtNU8xdFFrODMzYm81ajlNcWVkdDZJclRfcGJMWXBndDB3VkR3eXEzd3lnY2ctTnlVbmNvRmwyZVBZbVNTUG01c1dMeXlPREtrZ3ROUW1Vdk9WUHFUYnhHQ2RTQnFoLW1EN1hkR2EyWkpQVXUzUHg0RjBuY1R2VnZaaE9VR3RNcHI?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Thursday 10 & Friday 11 December 2026",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
