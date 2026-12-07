@@ -118,3 +118,4 @@ predicted_at_utc,target_date,window,metric,anchor_at,anchor_value,predicted_low,
 2026-12-02T08:10:51.315815+00:00,2026-12-02,morning,empty_docks,08:10,17,12,08:32,87,6,15,08:15,3
 2026-12-03T17:15:42.313215+00:00,2026-12-03,evening,available_bikes,17:15,4,2,17:37,83,6,2,17:30,0
 2026-12-03T08:10:40.191448+00:00,2026-12-03,morning,empty_docks,08:10,13,9,08:40,88,6,12,08:20,3
+2026-12-07T08:10:51.391526+00:00,2026-12-07,morning,empty_docks,08:10,9,6,08:40,89,6,,,
