@@ -7946,6 +7946,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Palace x Carhartt WIP Holiday '26 Capsule",
+          "category": "drop",
+          "summary": "Palace Skateboards and Carhartt WIP have reunited for a heavyweight holiday capsule featuring utilitarian workwear staples fused with skate styling.",
+          "url": "https://www.google.com/search?q=Palace+x+Carhartt+WIP+Holiday+%2726+Capsule",
+          "date_info": "Dropping this week",
+          "urgency": "act-fast",
+          "link_status": "search"
+        },
+        {
+          "title": "Justin Bieber’s SKYLRK Wired Earbuds",
+          "category": "product",
+          "summary": "A genuinely clever, ultra-affordable gear release: Justin Bieber's SKYLRK brand is bringing back wired earbuds with a sleek design for just $24.99.",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUENxTjNSMVNzRDR5VlV0d2NlNFNORFVZZGFvdURfVmx0UE9Vc0R0RmlPMUgtcDhUclN2V1V2UVA1bHFXS2w1dG03bnhTc1FoVjJ1elZCTEdtaXFvMHZhcXYtT2dCT0FDcnhsZlRyMF84ZGw0OFZsdGVxbDhJOHBINlF6Wm5yeWkzY2RrejVpd0NZN3VPSklYeg?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "The North Face x SKIMS Winter 2026 Collection",
+          "category": "drop",
+          "summary": "A heavyweight winter collaboration bringing custom camo and technical cold-weather outerwear together in a limited drop.",
+          "url": "https://hypebeast.com/2026/12/the-north-face-skims-winter-2026-collaboration-collection-release-info",
+          "date_info": "Out now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "People’s Sound Record Shop Crowdfunding Campaign",
+          "category": "event",
+          "summary": "One of London's legendary independent record shops is fighting to stay open, launching an urgent crowdfunding campaign to secure its future.",
+          "url": "https://www.timeout.com/london/news/peoples-sound-record-shop-closure-crowdfunding-campaign-120726",
+          "date_info": "Active now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
