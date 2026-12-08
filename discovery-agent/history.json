@@ -7988,6 +7988,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Zara Home Enters Analog Sound with Crystal Murray Audio Collection",
+          "category": "product",
+          "summary": "Zara Home has dropped a surprisingly stylish music collection featuring turntables, speakers, and guitars designed in collaboration with Crystal Murray—a gorgeous design object category worth a look for home setups.",
+          "url": "https://www.designboom.com/technology/zara-home-music-collection-crystal-murray-house-listening/",
+          "date_info": "Out now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Asaf Weinbroom's Catch Modular Lighting System",
+          "category": "product",
+          "summary": "A clever piece of minimalist design: a modular lighting system held together entirely by one small wooden connector. Exactly the kind of clever, well-designed home object you'll want to spot early.",
+          "url": "https://www.designboom.com/design/catch-modular-lighting-system-one-small-wooden-connector-asaf-weinbroom/",
+          "date_info": "Available now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "MING x Jason Anderson 37.JA Series Collaboration",
+          "category": "drop",
+          "summary": "Independent watchmaker MING has tapped artist Jason Anderson to turn abstract oil paintings into striking, limited-edition watch dials. A gorgeous crossover between contemporary art and horology.",
+          "url": "https://hypebeast.com/2026/12/ming-jason-anderson-37-ja-series-collaboration-limited-edition-release-info",
+          "date_info": "Releasing soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "London Cinemas Open on Christmas Day",
+          "category": "film",
+          "summary": "Time Out has rounded up the select London independent and major cinemas keeping their doors open on Christmas Day. Perfect if you're looking to escape the house for a festive screening in town.",
+          "url": "https://www.timeout.com/london/news/these-london-cinemas-will-be-opening-on-christmas-day-this-year-120826",
+          "date_info": "Screenings on 25 December 2026",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
