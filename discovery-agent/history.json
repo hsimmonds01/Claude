@@ -8030,6 +8030,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "GOLF WANG and the NFL Debut New Capsule Collection",
+          "category": "drop",
+          "summary": "Tyler, the Creator's GOLF WANG has teamed up with the NFL for a fresh collaborative apparel drop, bringing bold streetwear graphics to professional football merch.",
+          "url": "https://hypebeast.com/2026/12/golf-wang-and-the-nfl-debut-new-capsule-collection",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "NACON Doctor Doom-Inspired Revolution Pro X Doomsday Controller",
+          "category": "product",
+          "summary": "A heavily styled, Marvel-inspired pro controller for Xbox and PC that nails the villainous aesthetic without looking like cheap merch.",
+          "url": "https://hypebeast.com/2026/12/nacon-marvel-avengers-doomsday-doctor-doom-inspired-revolution-pro-x-controller-xbox-pc-release-info",
+          "date_info": "Releasing soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Nike and Drake’s NOCTA Holiday 2026 'Marquis' Collection",
+          "category": "drop",
+          "summary": "The latest heavy-hitting drop from NOCTA has arrived, blending sharp winter tailoring and streetwear cuts. (Note: no trainers included, just top-tier outerwear and apparel).",
+          "url": "https://hypebeast.com/2026/12/drake-nike-nocta-holiday-2026-marquis-collection-release-info",
+          "date_info": "Out now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
