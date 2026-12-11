@@ -87,7 +87,7 @@
       "date": "Sat 16 Jan 2027",
       "opponent": "Sunderland",
       "windows": {
-        "ticket-application-window": "scheduled"
+        "ticket-application-window": "announced"
       }
     }
   },
@@ -116,6 +116,7 @@
     "7IKFpBGSMzdHCvyC40jyXM::window_open::ticket-application-window": "2026-10-30T12:01:12.975466+00:00",
     "7IKFpBGSMzdHCvyC40jyXM::window_open::ticket-application-window-loyalty-points-basis": "2026-10-30T11:31:05.282550+00:00",
     "LQKYY0qugPeQ6Z8BxWwnJ::new_fixture": "2026-10-06T16:01:26.627879+00:00",
+    "LQKYY0qugPeQ6Z8BxWwnJ::window_announced::ticket-application-window": "2026-12-11T15:30:56.781130+00:00",
     "LQKYY0qugPeQ6Z8BxWwnJ::window_open::ticket-application-window": "2026-10-30T11:31:03.756159+00:00"
   },
   "open_since": {},
