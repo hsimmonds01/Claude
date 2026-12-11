@@ -8063,6 +8063,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Levi’s x L’Art de L’Automobile Heritage Denim Drop",
+          "category": "drop",
+          "summary": "Automotive-meets-streetwear heavyweight Arthur Kar has teamed up with Levi's for a heritage denim capsule tuned up with garage aesthetic details.",
+          "url": "https://hypebeast.com/2026/12/lart-de-lautomobile-levis-collaboration-release-info",
+          "date_info": "Out now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "VITURE’s Cyberpunk: Edgerunners 2 Collectors Edition XR Glasses",
+          "category": "product",
+          "summary": "Genuinely striking tech collaboration dropping sci-fi immersive AR glasses themed around Cyberpunk: Edgerunners 2 for a complete reality-dial-out setup.",
+          "url": "https://hypebeast.com/2026/12/viture-luma-cyber-ultra-xr-ar-glassescyberpunk-edgerunners-2-collectors-edition-release-info",
+          "date_info": "Just announced",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "LEGO 2027 Formula 1 Race Week Calendar Build",
+          "category": "product",
+          "summary": "A clever brick-by-brick track build that lets you map out the entire 2027 F1 season calendar on your desk — a killer design object for motorsport fans.",
+          "url": "https://hypebeast.com/2026/12/lego-f1-2027-race-week-calendar-track-build-release-info",
+          "date_info": "Releasing soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "RAYE at Hyde Park Concert Tickets On Sale",
+          "category": "event",
+          "summary": "London homegrown talent RAYE has tickets going live for a major massive summer headliner performance in Hyde Park.",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMEZqTlFQX3BuaFVoa3pFUjUtdnRyRTRyQkJMMGd1b1ZoRXhucHptcWhleVZtcE1iMHZNZE5xWkNwbXY5cjdrTzBhamZ5c3BBclZXWTNqSWJicGg0NFQ3eGdUN2NQNVh0S0hRZU9ZYi1EdU1qSEZZNnF0MVh6SVhXYnd6UXdUODc3V1RNVFlR?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
