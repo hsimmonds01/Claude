@@ -8105,6 +8105,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Fender x Cole Buxton Guitar-Themed Streetwear Drop",
+          "category": "drop",
+          "summary": "Guitar giant Fender has teamed up with British streetwear label Cole Buxton for a music-inspired apparel capsule. Perfect if you're into sharp, limited-edition streetwear collabs.",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBXOGhQZ2swQlRMTGR3alNhYXFYTVFpS2JvdGpHNmktUncyNTlJaGRwNERxMkFNUWZZV0wwS2tBZEVqekRaTHVNTGZma0lhMDhfeGEzdmNPREZac2djRVI0X1Z6UDQtb3BCX3Uya3ZDeWg?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Out now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Max Halley's New East London Mexican Pizza Kitchen",
+          "category": "other",
+          "summary": "Sandwich legend Max Halley is bringing a new Mexican-style pizza kitchen to a pub in east London. A brilliant food-news catch to check out across the river.",
+          "url": "https://www.timeout.com/london/news/max-halley-mary-wollstonecraft-mexican-pizza-121126",
+          "date_info": "Opening this weekend",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Bentley x Hiroshi Fujiwara Limited-Edition TORCAL FRGMT COMMISSION",
+          "category": "drop",
+          "summary": "Hiroshi Fujiwara's Fragment Design has linked up with Bentley for a limited-edition TORCAL drop in Japan. Ultra-exclusive design crossover material.",
+          "url": "https://hypebeast.com/2026/12/bentley-hiroshi-fujiwara-torcal-interview",
+          "date_info": "Available now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "'The Odyssey' IMAX 70mm Ticket Anticipation",
+          "category": "film",
+          "summary": "Film buffs are clamouring as anticipation builds for ticket release dates for 'The Odyssey' in IMAX 70mm. Exactly the kind of cinematic big-screen event to keep a hawk eye on.",
+          "url": "https://www.google.com/search?q=%27The+Odyssey%27+IMAX+70mm+Ticket+Anticipation",
+          "date_info": "Upcoming on-sale dates approaching",
+          "urgency": "heads-up",
+          "link_status": "search"
+        }
+      ]
     }
   ]
 }
