@@ -8147,6 +8147,21 @@
           "link_status": "search"
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Blackwall Tunnel Closure & Travel Notice",
+          "category": "event",
+          "summary": "Heads-up for anyone navigating South-East London transport: the Blackwall Tunnel is undergoing a major closure until December 15, so plan your Thames crossings accordingly.",
+          "url": "https://www.timeout.com/london/news/blackwall-tunnel-closure-december-11-15-2026-dates-times-diversions-guide-121126",
+          "date_info": "Closures run until Dec 15, 2026",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
