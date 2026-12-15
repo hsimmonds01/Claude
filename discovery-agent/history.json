@@ -8162,6 +8162,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Stüssy and Dr. Martens Rework a '90s Safety Boot",
+          "category": "drop",
+          "summary": "Stüssy and Dr. Martens are back at it, reworking a classic '90s safety boot into the industrial 7735 ST collaboration — perfect for a heavy-duty streetwear fit without any trainer crossover.",
+          "url": "https://hypebeast.com/2026/12/stussy-dr-martens-7735-st-collaboration-release-info",
+          "date_info": "Available now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "McIntosh Brings Virgil Abloh's Unseen Turntable Design to Life",
+          "category": "product",
+          "summary": "Design icon Virgil Abloh's previously unseen turntable design has been realized by McIntosh and is on display at The Shed in New York — a stunning piece of audio design history.",
+          "url": "https://www.designboom.com/design/mcintosh-virgil-abloh-archive-turntable-design-codes-shed-new-york-exhibition/",
+          "date_info": "On exhibition now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "beyerdynamic’s AVENTHO Y On-Ear Headphones",
+          "category": "product",
+          "summary": "beyerdynamic has dropped the AVENTHO Y headphones, blending high-end portable audio performance with sharp industrial aesthetics designed to double as a signature style piece.",
+          "url": "https://hypebeast.com/2026/12/beyerdynamic-aventho-y-headphones-release-info",
+          "date_info": "Out now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
