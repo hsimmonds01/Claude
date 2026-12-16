@@ -41,6 +41,8 @@ on:
           - gym_route
           - accuracy
           - debug_secondary
+          - rain_morning
+          - rain_afternoon
         default: auto
       dry_run:
         description: "Dry run (don't send notification or write state)"
@@ -87,15 +89,48 @@ jobs:
           FORCE_MODE: ${{ inputs.force_mode || 'auto' }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          case "${FORCE_MODE}" in rain_*)
+            echo "Rain-only manual run -- skipping the dock check."; exit 0;;
+          esac
           ARGS="--force-mode ${FORCE_MODE}"
           if [ "${DRY_RUN}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
           python check_docks.py $ARGS
 
+      # Commute rain alerter (rain-alerter/). Piggybacks on this workflow's
+      # existing 5-minute cron-job.org pings rather than having its own
+      # trigger; the script decides from London time + its own state.json
+      # whether this run is the moment to send (07:30 brief, 16:00 re-check)
+      # and exits immediately otherwise. continue-on-error: a weather or
+      # ntfy failure must never stop the dock check's state being committed.
+      - name: Commute rain check
+        continue-on-error: true
+        working-directory: rain-alerter
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC || vars.NTFY_TOPIC }}
+          NTFY_TOPIC_RAIN: ${{ secrets.NTFY_TOPIC_RAIN }}
+          RAIN_EXTRA_POINTS: ${{ secrets.RAIN_EXTRA_POINTS }}
+          RAIN_ALWAYS_SEND: ${{ vars.RAIN_ALWAYS_SEND }}
+          FORCE_MODE: ${{ inputs.force_mode || 'auto' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=""
+          case "${FORCE_MODE}" in
+            rain_morning) ARGS="--force morning";;
+            rain_afternoon) ARGS="--force afternoon";;
+            auto) ;;
+            *) echo "Dock-only manual run -- skipping rain check."; exit 0;;
+          esac
+          if [ "${DRY_RUN}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python rain_check.py $ARGS
+
       - name: Commit updated state (if changed)
         run: |
           git add dock-alerter/state.json
+          if [ -f rain-alerter/state.json ]; then
+            git add rain-alerter/state.json
+          fi
           if [ -f dock-alerter/history.csv ]; then
             git add dock-alerter/history.csv
           fi
@@ -114,6 +149,11 @@ jobs:
             # latest main instead of trying to patch a stale diff through
             # content that has since moved on.
             cp dock-alerter/state.json /tmp/_state_snapshot.json
+            RAIN_CHANGED=""
+            if [ -f rain-alerter/state.json ] && ! git diff --cached --quiet -- rain-alerter/state.json; then
+              RAIN_CHANGED=1
+              cp rain-alerter/state.json /tmp/_rain_state_snapshot.json
+            fi
             # Added data rows only. The `timestamp_utc,` filter matters on
             # the one run that upgrades the history header in place: without
             # it the new header line is captured as an added "row" and gets
@@ -171,6 +211,10 @@ jobs:
               if [ -n "$PRED_CHANGED" ] && [ -f /tmp/_predictions_snapshot.csv ]; then
                 cp /tmp/_predictions_snapshot.csv dock-alerter/predictions.csv
                 git add dock-alerter/predictions.csv
+              fi
+              if [ -n "$RAIN_CHANGED" ]; then
+                cp /tmp/_rain_state_snapshot.json rain-alerter/state.json
+                git add rain-alerter/state.json
               fi
               if git diff --cached --quiet; then
                 echo "Nothing left to add on top of the latest main -- another run already recorded this."
