@@ -146,6 +146,19 @@
   `test_squad.py`'s synthetic payload, and treat the first live Actions run
   after any change here as the actual test.
 
+## rain-alerter project
+- Commute rain push (ntfy), Mon-Thu: 07:30 brief if rain is likely 07:45-09:00
+  or 17:00-18:30, plus a 16:00 re-check that only sends if the evening
+  verdict changed. Open-Meteo, Tooley Street point. `rain-alerter/README.md`.
+- Deliberately NOT its own workflow: it's a `continue-on-error` step inside
+  `checks.yml` (dock-alerter), riding that workflow's 5-minute cron-job.org
+  pings. Adding a separate workflow to the `main-git-writer` concurrency
+  group would add queue pressure -- a pending dock run is already seen
+  cancelled occasionally (2026-12-16 07:30). If the dock-alerter is ever
+  retired, the rain step needs a new home/trigger.
+- Office location, if added, goes in the `RAIN_EXTRA_POINTS` secret, never
+  in the repo (employer location = personal info).
+
 ## chelsea_tickets project
 - Watches Chelsea's men's ticket page for HOME games at Stamford Bridge and
   alerts (ntfy) on two events only: a new home fixture being listed, and a
