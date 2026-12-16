@@ -8,7 +8,7 @@ A phone push (ntfy, the same app as the dock alerts) on office days
   - evening commute **17:00–18:30**
 
   It says how likely the rain is, roughly how much (mm), how heavy it gets at
-  its worst and when, and the driest half-hour in the window if you can shift
+  its worst and when, and any dry spell inside the window if you can shift
   when you leave. If there's a reason to, it adds wind ("umbrella may not
   cope"), cold ("gloves weather") or "the Tube may beat a Santander bike".
 - **16:00 re-check**, only sent if the evening outlook has *changed* since
@@ -20,7 +20,7 @@ Example:
 
 > **Rain on the way home**
 > Morning 07:45-09:00: dry (10%).
-> Evening 17:00-18:30: moderate rain likely (80%), about 3.1 mm in total, heaviest around 17:45. Driest half-hour: 18:00-18:30.
+> Evening 17:00-18:30: moderate rain likely (80%), about 3.1 mm in total, heaviest 17:00-18:00. Dry spell: 18:00-18:30.
 > Wet enough that the Tube may beat a Santander bike today.
 
 ## How it runs
@@ -55,3 +55,11 @@ thresholds. Optional GitHub settings (none are needed):
   `rain_morning` or `rain_afternoon`. Tick *dry run* to only print the message
   in the log. Manual runs never write `state.json`, so they can't suppress
   the real one.
+
+## Known limit: timing is hour-by-hour
+
+For London, Open-Meteo's "15-minute" rain series turned out (Dec 2026) to be
+each hour's total split into four equal parts, so it carries no extra timing
+detail. The script detects that and falls back to hourly wording ("heaviest
+17:00-18:00") rather than suggesting a precision the forecast doesn't have.
+If a genuinely finer series appears, it gets used automatically.

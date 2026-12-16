@@ -61,7 +61,21 @@ class WindowMaths(unittest.TestCase):
         self.assertEqual(rc.hm(e.peak_at), "17:45")      # slot 17:45-18:00 had 1.0 mm
         self.assertAlmostEqual(e.peak_mm_h, 4.0)
         self.assertEqual((rc.hm(e.driest[0]), rc.hm(e.driest[1])), ("17:00", "17:30"))
-        self.assertIn("Driest half-hour: 17:00-17:30", rc.describe(e))
+        self.assertIn("Dry spell: 17:00-17:30", rc.describe(e))
+
+    def test_interpolated_15min_is_discarded(self):
+        # Real London shape: each hour's total split into four equal quarters.
+        slots = {"18:15": 0.83, "18:30": 0.83, "18:45": 0.83, "19:00": 0.83}
+        fc = rc.parse_forecast(payload(hourly_mm={19: 3.3}, hourly_prob={19: 100}, slots15=slots))
+        self.assertEqual(fc.slots15, [])
+        e = rc.assess_window(fc, "Evening", DAY, rc.EVENING_WINDOW)
+        self.assertIn("heaviest 18:00-19:00", rc.describe(e))
+
+    def test_hourly_dry_spell(self):
+        # Rain 08:00-09:00 only -> 07:45-08:00 is too short to count, so no dry spell
+        # in the morning; evening rain only 18:00-19:00 -> 17:00-18:00 is dry.
+        _, e = verdicts(payload(hourly_mm={19: 2.0}, hourly_prob={19: 90}))
+        self.assertIn("Dry spell: 17:00-18:00", rc.describe(e))
 
     def test_low_prob_trace_is_not_wet(self):
         m, _ = verdicts(payload(hourly_mm={9: 0.3}, hourly_prob={9: 20}))

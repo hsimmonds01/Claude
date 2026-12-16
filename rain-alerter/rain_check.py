@@ -177,7 +177,21 @@ def parse_forecast(payload: dict) -> PointForecast:
         for t, v in zip(mtimes, mprec):
             end = ts(t)
             slots15.append(Slot(end - timedelta(minutes=15), end, float(v)))
+    if slots15 and looks_interpolated(slots15):
+        # Seen for London (Dec 2026): the "15-minute" series was just each
+        # hourly total split into four equal quarters. Using it would invent
+        # timing precision the forecast doesn't have, so fall back to hourly.
+        slots15 = []
     return PointForecast(hourly, slots15)
+
+
+def looks_interpolated(slots: list[Slot]) -> bool:
+    """True if every clock hour's four quarter-hour values are identical."""
+    by_hour: dict[datetime, list[float]] = {}
+    for sl in slots:
+        by_hour.setdefault(sl.start.replace(minute=0), []).append(round(sl.mm, 2))
+    full = [v for v in by_hour.values() if len(v) == 4]
+    return bool(full) and all(len(set(v)) == 1 for v in full)
 
 
 def overlap_fraction(a_start, a_end, b_start, b_end) -> float:
@@ -194,6 +208,7 @@ class WindowVerdict:
     max_prob: int | None = None
     peak_mm_h: float = 0.0
     peak_at: datetime | None = None
+    peak_hourly: bool = False   # peak_at is the start of an hour, not a 15-min slot
     snow: bool = False
     max_gust: float | None = None
     min_feels: float | None = None
@@ -224,7 +239,10 @@ def assess_window(fc: PointForecast, name: str, day: date, window: tuple[time, t
         if not fc.slots15:
             v.total_mm += hr["mm"] * f
             if hr["mm"] > v.peak_mm_h:
-                v.peak_mm_h, v.peak_at = hr["mm"], hr["start"] + timedelta(minutes=30)
+                v.peak_mm_h, v.peak_at, v.peak_hourly = hr["mm"], hr["start"], True
+            seg = (max(hr["start"], start), min(hr["end"], end), hr["mm"] * f)
+            if (seg[1] - seg[0]) >= timedelta(minutes=30) and (v.driest is None or seg[2] < v.driest[2]):
+                v.driest = seg
         if hr["prob"] is not None:
             v.max_prob = max(v.max_prob or 0, int(hr["prob"]))
         if hr["snow"] > 0:
@@ -279,10 +297,13 @@ def describe(v: WindowVerdict) -> str:
     kind = "sleet/snow" if v.snow else intensity_label(v.peak_mm_h)
     line = f"{v.name} {span}: {kind} likely ({prob}), about {v.total_mm:.1f} mm in total"
     if v.peak_at is not None and v.peak_mm_h >= 0.5:
-        line += f", heaviest around {hm(v.peak_at)}"
+        if v.peak_hourly:
+            line += f", heaviest {hm(v.peak_at)}-{hm(v.peak_at + timedelta(hours=1))}"
+        else:
+            line += f", heaviest around {hm(v.peak_at)}"
     line += "."
     if v.driest and v.driest[2] < 0.1 and v.total_mm >= 0.3:
-        line += f" Driest half-hour: {hm(v.driest[0])}-{hm(v.driest[1])}."
+        line += f" Dry spell: {hm(v.driest[0])}-{hm(v.driest[1])}."
     return line
 
 
