@@ -8195,6 +8195,30 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Monster Jam Spring Event at London Stadium",
+          "category": "event",
+          "summary": "Tickets go on sale at 10:00 AM today for the high-octane Monster Jam return to the London Stadium next spring, perfect for a massive live sports and entertainment spectacle right in town.",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9mY0FjSV85Yjc5Rnl4NmVUXzdWNWJrRFI0NjRPZW5ySWUwVWlqNFdzZDc4M2ZzTUZCMmdYaGhlcFRFQjhOOFIzd0RkRkZneVJmdklmcG5BUkMyVlNBaVE?oc=5",
+          "date_info": "Tickets on sale today at 10am",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Kodak Retro Film Slide Keychain with Color E-Ink & Location Tracker",
+          "category": "product",
+          "summary": "A genuinely clever and pocket-friendly little gadget from Reto/Kodak that packs a color E-Ink display into a retro film slide keychain, doubling as a personal photo viewer and location tracker.",
+          "url": "https://www.designboom.com/technology/kodak-retro-film-slide-keychain-photos-color-e-ink-location-tracker-reto/",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
