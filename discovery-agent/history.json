@@ -8219,6 +8219,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "UFC Returns to London at The O2",
+          "category": "event",
+          "summary": "Mixed martial arts is back at The O2 for an electric spring fight night, bringing top-tier action right back to the capital.",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1LZXdSeUFsRi1PYWp2SGxUOC1zVVVkSzNQd1FOaFJYTGd0TnU2WnBHQ1RYZHFjN1AxN0EwUy1TdHpfTVQ4VHZWTS1SOUplaW80ODVyY3k1ZFFIZi1hbERxeEtPX0owTjhxQ3RBekgwbWtLazBvcFYwQ05n?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Event on March 20",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Dior's Haruki Murakami 'Norwegian Wood' Book Tote Capsule",
+          "category": "drop",
+          "summary": "Dior translates Haruki Murakami’s iconic novel into a striking new leather goods and apparel capsule for fans of high-concept literary fashion.",
+          "url": "https://hypebeast.com/2026/12/dior-haruki-murakami-norwegian-wood-book-tote-leather-goods-apparel-release-info",
+          "date_info": "Releasing soon",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Portronics Twins Sleep A1 and Doze Sleep Tech",
+          "category": "product",
+          "summary": "An ultra-budget-friendly sleep tech drop under ₹3,000 designed to track and optimize your rest, making clever wellness gadgets surprisingly affordable.",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDNVpHZ0JyaHFGZzQwMWRiUXFPdlhmZlFWTG1NZVk2dEdFcWNGd2h4Yi0xYTM3ckltVFFESjlvcHc3Qk1oWHBvcG5xZGtDQVdSVmVRMmdBSXhjbDA?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
