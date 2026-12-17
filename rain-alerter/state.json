@@ -1,1 +1,16 @@
-{}
+{
+  "morning": {
+    "date": "2026-12-17",
+    "evening": {
+      "mm": 0.0,
+      "prob": 6,
+      "wet": false
+    },
+    "morning": {
+      "mm": 0.0,
+      "prob": 8,
+      "wet": false
+    },
+    "sent": false
+  }
+}
