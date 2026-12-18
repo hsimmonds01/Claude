@@ -8252,6 +8252,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Xiaomi Electric Shaver with Magnetic Head & 60-Day Battery",
+          "category": "product",
+          "summary": "A clever, highly functional grooming gadget featuring a magnetic head design and an impressive 60-day battery life, hitting the sweet spot for affordable, smart tech.",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdlRSckdFVlNORUh5Z0hrZDJ6VmpMdWtsTmgyWFNMU194enh0Q0VMU2VpUUczcE1mdGMydUpCcV9qMERDTGpHZ1pmN1BhMW5HNEJoclpnNmtOc0RVTk9jbzlOQ2ZZUzJnUVo4X2UtVEJVNUg5dmFrQWlCTVpkUVV5bFRYc3RxNDV5S3BzTEpiOU1xQmtlLWdDalktNnhYcW9xVkczYkI0eUM2cG5HSTU0M3lJbTctbW84MGo3RGIxXzdMQkk?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Slam City Skates x New Balance Numeric 440",
+          "category": "drop",
+          "summary": "Celebrating 40 years of Slam City Skates, this clean New Balance Numeric 440 collaboration drops as a great piece of skate heritage streetwear history.",
+          "url": "https://www.highsnobiety.com/p/slam-city-skates-new-balance-numeric-440/",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Twickenham Allianz Stadium Approved for Major Concerts",
+          "category": "event",
+          "summary": "Twickenham has officially been given the green light to operate as a major stadium concert venue, opening up a massive new capacity for upcoming London stadium gigs.",
+          "url": "https://www.timeout.com/london/news/twickenham-allianz-stadium-concert-venue-approved-121726",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
