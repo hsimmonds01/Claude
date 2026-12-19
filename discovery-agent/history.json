@@ -8285,6 +8285,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Kith x 'The Lord of the Rings' Collection Featuring Elijah Wood",
+          "category": "drop",
+          "summary": "Elijah Wood steps back into Middle-earth to front Kith's latest cinematic capsule collection, blending fantasy nostalgia with sharp streetwear design.",
+          "url": "https://hypebeast.com/2026/12/kith-lord-of-the-rings-elijah-wood-collection-release-info",
+          "date_info": "Out now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Uniqlo Celebrates 40 Years of 'Final Fantasy' Graphic Tees",
+          "category": "drop",
+          "summary": "A clean, affordable five-piece graphic tee collection celebrating four decades of Final Fantasy, hitting shelves right in time for late-year pickups.",
+          "url": "https://hypebeast.com/2026/12/uniqlo-ut-final-fantasy-40th-anniversary-collection-release-info",
+          "date_info": "Just announced",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Apple Original Films 'F1' Fan-First Premiere Screenings",
+          "category": "film",
+          "summary": "Tickets have just gone on sale for special fan-first preview screenings of the upcoming Formula 1 movie, a prime pick for big-screen motorsport fans.",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNMUQ0RFpOc2l5d3RVNzBOTGdrSFJzMlJwTndXdjBsWTVCMEJsUWNZRngzTFU1OFJnV3cyZmNPVlhDVFh6UGtyM2RJdTlEZlQxRjRrZ3B5ZmF4endpSHRMRDFhSlA5NkVDY0VCdmdiblBaSWdOSHBCcm02UW5aVnotU2hCY29OZFpyMEFGUF9QeENfV3pjbzE0MDR5SHNMWXlCRS1wdjdZUG8taHNFMzJXcDVOd1UxSDRRRHQxZzZfTGlmbmRUMTVGbTR4WU9TRllxSFcwVXZ6TU5zdW03WldEZkxZV1hOM3R0RXRsZ29WRUtGbDd0UFhfUGQxYkZtX3RfNkF5QQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Sweet'n Savoury Studio 3D Prints Hingeless Magnetic Sunglasses",
+          "category": "product",
+          "summary": "Clever design object territory: 3D-printed hingeless sunglasses that snap shut into a tight magnetic loop when you take them off.",
+          "url": "https://www.designboom.com/design/sweet-n-savoury-studio-3d-print-hingeless-sunglasses-magnetic-loop-through-everything-999/",
+          "date_info": "Just revealed",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
