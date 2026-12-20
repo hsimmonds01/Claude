@@ -8327,6 +8327,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Star Wars: A New Hope in IMAX 70mm",
+          "category": "film",
+          "summary": "The original sci-fi epic is heading to IMAX 70mm for a massive screen re-release, giving big-screen film fans a rare chance to catch it in its ultimate analog format.",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeHdRZnl4MnlxUnRGNC1sOS1OTF9iVWd5VjBZRm5CX05HanJxdTJuRHV2UXRPNnh4M3BVN2xhTVJ6TU1Ea1BKaVlja0FZdkRxR2tjN212Ul82cXcyZWxiSXJQOS1TcFlEV01Pc2dheTNpblk5bW85dEFLOTVrMzdaVHRNekZGTW1fLU42NjdXVVhSRmRLekViSjhfSlNDdFZISmFiSFA4bnFQOFVudnBkVEsxN1A?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Screening dates upcoming",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "SUBU x MoMA Winter Slippers",
+          "category": "drop",
+          "summary": "MoMA and SUBU have teamed up to turn three modern art icons into clever, insulated winter slip-ons with serious design credentials.",
+          "url": "https://hypebeast.com/2026/12/subu-and-moma-turn-three-modern-art-icons-into-winter-slippers",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Slam City Skates x adidas Samba 'Slamba'",
+          "category": "drop",
+          "summary": "London skate institution Slam City Skates is celebrating its 40th anniversary by giving the iconic adidas Samba a scaly Predator-tongue remix.",
+          "url": "https://www.google.com/search?q=Slam+City+Skates+x+adidas+Samba+%27Slamba%27",
+          "date_info": "Dropping for 40th anniversary",
+          "urgency": "this-week",
+          "link_status": "search"
+        },
+        {
+          "title": "New Balance Made in UK 991v1 in Harris Tweed",
+          "category": "drop",
+          "summary": "A premium British build fusing classic Harris Tweed and luxe leather in rich earth tones for winter.",
+          "url": "https://hypebeast.com/2026/12/new-balance-made-in-uk-991v1-tweed-luxe-leather-raven-chipmunk-m991ht1-release-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
