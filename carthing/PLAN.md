@@ -53,8 +53,8 @@ data cable and a microSD card). Nothing needs buying yet.
 | Hub event handling, ack, staleness, static serving, proxy allowlist | Tested: `hub/test_hub.py` (10 tests) |
 | Open-Meteo request and rain thresholds | Same API and thresholds as rain-alerter (production) |
 | TfL BikePoint fields | Same fields as dock-alerter (production) |
-| TfL `/Line/northern/Status` and `/Arrivals` shapes | **Unverified.** The dev sandbox can't reach TfL |
-| ESPN schedule JSON and Chelsea team id `363` | **Unverified.** Unofficial API, may change without notice |
+| TfL BikePoint (incl. `NbStandardBikes`), `/Line/northern/Status`, `/Line/northern/Arrivals/{stop}?direction=` | **Checked live 20 Dec 2026** |
+| ESPN schedule (results + `?fixture=true`), team id `363` = Chelsea, league `all` includes cups | **Checked live 20 Dec 2026.** Unofficial and undocumented, so it could change without notice |
 | Claude Code hook event names and payload fields (`session_id`, `cwd`, `hook_event_name`, `message`) | From the hooks docs as I remember them. **Verify** against the installed version. The Claude desktop app's Code sessions are assumed to read `~/.claude/settings.json` too, which also needs verifying |
 | Car Thing key codes, wheel axis | **Unknown until plugged in.** The Key Tester screen exists for this |
 | Bluetooth PAN to iPhone | **Unknown.** See `device/BRINGUP.md` §6 |

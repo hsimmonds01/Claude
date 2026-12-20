@@ -2,10 +2,9 @@
  * Where the numbers come from. Each source has a live loader and a mock (used
  * with ?mock=1 for previews and for testing without network).
  *
- * VERIFIED vs NOT: Open-Meteo and the TfL BikePoint shape are the same ones
- * the rain-alerter and dock-alerter already use in production. The TfL tube
- * endpoints, ESPN and the hub are written from documentation/memory and are
- * marked UNVERIFIED until checked against a live response -- see PLAN.md.
+ * VERIFIED against live responses on 20 Dec 2026: Open-Meteo (same as
+ * rain-alerter), TfL BikePoint / Line Status / Line Arrivals, ESPN schedule.
+ * See PLAN.md for what is still unverified.
  */
 (function () {
   "use strict";
@@ -72,12 +71,12 @@
     const props = {};
     (json.additionalProperties || []).forEach((p) => (props[p.key] = p.value));
     const num = (k) => (k in props ? Number(props[k]) : null);
-    const bikes = num("NbBikes"), ebikes = num("NbEBikes");
+    const bikes = num("NbBikes"), ebikes = num("NbEBikes"), std = num("NbStandardBikes");
     return {
       name: (json.commonName || "").split(",")[0],
       bikes,
       ebikes,
-      standard: bikes !== null && ebikes !== null ? bikes - ebikes : bikes,
+      standard: std !== null ? std : bikes !== null && ebikes !== null ? bikes - ebikes : bikes,
       emptyDocks: num("NbEmptyDocks"),
       totalDocks: num("NbDocks"),
     };
@@ -98,7 +97,8 @@
   });
 
   // ------------------------------------------------------------------- tube
-  // UNVERIFIED shapes: /Line/{id}/Status and /Line/{id}/Arrivals/{stop}.
+  // /Line/{id}/Status (severity 10 = Good Service) and
+  // /Line/{id}/Arrivals/{stop}?direction=inbound|outbound (seconds to station).
 
   CT.defineSource("tube", {
     every: cfg.refresh.tube,
@@ -127,8 +127,9 @@
   });
 
   // ---------------------------------------------------------------- chelsea
-  // UNVERIFIED: ESPN's public (undocumented) site API. Kept behind one parse
-  // function so swapping provider later touches one place.
+  // ESPN's public but undocumented site API -- could change without notice,
+  // so it's kept behind one parse function. Events arrive unsorted; scores
+  // are objects ({displayValue}) on results and absent on fixtures.
 
   function parseEspnEvent(ev) {
     const comp = (ev.competitions || [])[0] || {};

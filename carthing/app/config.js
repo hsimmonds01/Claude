@@ -43,9 +43,10 @@ window.CT_CONFIG = {
   // (e.g. "940GZZLUBOR" style NaPTAN id) -- set it in config.local.js.
   tube: { line: "northern", stationId: null, stationLabel: null, direction: null },
 
-  // Chelsea corner. ESPN's public scoreboard JSON (unofficial, unverified --
-  // see PLAN.md). 363 is believed to be Chelsea's ESPN team id: VERIFY.
-  chelsea: { espnTeamId: "363", league: "eng.1" },
+  // Chelsea corner. ESPN's public (unofficial, undocumented) site API.
+  // Checked live 20 Dec 2026: team 363 = Chelsea; league "all" = every
+  // competition (cups too), "eng.1" = Premier League only.
+  chelsea: { espnTeamId: "363", league: "all" },
 
   // Claude buddy: how long "done" stays green before fading to idle.
   claude: { doneFadeMinutes: 15, pollSeconds: 2 },
