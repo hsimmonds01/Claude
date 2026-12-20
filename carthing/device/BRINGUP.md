@@ -48,6 +48,12 @@ time).
   password) or `ssh root@172.16.42.2` (nixos).
 - Note the **PC's** address on that link (`ipconfig` on Windows). That's
   the `hubUrl` for the desk device, e.g. `http://172.16.42.1:8765`.
+- **Lock it down straight away** (the yocto dev image has an empty root
+  password): add your SSH public key to `/root/.ssh/authorized_keys`, confirm
+  you can log in with it, then disable password login (`PermitRootLogin
+  prohibit-password` and `PasswordAuthentication no` in `sshd_config`) or set
+  a strong root password. Do **not** turn on Windows Internet Connection
+  Sharing for that USB link while the password is empty.
 
 ## 4. Put our screens on
 
@@ -81,7 +87,14 @@ sends wheel events, and the dial press sends `Enter`.
 
 ## 7. Desk device (Claude buddy)
 
-USB to the PC, `profile: "desk"` and `hubUrl` in `config.local.js`. On the
-PC, run `hub/start-hub.bat` and install the hooks (see `../README.md`).
-Windows Firewall will ask about Python the first time. Allow it on
-**Private** networks only.
+USB to the PC, `profile: "desk"`, `hubUrl` and `hubToken` in
+`config.local.js`. On the PC:
+
+1. Make a token and save it in `hub/hub-token.txt` (see `../README.md`).
+2. Start the hub on this PC **and** the USB link, never every network:
+   `py -3 hub.py --host 127.0.0.1 --host 172.16.42.1` (use the address from
+   §3). Both share one scoreboard: the PC's hooks use `127.0.0.1`, the Car
+   Thing uses `172.16.42.1`. It refuses to start without the token. It also
+   fails to start if the USB link isn't up yet, so plug the device in first.
+3. Windows Firewall will ask about Python. Allow **Private** networks only,
+   and check the USB link isn't classed as Public.

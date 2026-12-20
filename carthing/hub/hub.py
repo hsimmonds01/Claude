@@ -11,25 +11,41 @@ What it does:
   4. Forwards a few outside-world requests (/proxy) for that browser preview,
      because browsers block cross-site requests the device kiosk doesn't.
 
-Standard library only: no pip install needed. Python 3.9+.
+Standard library only: no pip install needed. Python 3.10+.
+
+Security model:
+  - Listens on this PC only (127.0.0.1) unless you pass one specific --host.
+    It will never listen on every network (0.0.0.0).
+  - A non-local --host needs a secret token (CARTHING_TOKEN env var or
+    hub/hub-token.txt, git-ignored). Other machines must send it as X-CT-Token.
+  - No CORS headers, Host header checked, POSTs must be application/json:
+    together these stop websites you visit from reading or poking the hub.
 
 Run:   python hub.py            (then open http://localhost:8765/)
-       python hub.py --port 9000 --host 127.0.0.1
+       python hub.py --port 9000
+       python hub.py --host 172.16.42.1     (Car Thing over USB; needs a token)
 """
 
 from __future__ import annotations
 
 import argparse
+import hmac
+import ipaddress
 import json
 import mimetypes
+import os
 import re
+import socket
+import socketserver
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Callable
 
 APP_DIR = (Path(__file__).resolve().parent.parent / "app").resolve()
 
@@ -37,6 +53,16 @@ APP_DIR = (Path(__file__).resolve().parent.parent / "app").resolve()
 PROXY_HOSTS = {"api.tfl.gov.uk", "api.open-meteo.com", "site.api.espn.com"}
 PROXY_CACHE_SECONDS = 15
 PROXY_TIMEOUT = 15
+PROXY_MAX_ENTRIES = 64            # cache size cap, so requests can't grow memory forever
+PROXY_MAX_BYTES = 2 * 1024 * 1024  # biggest upstream reply we will hold
+
+# --- security limits (see the review notes in README.md) ---------------------
+MAX_BODY_BYTES = 256 * 1024
+SOCKET_TIMEOUT = 10        # seconds a client may stall before its thread is freed
+MIN_TOKEN_LENGTH = 24      # a short shared secret is guessable
+TOKEN_ENV = "CARTHING_TOKEN"
+TOKEN_FILE = Path(__file__).resolve().parent / "hub-token.txt"  # git-ignored
+LOCAL_NAMES = {"localhost", "127.0.0.1", "::1"}
 
 # A session that has said nothing for this long while "working" is assumed to
 # have died (closed window, crash) and is shown as idle.
@@ -113,46 +139,147 @@ class Board:
         return {"sessions": out, "now": int(now * 1000)}
 
 
+class ResponseTooLarge(Exception):
+    pass
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse to follow redirects. The allowlist is checked on the URL we were
+    asked for; a redirect could otherwise hop to a host that is not on it."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def read_capped(stream, limit: int) -> bytes:
+    """Read at most `limit` bytes; raise if the source has more."""
+    data = stream.read(limit + 1)
+    if len(data) > limit:
+        raise ResponseTooLarge()
+    return data
+
+
+_OPENER = urllib.request.build_opener(NoRedirect)
+
+
+def fetch_upstream(url: str) -> tuple[int, bytes]:
+    req = urllib.request.Request(url, headers={"User-Agent": "carthing-hub/1", "Accept": "application/json"})
+    try:
+        with _OPENER.open(req, timeout=PROXY_TIMEOUT) as resp:
+            return resp.status, read_capped(resp, PROXY_MAX_BYTES)
+    except urllib.error.HTTPError as exc:  # includes un-followed redirects
+        try:
+            return exc.code, read_capped(exc, PROXY_MAX_BYTES)
+        except ResponseTooLarge:
+            return 502, json.dumps({"error": "ResponseTooLarge"}).encode()
+    except ResponseTooLarge:
+        return 502, json.dumps({"error": "ResponseTooLarge"}).encode()
+    except Exception as exc:  # network down etc.
+        return 502, json.dumps({"error": exc.__class__.__name__}).encode()
+
+
+def allowed_proxy_url(url: str) -> bool:
+    try:
+        p = urllib.parse.urlparse(url)
+        # No user:pass@ tricks, and no odd ports: plain https to a listed host.
+        return (
+            p.scheme == "https"
+            and p.hostname in PROXY_HOSTS
+            and p.username is None
+            and p.password is None
+            and p.port in (None, 443)
+        )
+    except ValueError:
+        return False
+
+
 class ProxyCache:
-    def __init__(self):
+    def __init__(self, fetch: Callable[[str], tuple[int, bytes]] = fetch_upstream, max_entries: int = PROXY_MAX_ENTRIES):
         self._lock = threading.Lock()
-        self._cache: dict[str, tuple[float, int, bytes]] = {}
+        self._cache: OrderedDict[str, tuple[float, int, bytes]] = OrderedDict()
+        self._fetch = fetch
+        self._max = max_entries
 
     def get(self, url: str) -> tuple[int, bytes]:
-        host = urllib.parse.urlparse(url).hostname or ""
-        if urllib.parse.urlparse(url).scheme != "https" or host not in PROXY_HOSTS:
-            return 403, json.dumps({"error": f"host not allowed: {host}"}).encode()
+        if not allowed_proxy_url(url):
+            return 403, json.dumps({"error": "host not allowed"}).encode()
         with self._lock:
             hit = self._cache.get(url)
             if hit and time.time() - hit[0] < PROXY_CACHE_SECONDS:
                 return hit[1], hit[2]
-        req = urllib.request.Request(url, headers={"User-Agent": "carthing-hub/1", "Accept": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=PROXY_TIMEOUT) as resp:
-                status, body = resp.status, resp.read()
-        except urllib.error.HTTPError as exc:
-            status, body = exc.code, exc.read()
-        except Exception as exc:  # network down etc.
-            return 502, json.dumps({"error": exc.__class__.__name__}).encode()
+        status, body = self._fetch(url)
         with self._lock:
             self._cache[url] = (time.time(), status, body)
+            self._cache.move_to_end(url)
+            while len(self._cache) > self._max:
+                self._cache.popitem(last=False)  # drop the oldest
         return status, body
 
 
-def make_handler(board: Board, proxy: ProxyCache):
+def is_loopback(address: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(address.split("%")[0])
+    except ValueError:
+        return False
+    if getattr(ip, "ipv4_mapped", None):
+        ip = ip.ipv4_mapped
+    return ip.is_loopback
+
+
+def is_authorised(client_ip: str, supplied: str | None, token: str | None) -> bool:
+    """Same-machine clients are trusted (the browser-side defences are Host
+    checking, no CORS, and JSON-only POSTs). Anything else must present the
+    shared token."""
+    if is_loopback(client_ip):
+        return True
+    if not token or not supplied:
+        return False
+    return hmac.compare_digest(supplied.encode(), token.encode())
+
+
+def load_token(env=None, path: Path = TOKEN_FILE) -> str | None:
+    """Token comes from the CARTHING_TOKEN env var, else hub-token.txt (both
+    stay out of git). Returns None if neither is set."""
+    env = os.environ if env is None else env
+    value = (env.get(TOKEN_ENV) or "").strip()
+    if value:
+        return value
+    try:
+        return path.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
+
+
+def host_name(header: str | None) -> str:
+    """'localhost:8765' -> 'localhost', '[::1]:8765' -> '::1'."""
+    h = (header or "").strip().lower()
+    if h.startswith("["):
+        end = h.find("]")
+        return h[1:end] if end > 0 else ""
+    return h.rsplit(":", 1)[0] if h.count(":") == 1 else h
+
+
+def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extra_hosts: frozenset = frozenset()):
+    allowed_hosts = LOCAL_NAMES | set(extra_hosts)
+
     class Handler(BaseHTTPRequestHandler):
         server_version = "carthing-hub/1"
+        timeout = SOCKET_TIMEOUT  # a silent client must not hold a thread forever
 
         def log_request(self, code="-", size="-"):  # quieter: only real errors
             if str(code) >= "400" and str(code) != "404":
                 super().log_request(code, size)
 
+        # NOTE: deliberately no Access-Control-Allow-* headers. Without them a
+        # browser will not let a web page on another site read our replies, so
+        # a site you happen to visit cannot read your Claude sessions from
+        # http://localhost:8765. Our own pages are same-origin, and the device
+        # kiosk runs with web security off, so neither needs CORS.
         def _send(self, status: int, body: bytes, ctype: str = "application/json"):
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
@@ -160,10 +287,37 @@ def make_handler(board: Board, proxy: ProxyCache):
         def _json(self, status: int, obj):
             self._send(status, json.dumps(obj).encode())
 
+        def _gate(self) -> bool:
+            """Checks every request. Returns False after sending the refusal."""
+            # Host check defeats DNS rebinding: a hostile site that re-points
+            # its own name at 127.0.0.1 still sends its own name as Host.
+            if host_name(self.headers.get("Host")) not in allowed_hosts:
+                self._json(403, {"error": "bad host"})
+                return False
+            if not is_authorised(self.client_address[0], self.headers.get("X-CT-Token"), token):
+                self._json(401, {"error": "token required"})
+                return False
+            return True
+
+        def _discard_pending(self, limit: int = 64 * 1024):
+            self.connection.settimeout(0.2)
+            try:
+                buffered = self.rfile.peek(1) if hasattr(self.rfile, "peek") else b""
+                if buffered:
+                    self.rfile.read(min(len(buffered), limit))
+                self.connection.recv(limit)
+            except (OSError, ValueError):
+                pass
+            finally:
+                self.connection.settimeout(SOCKET_TIMEOUT)
+
         def do_OPTIONS(self):
-            self._send(204, b"")
+            if self._gate():
+                self._send(204, b"")
 
         def do_GET(self):
+            if not self._gate():
+                return
             url = urllib.parse.urlparse(self.path)
             if url.path == "/health":
                 return self._json(200, {"ok": True})
@@ -196,9 +350,28 @@ def make_handler(board: Board, proxy: ProxyCache):
             self._send(200, target.read_bytes(), ctype)
 
         def do_POST(self):
+            if not self._gate():
+                return
             url = urllib.parse.urlparse(self.path)
-            length = min(int(self.headers.get("Content-Length") or 0), 256 * 1024)
+            declared = self.headers.get("Content-Length")
+            if declared is None:
+                length = 0
+            elif re.fullmatch(r"[0-9]{1,9}", declared.strip()):
+                length = int(declared)
+            else:
+                # We can't tell how much body follows. Swallow what has already
+                # arrived, or closing with unread data makes the OS reset the
+                # connection and the client never sees our 400.
+                self._discard_pending()
+                return self._json(400, {"error": "bad Content-Length"})
+            if length > MAX_BODY_BYTES:
+                return self._json(413, {"error": "body too large"})
             raw = self.rfile.read(length) if length else b""
+            # Browsers let any web page send text/plain or form POSTs with no
+            # permission check; JSON forces a permission check that we refuse.
+            ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            if ctype != "application/json":
+                return self._json(415, {"error": "send application/json"})
             try:
                 payload = json.loads(raw.decode("utf-8-sig") or "{}")
             except ValueError:
@@ -214,22 +387,78 @@ def make_handler(board: Board, proxy: ProxyCache):
     return Handler
 
 
-def serve(host: str, port: int) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer((host, port), make_handler(Board(), ProxyCache()))
-    server.daemon_threads = True
-    return server
+def serve_many(hosts: list[str], port: int, token: str | None = None) -> list[ThreadingHTTPServer]:
+    """One server per address, all sharing one scoreboard and one proxy cache.
+    Used so the PC's hooks (127.0.0.1) and the Car Thing (USB-link address)
+    see the same sessions. Every address is validated before any is opened."""
+    board, proxy = Board(), ProxyCache()
+    for host in hosts:
+        _check_bind(host, token)
+    servers: list[ThreadingHTTPServer] = []
+    try:
+        for host in hosts:
+            servers.append(_make_server(host, port, token, board, proxy))
+    except OSError:
+        for s in servers:
+            s.server_close()
+        raise
+    return servers
+
+
+def serve(host: str, port: int, token: str | None = None) -> ThreadingHTTPServer:
+    return serve_many([host], port, token)[0]
+
+
+def _check_bind(host: str, token: str | None) -> None:
+    if host in ("", "0.0.0.0", "::"):
+        raise ValueError("Refusing to listen on every network. Give one address, e.g. --host 172.16.42.1")
+    on_this_pc_only = host == "localhost" or is_loopback(host)
+    if not on_this_pc_only and (not token or len(token) < MIN_TOKEN_LENGTH):
+        raise ValueError(
+            f"Listening on {host} lets other machines connect, so a token of at least "
+            f"{MIN_TOKEN_LENGTH} characters is required ({TOKEN_ENV} or {TOKEN_FILE.name})."
+        )
+
+
+class HubServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, address, handler):
+        if ":" in address[0]:
+            self.address_family = socket.AF_INET6
+        super().__init__(address, handler)
+
+    def server_bind(self):
+        # The stock version calls socket.getfqdn(), a reverse-DNS lookup that
+        # took ~5s per address on Windows and tells us nothing we use.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+def _make_server(host: str, port: int, token: str | None, board: Board, proxy: ProxyCache) -> ThreadingHTTPServer:
+    # Accept the address we are bound to as a Host value too (e.g. 172.16.42.1).
+    return HubServer((host, port), make_handler(board, proxy, token, frozenset({host.lower()})))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    # 0.0.0.0 so the Car Thing can reach it over the USB network link.
-    ap.add_argument("--host", default="0.0.0.0")
+    # Same-PC only by default. For the Car Thing, pass the PC's address on the
+    # USB link (see device/BRINGUP.md) and set a token.
+    ap.add_argument("--host", action="append", help="address to listen on; repeat for more (default 127.0.0.1 only)")
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
-    server = serve(args.host, args.port)
-    print(f"Car Thing hub running. Preview: http://localhost:{args.port}/   (Ctrl+C to stop)")
+    hosts = args.host or ["127.0.0.1"]
     try:
-        server.serve_forever()
+        servers = serve_many(hosts, args.port, load_token())
+    except ValueError as exc:
+        raise SystemExit(f"Not started: {exc}")
+    except OSError as exc:
+        raise SystemExit(f"Not started: could not listen on {', '.join(hosts)}:{args.port} ({exc.strerror or exc})")
+    for s in servers[1:]:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+    print(f"Car Thing hub running on {', '.join(hosts)}. Preview: http://localhost:{args.port}/   (Ctrl+C to stop)")
+    try:
+        servers[0].serve_forever()
     except KeyboardInterrupt:
         print("\nstopped")
 

@@ -22,8 +22,8 @@ technical plug-in-day steps are in `device/BRINGUP.md`.
 2. Download this repo. On GitHub: green **Code** button → **Download ZIP**.
    Unzip it somewhere.
 3. Open `carthing\hub` and double-click **start-hub.bat**. A black window
-   opens. Leave it open. If Windows asks about the firewall, tick
-   **Private networks** only and click **Allow**.
+   opens. Leave it open. It only listens on your own PC, so Windows should
+   not ask about the firewall. If it does, click **Cancel** (don't allow).
 4. In your browser, go to **http://localhost:8765/**. That's the real screen
    with live data.
    - Click on the page, then use the **← →** arrow keys as the dial,
@@ -51,6 +51,25 @@ as normal.
 
 Sessions on your **phone or the web** run in the cloud and can't reach your
 PC. Covering those is phase 3 in `PLAN.md`.
+
+What the hub learns from the hooks: only the session id, the **name of the
+folder** Claude is working in, and Claude's permission-prompt text. It keeps
+them in memory (nothing is saved to disk) and only your own PC can ask for
+them. If you work in folders whose names are sensitive (client names, say),
+turn the hooks off for those sessions or remove them from `settings.json`.
+
+## How the hub is locked down
+
+- Listens on `127.0.0.1` only. It refuses to listen on every network.
+- No CORS headers, a Host-header check and JSON-only POSTs, so a website you
+  visit can't read or poke it.
+- Anything that isn't your own PC (the Car Thing) must send a secret token,
+  and the hub won't start for a non-local address without one. Make a token
+  with `python -c "import secrets; print(secrets.token_urlsafe(32))"`, put it
+  in `hub/hub-token.txt` (git-ignored) and as `hubToken` in the device's
+  `config.local.js`.
+- `/proxy` only reaches three listed hosts over https, ignores redirects, and
+  caps cache and reply size.
 
 ## Your private settings
 

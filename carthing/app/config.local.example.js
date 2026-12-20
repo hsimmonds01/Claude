@@ -20,4 +20,9 @@ window.CT_LOCAL = {
 
   // Where the PC hub is, as seen from the device over USB.
   // hubUrl: "http://172.16.42.1:8765",
+
+  // Shared secret for the hub. Only needed on the device (the PC browser
+  // preview doesn't use one). Must match CARTHING_TOKEN / hub/hub-token.txt on
+  // the PC. Make one with:  python -c "import secrets; print(secrets.token_urlsafe(32))"
+  // hubToken: "...",
 };

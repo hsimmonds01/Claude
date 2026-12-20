@@ -22,7 +22,8 @@
 
   const config = deepMerge(window.CT_CONFIG || {}, window.CT_LOCAL || {});
   if (params.get("profile")) config.profile = params.get("profile");
-  if (params.get("hub")) config.hubUrl = params.get("hub");
+  // No ?hub= override on purpose: a crafted link could point the page at
+  // someone else's server. hubUrl comes only from config files.
   if (params.get("proxy") === "1") config.useProxy = true;
 
   const CT = (window.CT = {
@@ -98,12 +99,15 @@
     opts = opts || {};
     const outside = /^https?:\/\//.test(url) && !(config.hubUrl && url.startsWith(config.hubUrl));
     const target = outside && config.useProxy ? CT.hub("/proxy?url=" + encodeURIComponent(url)) : url;
+    // The hub token goes ONLY to the hub, never to TfL/ESPN/etc.
+    const toHub = !outside || config.useProxy;
+    const headers = Object.assign({}, opts.headers, toHub && config.hubToken ? { "X-CT-Token": config.hubToken } : {});
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), opts.timeout || 12000);
     try {
       const res = await fetch(target, {
         method: opts.method || "GET",
-        headers: opts.headers,
+        headers,
         body: opts.body,
         signal: ctrl.signal,
         cache: "no-store",
