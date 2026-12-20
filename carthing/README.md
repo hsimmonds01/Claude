@@ -1,0 +1,84 @@
+# Car Thing: home dashboard and Claude buddy
+
+Turns old Spotify Car Things into two desk gadgets:
+
+- **Home:** commute board, clock, Chelsea, Spotify and a focus timer. Turn the
+  dial to flick between them. It jumps to the commute board by itself on
+  commute mornings and evenings, and to Chelsea when a match is live.
+- **Desk:** a Claude buddy. The whole screen goes **amber = needs you**,
+  **blue = working**, **green = done**. Press the dial to say "seen it".
+
+The design record and what's still unverified are in `PLAN.md`. The
+technical plug-in-day steps are in `device/BRINGUP.md`.
+
+![commute](docs/screens/commute.png)
+![claude](docs/screens/claude-needs-you.png)
+
+(Previews use made-up data. More in `docs/screens/`.)
+
+## Try it on your PC today (no Car Thing needed)
+
+1. Install **Python 3** from the Microsoft Store (search "Python 3.12" or newer).
+2. Download this repo. On GitHub: green **Code** button → **Download ZIP**.
+   Unzip it somewhere.
+3. Open `carthing\hub` and double-click **start-hub.bat**. A black window
+   opens. Leave it open. If Windows asks about the firewall, tick
+   **Private networks** only and click **Allow**.
+4. In your browser, go to **http://localhost:8765/**. That's the real screen
+   with live data.
+   - Click on the page, then use the **← →** arrow keys as the dial,
+     **Enter** as the dial press, and **1–4** as the preset buttons.
+   - Add `&mock=1` to the end of the address to see made-up data instead.
+
+## Make the Claude buddy react to Claude on your PC
+
+Claude Code can run a small command when things happen: you send a prompt,
+it uses a tool, it needs permission, it finishes. These are called "hooks".
+We use them to tell the hub.
+
+1. Open the file `%USERPROFILE%\.claude\settings.json` in Notepad. Paste
+   `%USERPROFILE%\.claude` into File Explorer's address bar to find it.
+   If the file doesn't exist, create it.
+2. Copy the `"hooks": { ... }` part of `carthing\hub\claude-hooks.json` into
+   it. If the file already has `"hooks"`, ask Claude to merge them rather
+   than pasting twice.
+3. Start a Claude Code session on the PC. With the hub running, open
+   http://localhost:8765/app/index.html?proxy=1&profile=desk and watch it
+   change as Claude works.
+
+If the hub isn't running, the hooks just fail quietly and Claude carries on
+as normal.
+
+Sessions on your **phone or the web** run in the cloud and can't reach your
+PC. Covering those is phase 3 in `PLAN.md`.
+
+## Your private settings
+
+Copy `app/config.local.example.js` to `app/config.local.js` and fill in your
+home bike dock and tube station. That file is **never uploaded** (it's
+git-ignored), because this repo is public and those say where you live.
+
+## Plug-in day (when you have the Car Things)
+
+Bring: both Car Things, the **original cable**, and ideally a USB-A to USB-C
+cable. Then start a Claude session and say "Car Thing plug-in day". Claude
+follows `device/BRINGUP.md`. Roughly:
+
+1. Hold **buttons 1 and 4** while plugging in. That puts it in flashing mode.
+2. Flash the base system (about 10 minutes).
+3. Press every button on the **Key Tester** screen so we learn its codes.
+4. Copy the screens across, pair with your iPhone hotspot (home device), or
+   point it at the hub (desk device).
+
+## Files
+
+| Path | What |
+|---|---|
+| `app/` | The screens (HTML/CSS/JS). `config.js` = public defaults |
+| `hub/` | PC hub (`hub.py`), its tests, `start-hub.bat`, `claude-hooks.json` |
+| `device/` | Plug-in day checklist and the Bluetooth tethering script (draft) |
+| `tools/screenshots.js` | Renders every screen and checks the dial/buttons logic |
+| `docs/screens/` | Preview images (made-up data) |
+
+Tests: `cd hub && python -m unittest test_hub`. Screens: start the hub,
+then run `node tools/screenshots.js`.

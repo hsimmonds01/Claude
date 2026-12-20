@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl.exe -s -m 2 -X POST http://127.0.0.1:8765/claude/event -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ]
+  }
+}

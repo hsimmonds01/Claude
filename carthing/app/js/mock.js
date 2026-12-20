@@ -1,0 +1,80 @@
+/*
+ * Made-up data for previews (?mock=1). Shapes match the live sources.
+ * Nothing here is real -- safe for a public repo.
+ */
+(function () {
+  "use strict";
+  const CT = window.CT;
+
+  function hourlyFor(ymd, rainy) {
+    const time = [], precipitation = [], precipitation_probability = [], temperature_2m = [], weather_code = [];
+    for (let h = 0; h < 24; h++) {
+      time.push(`${ymd}T${String(h).padStart(2, "0")}:00`);
+      const evening = h >= 16 && h <= 19;
+      precipitation.push(rainy && evening ? [0.4, 1.2, 0.8, 0.2][h - 16] : 0);
+      precipitation_probability.push(rainy && evening ? [45, 70, 65, 40][h - 16] : 10);
+      temperature_2m.push(4 + Math.round(4 * Math.sin(((h - 8) / 24) * Math.PI * 2) * 10) / 10);
+      weather_code.push(rainy && evening ? 61 : 2);
+    }
+    return { time, precipitation, precipitation_probability, temperature_2m, weather_code };
+  }
+
+  CT.mockData = {
+    weather() {
+      const ymd = CT.london().ymd;
+      const tomorrow = CT.london(new Date(CT.now().getTime() + 864e5)).ymd;
+      const a = hourlyFor(ymd, true), b = hourlyFor(tomorrow, false);
+      const hourly = {};
+      Object.keys(a).forEach((k) => (hourly[k] = a[k].concat(b[k])));
+      return {
+        current: { temperature_2m: 6.4, apparent_temperature: 3.1, weather_code: 2, wind_speed_10m: 14, is_day: 1 },
+        hourly,
+        daily: {
+          time: [ymd], temperature_2m_max: [8.2], temperature_2m_min: [2.9],
+          sunrise: [`${ymd}T08:02`], sunset: [`${ymd}T15:54`], precipitation_probability_max: [70],
+        },
+      };
+    },
+    bikes() {
+      const out = {};
+      const home = CT.config.homeDock || { id: "MOCK_HOME", label: "Home" };
+      out[home.id] = { label: home.label, name: "Home dock", bikes: 6, ebikes: 2, standard: 4, emptyDocks: 12, totalDocks: 18 };
+      const work = CT.config.workDock;
+      out[work.id] = { label: work.label, name: "Tooley Street", bikes: 19, ebikes: 1, standard: 18, emptyDocks: 3, totalDocks: 22 };
+      return out;
+    },
+    tube() {
+      return {
+        status: "Minor Delays", good: false, reason: "Northern Line: Minor delays due to an earlier signal failure.",
+        departures: [{ mins: 2, towards: "Morden" }, { mins: 5, towards: "Kennington" }, { mins: 9, towards: "Morden" }],
+      };
+    },
+    chelsea() {
+      const now = CT.now();
+      const live = CT.params.get("live") === "1";
+      const t = (id, name, abbr, side, score) => ({ id, name, abbr, side, score });
+      return {
+        live: live ? { date: now, comp: "PL", state: "in", clock: "67'", home: t("363", "Chelsea", "CHE", "home", "2"), away: t("1", "Visitors FC", "VIS", "away", "1") } : null,
+        last: { date: new Date(now - 4 * 864e5), comp: "PL", state: "post", clock: "FT", home: t("2", "Rivals", "RIV", "home", "0"), away: t("363", "Chelsea", "CHE", "away", "3") },
+        next: { date: new Date(now.getTime() + 3 * 864e5 + 3 * 36e5), comp: "PL", state: "pre", clock: "", home: t("363", "Chelsea", "CHE", "home", null), away: t("3", "Someone United", "SOM", "away", null) },
+      };
+    },
+    claude() {
+      const now = Date.now();
+      const which = CT.params.get("claude") || "needs";
+      const sessions = {
+        needs: [
+          { id: "a", state: "needs_you", project: "carthing", message: "Claude needs your permission to use Bash", updated: now - 40e3 },
+          { id: "b", state: "working", project: "dock-alerter", message: "", updated: now - 90e3 },
+        ],
+        working: [{ id: "b", state: "working", project: "dock-alerter", message: "", updated: now - 200e3 }],
+        done: [{ id: "c", state: "done", project: "fpl-agent", message: "", updated: now - 120e3 }],
+        idle: [],
+      }[which] || [];
+      return { sessions, now };
+    },
+    spotify() {
+      return { setup: true, playing: true, title: "A Made-Up Song", artist: "The Placeholders", art: null, progress: 83000, duration: 214000 };
+    },
+  };
+})();
