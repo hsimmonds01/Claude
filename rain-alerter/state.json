@@ -1,9 +1,9 @@
 {
   "afternoon": {
-    "date": "2026-12-17",
+    "date": "2026-12-21",
     "evening": {
       "mm": 0.0,
-      "prob": 0,
+      "prob": 96,
       "wet": false
     },
     "sent": false
