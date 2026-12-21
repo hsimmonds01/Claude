@@ -8369,6 +8369,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "LEGO 'Building Worlds' Exhibition at the Design Museum",
+          "category": "event",
+          "summary": "LEGO is bringing 90 years of design history to London's Design Museum for a major new exhibition exploring how the iconic brick shaped modern culture and architecture.",
+          "url": "https://hypebeast.com/2026/12/the-lego-exhibition-building-worlds-design-museum-london-info",
+          "date_info": "Opening soon in London",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "BURTON and UPPERVOID Après-Ski Collab",
+          "category": "drop",
+          "summary": "Snowboard heavyweight Burton has teamed up with Uppervoid for a sharp new limited-edition après-ski technical apparel collection.",
+          "url": "https://hypebeast.com/2026/12/burton-uppervoid-apres-ski-collection-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "CAN's London Terraced Home Redesign",
+          "category": "product",
+          "summary": "Architecture studio CAN has radically reimagined a London terraced house using a striking mix of Brazilian modernism and industrial metalwork.",
+          "url": "https://www.designboom.com/architecture/can-london-terraced-home-brazilian-modernism-industrial-metalwork-house-tropicalia/",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
