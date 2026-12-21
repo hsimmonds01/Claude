@@ -71,7 +71,7 @@
       "date": "Sun 10 Jan 2027",
       "opponent": "Manchester United",
       "windows": {
-        "ticket-application-window": "open"
+        "ticket-application-window": "scheduled"
       }
     },
     "7De8xGXpuVZY8CT1LKHCGV": {
@@ -130,8 +130,6 @@
     "LQKYY0qugPeQ6Z8BxWwnJ::window_announced::ticket-application-window": "2026-12-11T15:30:56.781130+00:00",
     "LQKYY0qugPeQ6Z8BxWwnJ::window_open::ticket-application-window": "2026-12-14T12:01:09.759263+00:00"
   },
-  "open_since": {
-    "6F0ZethNSGeAbTkGvSyiBR::window_open::ticket-application-window": "2026-12-21T12:01:12.728815+00:00"
-  },
+  "open_since": {},
   "schema_version": 1
 }
