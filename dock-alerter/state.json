@@ -1,9 +1,9 @@
 {
   "alerted": false,
   "last_alert_time": null,
-  "evening_alerted": false,
+  "evening_alerted": true,
   "evening_critical_alerted": true,
-  "evening_last_alert_time": null,
+  "evening_last_alert_time": "2026-12-22T17:30:57.540461+00:00",
   "bricklayers_alerted": false,
   "bricklayers_last_alert_time": null
 }
