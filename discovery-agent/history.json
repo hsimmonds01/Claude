@@ -8402,6 +8402,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "model": "gemini-3.5-flash-lite",
+      "items": [
+        {
+          "title": "Palace x Oakley Snowboarding Collection",
+          "category": "drop",
+          "summary": "Palace is teaming up with Oakley for a technical outerwear and accessories winter drop just in time for the post-Christmas freeze.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMWdvVVVjaXAzcTNqaFhNei1vRy1FbmN3SmRielE5aElxel9PbmdkZGljZy1qaDJHZUFyd0ZHcVpVS0RUd2g0c09OcE8zMzlGdXhydzJ6VEEwN3NCckNPMGxQMVN2R1F6czloNUx1WGRYeVdiRkVwN0ZkZ1RRZW1qMUlJc1N6d3ZD?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Drops December 26",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "AGNI ‘Kill Bill’ and ‘Perfect Blue’ VHS-Style Incense",
+          "category": "drop",
+          "summary": "Clever pop culture crossover packaging: AGNI is releasing cinematic incense packs styled inside iconic VHS tape boxes, launching out of Shibuya Parco.",
+          "url": "https://hypebeast.com/2026/12/agni-kill-bill-perfect-blue-movie-incense-shibuya-parco-pop-up",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "LEGO Ideas Winamp 2.0 Build",
+          "category": "product",
+          "summary": "An absurdly nostalgic, beautifully detailed 1,856-brick recreation of the legendary Winamp 2.0 audio player interface hitting the LEGO Ideas platform.",
+          "url": "https://hypebeast.com/2026/12/a-1856-piece-lego-winamp-2-0-build-hits-lego-ideas",
+          "date_info": "Crowdsourcing phase open now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Ressence Type 10 Monochromatic Oil Chamber Watch",
+          "category": "product",
+          "summary": "An avant-garde timepiece design featuring a watch mechanism completely sealed and floating inside a monochromatic oil chamber.",
+          "url": "https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/",
+          "date_info": "Just unveiled",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
