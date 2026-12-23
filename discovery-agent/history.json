@@ -8444,6 +8444,57 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "model": "gemini-flash-latest",
+      "items": [
+        {
+          "title": "IMAX Tickets Live: 'The Further Mis-Adventures of Cliff Booth'",
+          "category": "film",
+          "summary": "Tarantino's beloved stuntman returns to the big screen, with IMAX tickets officially opened and a fresh poster reveal. A must-book for premium large-format cinema fans before prime seats vanish.",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNM2hacWpxNUtaX1hYd3FsTzdxOWE3TmxUZXZVWEpDeUI2dE5KNk5sNXA0TE5LWERHVkFEZDVqZXlmVWd0a3lQcEhCa2tNQ2RmQ1RjLVNlWUVEdnY5T3VXZl9xZEpSVnpuU2w4VjhKTUVvMmNyMHdNTDMybnZCRDEyaDk4MTBTTTRhaXMw0gGQAUFVX3lxTE00TUlhOUh0c2hSWXBCTVdqWjZENzk5bFlsa0NlT01RWkw1LVgwdEZhQ2pncmQ3WDBZcHU5UmNIRFUzUHlnZURiSjRFNldzZ25GOHFJRTNMcFNJNDlrd0I2NHowXzlGcWlyeFoyUHRNUkc1YzNHZC1aeUZQUlBSSnBKcFFMOG5sd0hHNHZMb3pjdw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Nariaki Obukuro x SSZ x BEAMS T Triple Collab",
+          "category": "drop",
+          "summary": "London-based musician and producer Nariaki Obukuro links up with BEAMS' skate-and-surf division SSZ and BEAMS T for an exclusive capsule fusing streetwear staples with sound-system culture.",
+          "url": "https://hypebeast.com/2026/12/obukuro-nariaki-ssz-beams-t-collabo-release-info",
+          "date_info": "Releasing this week",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Lee Reissues Ultra-Rare 1942 'COWBOY S101' Archive Denim",
+          "category": "drop",
+          "summary": "A meticulous, stitch-for-stitch reproduction of Lee's wartime 1942 WWII-era S101 denim jacket and jeans, capturing historic transition details that vintage collectors obsess over.",
+          "url": "https://hypebeast.com/2026/12/lee-1942-cowboy-s101-reissue-denim-jacket-jeans-rekease-info",
+          "date_info": "Releasing late December 2026",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Brooks Brothers x EASTLOGUE Military-Ivy Capsule",
+          "category": "drop",
+          "summary": "Cult Korean outerwear label EASTLOGUE reinterprets classic Brooks Brothers tailoring through a sharp tactical-military lens, complete with heavy utilitarian hardware and modular layering.",
+          "url": "https://hypebeast.com/2026/12/brooks-brothers-eastlogue",
+          "date_info": "Available now online",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Miyoshi Rug x Pokémon 30th Anniversary Hand-Tufted Rugs",
+          "category": "product",
+          "summary": "Tokushima's premier heritage tufting studio Miyoshi Rug crafted massive, collector-grade Pikachu and Snorlax floor tapestries to celebrate 30 years of Pokémon.",
+          "url": "https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/",
+          "date_info": "Limited edition pre-orders live now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
