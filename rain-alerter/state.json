@@ -9,7 +9,7 @@
     "sent": false
   },
   "morning": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "evening": {
       "mm": 0.0,
       "prob": 0,
@@ -17,7 +17,7 @@
     },
     "morning": {
       "mm": 0.0,
-      "prob": 12,
+      "prob": 0,
       "wet": false
     },
     "sent": false
