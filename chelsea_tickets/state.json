@@ -7,7 +7,7 @@
       "date": "Sat 30 Jan 2027",
       "opponent": "Nottingham Forest",
       "windows": {
-        "ticket-application-window": "scheduled"
+        "ticket-application-window": "announced"
       }
     },
     "1CTJGlOsVK7SPgEFvlhFJd": {
@@ -71,7 +71,7 @@
       "date": "Sun 10 Jan 2027",
       "opponent": "Manchester United",
       "windows": {
-        "ticket-application-window": "scheduled"
+        "ticket-application-window": "closed"
       }
     },
     "7IKFpBGSMzdHCvyC40jyXM": {
@@ -93,6 +93,7 @@
   },
   "notified": {
     "16TraUTlMFnPzPnvRTZPHq::new_fixture": "2026-10-06T16:01:26.749807+00:00",
+    "16TraUTlMFnPzPnvRTZPHq::window_announced::ticket-application-window": "2026-12-24T12:01:12.074478+00:00",
     "16TraUTlMFnPzPnvRTZPHq::window_open::ticket-application-window": "2026-10-30T11:31:03.942739+00:00",
     "1CTJGlOsVK7SPgEFvlhFJd::new_fixture": "2026-10-06T16:01:27.011390+00:00",
     "1CTJGlOsVK7SPgEFvlhFJd::window_open::ticket-application-window": "2026-10-30T11:31:04.325985+00:00",
