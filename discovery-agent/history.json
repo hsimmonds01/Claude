@@ -8495,6 +8495,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Stüssy x Black Wanamaker Leather Boots",
+          "category": "drop",
+          "summary": "Stüssy has teamed up on a serious winter boot built from rugged black Wanamaker leather that packs major street cred without being a trainer. A solid cold-weather cop.",
+          "url": "https://www.highsnobiety.com/p/stussy-black-wanama-leather-boots/",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Eve Smart Thermostat for Apple Home",
+          "category": "product",
+          "summary": "Eve's new smart thermostat is dropping soon with zero subscription fees and native Apple integration, making it a genuinely clever home tech addition worth looking into.",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZ2tnMzY5aDhTOURxYTE5MGZsU09lYW1RNDNValZLcWphcFdGMnFEMF9XNXJMYVphWTRCZmkxb0ZKdXBrc1cyZW1jOERqRWx0TTlWbXppd2hUbTJOYTJUUVpzMlRxaC1rT0Z1MUY3WkUtb0ZfTTk3QV9kcUwweF91d3FIR0g4c0l1cjd0X2NrcDU1QVI1M3phbVNtTllYV1J3ZGphZm90MWVEX3RVcnJWMExMb3d5bWRfTUtzbHpyR1I0U2ZwZXpVUkhpT3BuTFB6Um56NEZXRFNmLVdGT0haV3o3VE92QQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Arriving soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Casio WS-1900H Digital Watch Drop",
+          "category": "product",
+          "summary": "Casio just launched the WS-1900H featuring a diver-inspired digital aesthetic, a bulletproof 10-year battery life, and an extremely affordable price point for everyday utility.",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZi1MN1lYUXh5QndrWHNhb3lmMW1qV2FHYXJZa2pYeHphT2FvMzNxSk85VmVQalNXTldCWWR5UmdxdG5FMWstMzhEd3dPMGw1VVltc1JMWWpsc09jRHNJVWxQSzBBX3RzNC15a1d2c0xYV1ZCSDUweDRUSEVLemlkTTY3T2szUFdhOUl1bkJyOFYyeUtjajlz?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Diljit Dosanjh at Wembley Stadium",
+          "category": "event",
+          "summary": "Massive live concert tickets are officially on sale for Diljit Dosanjh at Wembley Stadium, making it a top-tier London music event to lock down early.",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNb3BjYjNHaE1qSUNlNy1HWnNpWEhCbzlmRE5sajVxNC1UQXNkU3E2WDFrMHREQVUxSnJVanNxZ1QtYXgwQk50aEI4cFFUcDlwS0xXTUxSZ1NWNW5HbzhyMlRoMGg4OVp2NC14VExHdUtCT3laZHhoTUYzbGpGTTh2ZzlHdF9XSEpLcFo1aGFOOXZYTk9SRmVOV29MZw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
