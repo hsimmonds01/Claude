@@ -8537,6 +8537,30 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Kith & Columbia 40 Years of the Bugaboo Jacket",
+          "category": "drop",
+          "summary": "Kith and Columbia mark four decades of the iconic Bugaboo jacket with a heavyweight collaborative release, hitting that exact sweet spot for heritage outdoor design collabs.",
+          "url": "https://hypebeast.com/2026/12/kith-columbia-sportswear-celebrate-40-years-bugaboo-jacket-collaboration-release-info",
+          "date_info": "December release",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "LEGO Art Van Gogh 'Almond Blossom' Triptych",
+          "category": "product",
+          "summary": "A massive, beautifully intricate 2,903-piece LEGO Art brick triptych reimagining Van Gogh's classic 'Almond Blossom'—a genuinely stunning design object for the home.",
+          "url": "https://hypebeast.com/2026/12/lego-van-gogh-almond-blossom-2903-piece-triptych-set-release-info",
+          "date_info": "Available now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
