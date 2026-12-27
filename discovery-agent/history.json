@@ -8566,6 +8566,30 @@
       "date": "2026-12-26",
       "model": "gemini-flash-lite-latest",
       "items": []
+    },
+    {
+      "date": "2026-12-27",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Vertical Aluminum Turntable by Ruka Studio",
+          "category": "product",
+          "summary": "Ruka Studio's new vertical aluminum turntable transforms spinning records into kinetic wall art, marrying clever hi-fi design with striking minimalist aesthetics.",
+          "url": "https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Game Boy Cartridge Rhythm Game by Nanu Anyway",
+          "category": "product",
+          "summary": "A brilliant Kickstarter project that turns your own personal songs into a playable retro rhythm game using an actual Nintendo Game Boy cartridge.",
+          "url": "https://hypebeast.com/2026/12/nanu-anyway-nintendo-game-boy-music-cartridge-rhythm-game-kickstarter",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
