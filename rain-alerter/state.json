@@ -1,12 +1,8 @@
 {
   "afternoon": {
-    "date": "2026-12-24",
-    "evening": {
-      "mm": 0.0,
-      "prob": 4,
-      "wet": false
-    },
-    "sent": false
+    "date": "2026-12-28",
+    "sent": false,
+    "skipped": "bank holiday"
   },
   "morning": {
     "date": "2026-12-28",
