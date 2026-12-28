@@ -8590,6 +8590,30 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Nothing Phone (4c) Launch",
+          "category": "product",
+          "summary": "Nothing has officially teased its upcoming budget Phone (4c) ahead of its launch today, making it a great pick for checking out genuinely clever and affordable tech.",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQVDZBTVRmSzVUZmZZaHNmRXdyLXNHSUIwNHl6ei1VTkNIYWJQdkMzMHJWTFFJWDItSHVlNUdpekgxcTJ4X2FiNjVoMDNCSmM5eEVxZVR2c0ZIN0lyYjU5SXNQYklEMk1pSk5MUnhNdW5Yb1dYNGF4SnE0QnljYl9EVlZpT0lzUlNqRFN1dGZ2VGtXUHpnZDFhc1VZWHdyTi1NWVpxTG5uQ2k5eWN0VVJjTEF0RXBXVXhrWE9tWENUWTRiNmo5a0U1bUg4ZnZ4eXlmMXNkSFJKRzQ3cGtGSnc?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Launching 28 December",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Ruka Studio Vertical Aluminum Turntable",
+          "category": "product",
+          "summary": "A striking kinetic design object that transforms spinning vinyl records into vertical, wall-mounted art. A brilliant intersection of clever design and audiophile gear.",
+          "url": "https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
