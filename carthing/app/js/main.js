@@ -23,6 +23,8 @@
   const stage = h("div", { class: "stage" });
   const dimmer = h("div", { class: "dimmer" });
   app.append(bar, stage, dimmer);
+  // CSS hooks: which buddy scene is showing (colours that depend on it).
+  app.dataset.scene = "";
   if (CT.mock) app.append(h("div", { class: "mock-badge" }, "PREVIEW DATA"));
 
   // Build every screen once; switching just shows/hides.
@@ -33,7 +35,11 @@
     const root = h("section", { class: "screen screen-" + id });
     const inst = def.mount(root) || {};
     stage.append(root);
-    (def.sources || []).forEach((s) => CT.sources[s] && CT.sources[s].on(() => current === id && inst.render && inst.render()));
+    (def.sources || []).forEach((s) => CT.sources[s] && CT.sources[s].on(() => {
+      if (current !== id) return;
+      inst.render && inst.render();
+      applyScene();
+    }));
     built[id] = { def, root, inst };
     return built[id];
   }
@@ -50,9 +56,24 @@
     CT.setText(titleEl, b.def.title);
     dotsEl.replaceChildren(...order.map((o) => h("span", { class: o === id ? "on" : "" })));
     b.inst.render && b.inst.render();
+    applyScene();
   }
   CT.show = show;
   CT.current = () => current;
+
+  // ---- buddy scene ---------------------------------------------------------
+  // Each screen instance may have scene() returning null (no buddy), a scene
+  // name, or {name, frozen}. Applied when a screen is shown, after any
+  // data-driven render, and every second (so a timer finishing, or night
+  // falling, changes the picture without anyone touching anything).
+  function applyScene() {
+    const b = built[current];
+    let sc = b && b.inst.scene ? b.inst.scene() : null;
+    if (typeof sc === "string") sc = { name: sc };
+    const name = (sc && sc.name) || null;
+    app.dataset.scene = name || "";
+    CT.buddy && CT.buddy.show(name, { frozen: !!(sc && sc.frozen) });
+  }
 
   function step(dir) {
     const i = order.indexOf(current);
@@ -66,7 +87,7 @@
     }
     lastInput = Date.now();
     const b = built[current];
-    if (b && b.inst.action && b.inst.action(action, raw)) return; // screen used it
+    if (b && b.inst.action && b.inst.action(action, raw)) { applyScene(); return; } // screen used it
     if (action === "next") step(1);
     else if (action === "prev") step(-1);
     else if (action === "back") show(order[0]);
@@ -94,6 +115,16 @@
     }
     if (!idle) return;
 
+    // A focus or break timer that is running (or just finished and not yet
+    // acknowledged) holds the screen: drifting off to the clock would hide it.
+    // busy() works from the clock, so this also catches a timer that ended
+    // while some other screen was showing.
+    const fb = built.focus && built.focus.inst.busy && built.focus.inst.busy();
+    if (order.includes("focus") && fb) {
+      if (current !== "focus") show("focus");
+      return;
+    }
+
     const chelsea = CT.sources.chelsea && CT.sources.chelsea.value;
     if (order.includes("chelsea") && chelsea && chelsea.live) {
       if (current !== "chelsea") show("chelsea");
@@ -109,13 +140,17 @@
     if (order.includes(rest) && current !== rest) show(rest);
   }
 
+  // Test hooks (tools/screenshots.js): run the "jump to what matters" rules
+  // now, and pretend the last touch was long ago.
+  CT.autoFocus = autoFocus;
+  CT.setLastInput = (ms) => { lastInput = ms; };
+
   // ---- top bar + night dimming --------------------------------------------
 
   function tick() {
     const now = CT.now();
     CT.setText(clockEl, CT.fmtTime(now));
-    const t = CT.london(now);
-    dimmer.style.opacity = CT.inRange(t.minutes, [cfg.night.from, cfg.night.to]) ? String(1 - cfg.night.dim) : "0";
+    dimmer.style.opacity = CT.isNight(now) ? String(1 - cfg.night.dim) : "0";
 
     // Data status dot: red if any running source has failed, amber if stale.
     const running = Object.values(CT.sources).filter((s) => s.timer);
@@ -126,6 +161,7 @@
 
     const b = built[current];
     b && b.inst.tick && b.inst.tick(now);
+    applyScene();
   }
 
   // ---- go -----------------------------------------------------------------

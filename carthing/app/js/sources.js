@@ -49,6 +49,18 @@
     return { wet, maybe, mm: Math.round(mm * 10) / 10, prob, peak, hours: n };
   };
 
+  // Should the fox bring the umbrella out? Yes if any commute window TODAY that
+  // has not finished yet is wet. So rain at 17:00 shows the umbrella from the
+  // morning, and once 18:30 has passed it is put away. "maybe" is not enough
+  // (a wrong umbrella is cheaper than a missed one, but a permanent one is noise).
+  // Pure function of its inputs so it can be tested with made-up weather.
+  CT.umbrellaDue = function (hourly, date) {
+    if (!hourly || !hourly.time) return false;
+    const t = CT.london(date || CT.now());
+    return [cfg.commute.morning, cfg.commute.evening].some(
+      (win) => t.minutes < CT.toMinutes(win[1]) && CT.rainVerdict(hourly, t.ymd, win).wet);
+  };
+
   CT.defineSource("weather", {
     every: cfg.refresh.weather,
     async load() {

@@ -23,7 +23,8 @@
     weather() {
       const ymd = CT.london().ymd;
       const tomorrow = CT.london(new Date(CT.now().getTime() + 864e5)).ymd;
-      const a = hourlyFor(ymd, true), b = hourlyFor(tomorrow, false);
+      // ?rain=0 gives a completely dry day (for the dry-commute preview)
+      const a = hourlyFor(ymd, CT.params.get("rain") !== "0"), b = hourlyFor(tomorrow, false);
       const hourly = {};
       Object.keys(a).forEach((k) => (hourly[k] = a[k].concat(b[k])));
       return {
@@ -44,8 +45,10 @@
       return out;
     },
     tube() {
+      // ?tube=suspended: the longest status text, to test layout
+      const bad = CT.params.get("tube") === "suspended";
       return {
-        status: "Minor Delays", good: false, reason: "Northern Line: Minor delays due to an earlier signal failure.",
+        status: bad ? "Part Suspended" : "Minor Delays", good: false, reason: "Northern Line: Minor delays due to an earlier signal failure.",
         departures: [{ mins: 2, towards: "Morden" }, { mins: 5, towards: "Kennington" }, { mins: 9, towards: "Morden" }],
       };
     },
@@ -53,18 +56,21 @@
       const now = CT.now();
       const live = CT.params.get("live") === "1";
       const t = (id, name, abbr, side, score) => ({ id, name, abbr, side, score });
+      // ?names=long: the longest realistic team name, to test layout
+      const far = CT.params.get("names") === "long" ? "Wolverhampton Wanderers" : null;
       return {
-        live: live ? { date: now, comp: "PL", state: "in", clock: "67'", home: t("363", "Chelsea", "CHE", "home", "2"), away: t("1", "Visitors FC", "VIS", "away", "1") } : null,
-        last: { date: new Date(now - 4 * 864e5), comp: "PL", state: "post", clock: "FT", home: t("2", "Rivals", "RIV", "home", "0"), away: t("363", "Chelsea", "CHE", "away", "3") },
-        next: { date: new Date(now.getTime() + 3 * 864e5 + 3 * 36e5), comp: "PL", state: "pre", clock: "", home: t("363", "Chelsea", "CHE", "home", null), away: t("3", "Someone United", "SOM", "away", null) },
+        live: live ? { date: now, comp: "PL", state: "in", clock: "67'", home: t("363", "Chelsea", "CHE", "home", "2"), away: t("1", far || "Visitors FC", "VIS", "away", "1") } : null,
+        last: { date: new Date(now - 4 * 864e5), comp: "PL", state: "post", clock: "FT", home: t("2", far || "Rivals", "RIV", "home", "0"), away: t("363", "Chelsea", "CHE", "away", "3") },
+        next: { date: new Date(now.getTime() + 3 * 864e5 + 3 * 36e5), comp: "PL", state: "pre", clock: "", home: t("363", "Chelsea", "CHE", "home", null), away: t("3", far || "Someone United", "SOM", "away", null) },
       };
     },
     claude() {
       const now = Date.now();
       const which = CT.params.get("claude") || "needs";
+      const longText = CT.params.get("long") === "1";
       const sessions = {
         needs: [
-          { id: "a", state: "needs_you", project: "carthing", message: "Claude needs your permission to use Bash", updated: now - 40e3 },
+          { id: "a", state: "needs_you", project: longText ? "a-very-long-project-folder-name-for-testing" : "carthing", message: longText ? "Claude needs your permission to use Bash to run a very long command that goes on and on" : "Claude needs your permission to use Bash", updated: now - 40e3 },
           { id: "b", state: "working", project: "dock-alerter", message: "", updated: now - 90e3 },
         ],
         working: [{ id: "b", state: "working", project: "dock-alerter", message: "", updated: now - 200e3 }],
@@ -74,7 +80,16 @@
       return { sessions, now };
     },
     spotify() {
-      return { setup: true, playing: true, title: "A Made-Up Song", artist: "The Placeholders", art: null, progress: 83000, duration: 214000 };
+      // ?playing=0 paused, ?playing=none nothing playing, ?song=long a very long title
+      const p = CT.params.get("playing");
+      if (p === "none") return { setup: true, playing: false };
+      const long = CT.params.get("song") === "long";
+      return {
+        setup: true, playing: p !== "0",
+        title: long ? "A Really Quite Extraordinarily Long Song Title That Keeps Going (Extended Anniversary Remaster)" : "A Made-Up Song",
+        artist: long ? "The Placeholders feat. Many Other Very Long Artist Names" : "The Placeholders",
+        art: null, progress: 83000, duration: 214000,
+      };
     },
   };
 })();

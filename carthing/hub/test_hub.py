@@ -75,6 +75,57 @@ class BoardTests(unittest.TestCase):
         self.clock.t += hub.FORGET_SECONDS
         self.assertEqual(self.states(), {})
 
+    # ---- which Notification types really mean "you are needed" ----------
+    def test_only_blocking_notification_types_need_you(self):
+        for kind in ("permission_prompt", "elicitation_dialog", "elicitation_url_dialog", "agent_needs_input", "quota_auto_resume_stale"):
+            with self.subTest(kind=kind):
+                self.ev("Notification", sid=kind, notification_type=kind, message="m")
+                self.assertEqual(self.states()[kind], "needs_you")
+
+    def test_notification_without_type_still_needs_you(self):
+        self.ev("Notification", message="older Claude Code")
+        self.assertEqual(self.states(), {"s1": "needs_you"})
+
+    def test_other_notification_types_leave_the_board_untouched(self):
+        self.ev("UserPromptSubmit")
+        before = self.board.snapshot()["sessions"]
+        self.clock.t += 5
+        for kind in ("auth_success", "idle_prompt", "agent_completed", "plugin_notification", "something_new"):
+            with self.subTest(kind=kind):
+                self.assertIsNone(self.ev("Notification", notification_type=kind, message="hello"))
+                self.assertEqual(self.board.snapshot()["sessions"], before)
+
+    def test_ignored_notification_keeps_needs_you_and_seen(self):
+        self.ev("Notification", notification_type="permission_prompt", message="allow?")
+        self.board.ack()
+        before = self.board.snapshot()["sessions"]
+        self.clock.t += 5
+        self.ev("Notification", notification_type="idle_prompt", message="waiting")
+        self.assertEqual(self.board.snapshot()["sessions"], before)
+
+    def test_ignored_notification_does_not_create_a_session(self):
+        self.ev("Notification", notification_type="auth_success")
+        self.assertEqual(self.states(), {})
+
+    def test_blocking_tools_mean_needs_you(self):
+        for tool, text in (("AskUserQuestion", "Claude has a question for you"), ("ExitPlanMode", "Claude has a plan for you to approve")):
+            with self.subTest(tool=tool):
+                self.ev("PreToolUse", sid=tool, tool_name=tool, tool_input={"secret": "do not store"})
+                snap = {s["id"]: s for s in self.board.snapshot()["sessions"]}[tool]
+                self.assertEqual(snap["state"], "needs_you")
+                self.assertEqual(snap["message"], text)
+                self.assertNotIn("do not store", json.dumps(self.board.snapshot()))
+
+    def test_ordinary_tools_still_mean_working(self):
+        self.ev("PreToolUse", tool_name="Bash", tool_input={"command": "ls"})
+        self.assertEqual(self.states(), {"s1": "working"})
+        self.assertEqual(self.board.snapshot()["sessions"][0]["message"], "")
+
+    def test_answering_a_question_tool_goes_back_to_working(self):
+        self.ev("PreToolUse", tool_name="AskUserQuestion")
+        self.ev("PostToolUse", tool_name="AskUserQuestion")
+        self.assertEqual(self.states(), {"s1": "working"})
+
     def test_manual_state_post(self):
         self.board.event({"session_id": "phone", "state": "needs_you", "project": "cloud", "message": "hi"})
         self.assertEqual(self.states(), {"phone": "needs_you"})

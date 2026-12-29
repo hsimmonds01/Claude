@@ -57,6 +57,11 @@ window.CT_CONFIG = {
   // How often each thing refreshes (seconds).
   refresh: { weather: 600, bikes: 60, tube: 60, chelsea: 120, chelseaLive: 30 },
 
+  // The fox-and-coffee buddy drawn behind every screen. The art is pre-drawn
+  // into small PNG sheets (app/buddy/, made by tools/render-buddy.js) so the
+  // device only copies pictures. enabled:false = plain data screens, no art.
+  buddy: { enabled: true, frameMs: 130 },
+
   // Turn the screen dim at night (24h clock, London time).
   night: { from: "23:00", to: "06:30", dim: 0.25 },
 

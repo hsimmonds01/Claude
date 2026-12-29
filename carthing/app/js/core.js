@@ -76,6 +76,10 @@
     return a <= b ? mins >= a && mins < b : mins >= a || mins < b;
   };
 
+  // Night = inside cfg.night (also used for the dimmer and the sleeping buddy,
+  // so the three can never disagree).
+  CT.isNight = (date) => CT.inRange(CT.london(date || CT.now()).minutes, [config.night.from, config.night.to]);
+
   CT.fmtTime = (date) =>
     new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(date);
 

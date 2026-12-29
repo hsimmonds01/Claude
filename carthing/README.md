@@ -5,8 +5,36 @@ Turns old Spotify Car Things into two desk gadgets:
 - **Home:** commute board, clock, Chelsea, Spotify and a focus timer. Turn the
   dial to flick between them. It jumps to the commute board by itself on
   commute mornings and evenings, and to Chelsea when a match is live.
-- **Desk:** a Claude buddy. The whole screen goes **amber = needs you**,
-  **blue = working**, **green = done**. Press the dial to say "seen it".
+- **Desk:** a Claude buddy. The whole room turns **red = needs you** (the fox
+  holds up a "!" sign), the fox **types = working**, **celebrates = done**,
+  and **rests = all quiet** (asleep in a nightcap at night). Press the dial
+  to say "seen it".
+
+## The buddy
+
+A fox with a mug of coffee lives behind every screen and reacts to what is
+going on:
+
+| Screen | What the fox does |
+|---|---|
+| Commute | Holds an umbrella (with rain falling) only if rain is due in a commute window that hasn't finished yet. Otherwise it just sits. |
+| Chelsea | Scarf on and arms up while a match is live. Calm otherwise. |
+| Spotify | Headphones on only while music is playing. |
+| Focus | Writes while a focus timer runs. When it ends, "Time for a coffee break": turn the dial for 1-30 minutes, press to start, Back to skip. |
+| Clock | Says hello by day, sleeps at night. |
+| Claude | Red room, typing, party, rest or sleep (see above). |
+
+The art is drawn in code (`avatar-lab/studio.js`) but **pre-drawn into small
+picture sheets** (`app/buddy/*.png`), because the Car Thing is far too weak to
+draw it live. If you change the art, re-make the sheets:
+
+1. Install Node.js, then in a terminal in the repo folder:
+   `npm install playwright-core` (outside the repo is fine).
+2. `node tools/render-buddy.js` (set `PW_CHANNEL=chrome` to use your own Chrome).
+3. Commit the changed PNGs.
+
+Open `avatar-lab/index.html` to browse the art. In `app/config.js`,
+`buddy: { enabled: false }` turns the art off; the screens still work.
 
 The design record and what's still unverified are in `PLAN.md`. The
 technical plug-in-day steps are in `device/BRINGUP.md`.
@@ -52,6 +80,10 @@ as normal.
 Sessions on your **phone or the web** run in the cloud and can't reach your
 PC. Covering those is phase 3 in `PLAN.md`.
 
+The hub only turns the buddy red for things that really wait for you:
+permission prompts, questions, plans to approve. Other notifications (login
+succeeded, "still waiting" nudges, background agent finished) are ignored.
+
 What the hub learns from the hooks: only the session id, the **name of the
 folder** Claude is working in, and Claude's permission-prompt text. It keeps
 them in memory (nothing is saved to disk) and only your own PC can ask for
@@ -96,8 +128,11 @@ follows `device/BRINGUP.md`. Roughly:
 | `app/` | The screens (HTML/CSS/JS). `config.js` = public defaults |
 | `hub/` | PC hub (`hub.py`), its tests, `start-hub.bat`, `claude-hooks.json` |
 | `device/` | Plug-in day checklist and the Bluetooth tethering script (draft) |
-| `tools/screenshots.js` | Renders every screen and checks the dial/buttons logic |
+| `app/buddy/` | The pre-drawn buddy picture sheets (made by `tools/render-buddy.js`) |
+| `avatar-lab/` | The buddy's art code and a preview page |
+| `tools/render-buddy.js` | Redraws the picture sheets |
+| `tools/screenshots.js` | Renders every screen and checks layout, scenes and the dial/buttons logic |
 | `docs/screens/` | Preview images (made-up data) |
 
 Tests: `cd hub && python -m unittest test_hub`. Screens: start the hub,
-then run `node tools/screenshots.js`.
+then run `node tools/screenshots.js` (needs Playwright; see PLAN.md).

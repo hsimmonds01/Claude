@@ -82,6 +82,21 @@ EVENT_STATE = {
 }
 VALID_STATES = {"idle", "working", "needs_you", "done"}
 
+# Claude Code sends many kinds of Notification (auth_success, idle_prompt,
+# agent_completed...). Only these mean Claude is blocked waiting for YOU; the
+# rest must not turn the buddy red. A Notification with no type at all (older
+# Claude Code) is treated as needs_you, as before.
+NEEDS_YOU_NOTIFICATIONS = {
+    "permission_prompt", "elicitation_dialog", "elicitation_url_dialog",
+    "agent_needs_input", "quota_auto_resume_stale",
+}
+# These tools stop and wait for an answer, but fire no Notification of their
+# own, so the PreToolUse hook is the only warning we get.
+BLOCKING_TOOLS = {
+    "AskUserQuestion": "Claude has a question for you",
+    "ExitPlanMode": "Claude has a plan for you to approve",
+}
+
 
 class Board:
     """Thread-safe scoreboard of Claude sessions."""
@@ -99,12 +114,21 @@ class Board:
                 self._sessions.pop(sid, None)
             return None
         state = payload.get("state") or EVENT_STATE.get(name)
+        forced_message = None
+        if not payload.get("state"):
+            kind = payload.get("notification_type")
+            if name == "Notification" and kind is not None and not (isinstance(kind, str) and kind in NEEDS_YOU_NOTIFICATIONS):
+                return None  # not a request for you: leave the board exactly as it was
+            if name == "PreToolUse" and isinstance(payload.get("tool_name"), str) and payload["tool_name"] in BLOCKING_TOOLS:
+                state, forced_message = "needs_you", BLOCKING_TOOLS[payload["tool_name"]]
         if state not in VALID_STATES:
             return None  # an event we don't track (SubagentStop, PreCompact, ...)
         cwd = payload.get("cwd") or ""
         # Split on both slash kinds: on Windows, cwd looks like C:\Users\...\folder.
         project = payload.get("project") or re.split(r"[\\/]", cwd.rstrip("/\\"))[-1] or "claude"
-        message = payload.get("message") if state == "needs_you" else ""
+        # Only the message text is kept; tool_input (which can hold file
+        # contents or commands) is never read, let alone stored.
+        message = (forced_message or payload.get("message")) if state == "needs_you" else ""
         now = self._clock()
         with self._lock:
             s = self._sessions.setdefault(sid, {"id": sid})

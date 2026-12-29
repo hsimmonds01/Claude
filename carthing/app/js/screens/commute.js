@@ -1,6 +1,7 @@
 /*
  * Commute board: bikes/docks at both ends, rain for both commute windows,
- * Northern line, and a small Chelsea corner.
+ * Northern line, and a small Chelsea corner. The fox sits on the left and
+ * holds an umbrella only while rain is due (CT.umbrellaDue).
  *
  * Morning: you need a BIKE at home and a free DOCK at Tooley St.
  * Evening: the other way round. The number that matters is shown big.
@@ -17,23 +18,24 @@
     sources: ["bikes", "weather", "tube", "chelsea"],
     mount(root) {
       const dockCard = (cls) => {
-        const big = h("div", { class: "big" }), unit = h("div", { class: "unit" }), name = h("div", { class: "name" }), sub = h("div", { class: "sub" });
-        const el = h("div", { class: "card dock " + cls }, name, h("div", { class: "row" }, big, unit), sub);
+        const big = h("div", { class: "big" }), unit = h("div", { class: "unit" }), name = h("div", { class: "name ell" }), sub = h("div", { class: "sub" });
+        const el = h("div", { class: "card dock " + cls }, name, big, unit, sub);
         return { el, big, unit, name, sub };
       };
       const from = dockCard("from"), to = dockCard("to");
       const tubeStatus = h("div", { class: "tube-status" }), tubeDeps = h("div", { class: "tube-deps" });
       const rainAm = h("div", { class: "rain" }), rainPm = h("div", { class: "rain" });
       const temp = h("div", { class: "temp" });
-      const crest = h("div", { class: "chelsea-mini" });
+      const crest = h("div", { class: "strip-row chelsea-mini" });
 
+      temp.classList.add("card");
       root.append(
-        h("div", { class: "commute-grid" },
-          h("div", { class: "docks" }, from.el, h("div", { class: "arrow" }, "→"), to.el),
-          h("div", { class: "side" }, temp, rainAm, rainPm),
-          h("div", { class: "card tube" }, h("div", { class: "tube-line" }, "Northern"), tubeStatus, tubeDeps),
-          crest,
-        ),
+        h("div", { class: "col" },
+          h("div", { class: "docks" }, from.el, to.el),
+          h("div", { class: "wx" }, temp, rainAm, rainPm)),
+        h("div", { class: "strip" },
+          h("div", { class: "strip-row" }, h("div", { class: "tube-line" }, "Northern"), tubeStatus, tubeDeps),
+          crest),
       );
 
       function renderDocks() {
@@ -82,12 +84,12 @@
       function renderRain() {
         const w = CT.sources.weather.value;
         if (!w) {
-          setText(temp, "–");
+          temp.replaceChildren(h("b", {}, "–"));
           [rainAm, rainPm].forEach((el) => el.replaceChildren(h("div", { class: "rain-label" }, "Rain"), h("div", { class: "muted" }, CT.sources.weather.error ? "no forecast" : "…")));
           return;
         }
         const ymd = CT.london().ymd;
-        setText(temp, `${Math.round(w.current.temperature_2m)}° ${CT.weatherLabel(w.current.weather_code)[1]}`);
+        temp.replaceChildren(h("b", {}, `${Math.round(w.current.temperature_2m)}°`), h("span", {}, CT.weatherLabel(w.current.weather_code)[1]));
         const one = (el, label, range) => {
           const v = CT.rainVerdict(w.hourly, ymd, range);
           el.dataset.level = v.wet ? "bad" : v.maybe ? "warn" : "ok";
@@ -97,8 +99,8 @@
             h("div", { class: "rain-detail" }, v.wet || v.maybe ? `${v.prob}% · ${v.mm}mm` : `${v.prob}%`),
           );
         };
-        one(rainAm, "AM " + cfg.commute.morning.join("–"), cfg.commute.morning);
-        one(rainPm, "PM " + cfg.commute.evening.join("–"), cfg.commute.evening);
+        one(rainAm, "Morning", cfg.commute.morning);
+        one(rainPm, "Evening", cfg.commute.evening);
       }
 
       function renderTube() {
@@ -113,9 +115,9 @@
         tubeStatus.dataset.level = t.good ? "ok" : "warn";
         if (t.departures && t.departures.length) {
           tubeDeps.replaceChildren(...t.departures.slice(0, 3).map((d) =>
-            h("span", { class: "dep" }, h("b", {}, d.mins === 0 ? "due" : `${d.mins}m`), " ", d.towards)));
+            h("span", { class: "dep ell" }, h("b", {}, d.mins === 0 ? "due" : `${d.mins}m`), " ", d.towards)));
         } else {
-          tubeDeps.replaceChildren(h("span", { class: "muted" }, t.good ? "" : t.reason.slice(0, 70)));
+          tubeDeps.replaceChildren(h("span", { class: "muted ell" }, t.good ? "" : t.reason.slice(0, 70)));
         }
       }
 
@@ -123,7 +125,14 @@
         CT.renderChelseaMini(crest, CT.sources.chelsea.value);
       }
 
+      // Umbrella out only while rain is due in a commute window still to come.
+      function scene() {
+        const w = CT.sources.weather.value;
+        return w && CT.umbrellaDue(w.hourly, CT.now()) ? "commute-rain" : "commute-dry";
+      }
+
       return {
+        scene,
         render() { renderDocks(); renderRain(); renderTube(); renderChelsea(); },
         tick(now) { if (now.getSeconds() === 0) renderDocks(); },
       };

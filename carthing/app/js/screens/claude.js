@@ -1,9 +1,14 @@
 /*
- * Claude buddy. Whole screen colour = the most urgent state across your
+ * Claude buddy. The whole room tells you the most urgent state across your
  * Claude Code sessions:
- *   NEEDS YOU (amber, pulsing) > WORKING (blue) > DONE (green) > ALL QUIET
- * Press the dial to say "seen it" -- clears the amber/green.
+ *   NEEDS YOU (room turns red, fox holds up a sign) > WORKING (fox types)
+ *   > DONE (celebration) > ALL QUIET (fox rests; asleep at night)
+ * Press the dial to say "seen it" -- clears the red/green.
  * Data comes from the PC hub (hub/hub.py), fed by Claude Code hooks.
+ *
+ * Text sits under the desk, clear of the fox's legs and tail (x 300-560,
+ * y 354-450): state + project bottom-left, time and "+N more" bottom-right,
+ * one message/help line along the very bottom.
  */
 (function () {
   "use strict";
@@ -13,17 +18,25 @@
 
   const RANK = { needs_you: 3, working: 2, done: 1, idle: 0 };
   const WORDS = { needs_you: "Needs you", working: "Working", done: "Done", idle: "All quiet" };
+  const SCENES = { needs_you: "needs", working: "work", done: "done", idle: "idle" };
 
   CT.defineScreen({
     id: "claude",
     title: "Claude",
     sources: ["claude"],
     mount(root) {
-      const word = h("div", { class: "claude-word" });
-      const detail = h("div", { class: "claude-detail" });
-      const list = h("div", { class: "claude-list" });
-      const hint = h("div", { class: "claude-hint" });
-      root.append(h("div", { class: "claude-wrap" }, word, detail, list, hint));
+      const word = h("div", { class: "word ell" });
+      const project = h("div", { class: "k ell" });
+      const since = h("div", { class: "v ell" });
+      const more = h("div", { class: "k ell" });
+      const msg = h("span", { class: "msg" });
+      const hint = h("span", { class: "hint" });
+      root.append(
+        h("div", { class: "bl" }, word, project),
+        h("div", { class: "br" }, since, more),
+        h("div", { class: "line" }, msg, hint));
+
+      let top = "offline";
 
       function effective(s, now) {
         if (s.state === "done" && now - s.updated > cfg.claude.doneFadeMinutes * 60e3) return "idle";
@@ -35,26 +48,36 @@
         const src = CT.sources.claude;
         const v = src.value;
         if (!v) {
-          root.dataset.state = "offline";
+          top = "offline";
           setText(word, "Hub offline");
-          setText(detail, src.error ? "Start the hub on your PC (hub/start-hub.bat)" : "Connecting…");
-          list.replaceChildren();
+          setText(project, "");
+          setText(since, "");
+          setText(more, "");
+          setText(msg, src.error ? "Start the hub on your PC (hub/start-hub.bat)" : "Connecting…");
           setText(hint, "");
           return;
         }
         const now = v.now || Date.now();
         const sessions = (v.sessions || []).map((s) => Object.assign({}, s, { eff: effective(s, now) }))
           .sort((a, b) => RANK[b.eff] - RANK[a.eff] || b.updated - a.updated);
-        const top = sessions[0] ? sessions[0].eff : "idle";
-        root.dataset.state = top;
-        setText(word, WORDS[top]);
         const lead = sessions[0];
-        setText(detail, lead && top !== "idle" ? `${lead.project}${lead.message ? " — " + lead.message : ""}` : CT.fmtTime(CT.now()));
-        list.replaceChildren(...sessions.filter((s) => s.eff !== "idle").slice(lead && top !== "idle" ? 1 : 0, 4).map((s) =>
-          h("div", { class: "claude-row", "data-state": s.eff },
-            h("span", { class: "pill" }, WORDS[s.eff]), h("span", {}, s.project), h("span", { class: "muted" }, CT.ago(now - s.updated)))));
-        setText(hint, top === "needs_you" || top === "done" ? "press dial = seen" : "");
-        if (src.error) setText(hint, "hub not answering — showing last known");
+        top = lead ? lead.eff : "idle";
+        setText(word, WORDS[top]);
+        if (top === "idle") {
+          setText(project, CT.fmtTime(CT.now()));
+          setText(since, "");
+          setText(more, "");
+          setText(msg, "");
+        } else {
+          setText(project, lead.project);
+          setText(since, CT.ago(now - lead.updated));
+          const others = sessions.slice(1).filter((s) => s.eff !== "idle");
+          const same = others.length && others.every((s) => s.eff === others[0].eff);
+          setText(more, !others.length ? "" : same ? `+${others.length} ${others[0].eff === "needs_you" ? "waiting" : WORDS[others[0].eff].toLowerCase()}` : `+${others.length} more`);
+          setText(msg, top === "needs_you" ? lead.message || "" : "");
+        }
+        setText(hint, top === "needs_you" || top === "done" ? (top === "needs_you" && lead.message ? "· " : "") + "press dial = seen" : "");
+        if (src.error) { setText(msg, "hub not answering, showing last known"); setText(hint, ""); }
       }
 
       async function ack() {
@@ -66,7 +89,9 @@
 
       return {
         render,
-        tick() { if (root.dataset.state === "idle") render(); },
+        // "All quiet" at night means the fox is asleep.
+        scene: () => (top === "idle" || top === "offline") ? (CT.isNight(CT.now()) ? "sleep" : "idle") : SCENES[top],
+        tick() { if (top === "idle") render(); },
         action(a) {
           if (a === "select" || a === "tap") { ack(); return true; }
           return false;

@@ -13,6 +13,28 @@
   the art (all values on it are made up).
 - Scenes: work, needs, done, commute, match, music, focus, break, sleep.
 
+## Status (update)
+
+**Done (on a PC, in Chrome):** the buddy is built into every screen.
+- `avatar-lab/studio.js` has a `calm` option plus `idle` and `hello` scenes;
+  `Studio.sheets` lists the 14 sheets. `tools/render-buddy.js` writes them to
+  `app/buddy/`.
+- `app/js/buddy.js` (`CT.buddy`) plays them on one canvas behind the screens.
+  Each screen has `scene()`; `main.js` applies it. Umbrella rule is
+  `CT.umbrellaDue`; the scarf/headphones follow live match / playing music.
+- All screens re-laid out around the fox; focus gained the coffee-break flow;
+  timers hold the screen (`busy()`).
+- `hub/hub.py` now filters Notification types and catches AskUserQuestion /
+  ExitPlanMode.
+- `tools/screenshots.js` checks scenes, layout, flows; `docs/screens/` is fresh.
+
+**Remains:** nothing has run on a real Car Thing. Still unknown: its speed
+with the sheets, key codes, Bluetooth. Spotify live hookup (phase 2) and cloud
+sessions (phase 3) are not started. The hooks snippet in
+`hub/claude-hooks.json` is unchanged and still correct.
+
+(The list below is the original brief, kept for reference.)
+
 ## To build
 1. A shared buddy layer in `app/` that draws behind or beside each screen's real data.
 2. Scene mapping: Claude working/needs_you/done -> work/needs/done; commute screen

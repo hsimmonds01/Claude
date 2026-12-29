@@ -45,7 +45,10 @@
     add(l) { for (let i = 0; i < this.p.length; i++) if (l.p[i]) this.p[i] = l.p[i]; return this; }
   }
 
-  const SPLIT = new Set(["commute", "match", "music", "focus", "break"]);
+  const SPLIT = new Set(["commute", "match", "music", "focus", "break", "hello"]);
+  // "calm" = the same scene without the live-event props (umbrella and rain, scarf, headphones, raised arms).
+  // Set once per frame() call so the small helpers below need no extra argument.
+  let CALM = false;
   const FOX = { fur: "#f07d35", deep: "#c9551f", pale: "#fff2df", paw: "#33283b", nose: "#1b1620", accent: "#f07d35" };
   const CUP = { body: "#2aa198", deep: "#1c746e", rim: WHITE, hand: WHITE, shoe: "#f2c14b", mouth: "#0c0e13", accent: "#2aa198" };
   const bob = (t, a = 1) => Math.round(Math.sin((t / 16) * Math.PI * 2) * a), beat = (t) => (t % 4 < 2 ? 0 : 1);
@@ -57,13 +60,13 @@
       for (const s of [-1, 1]) L.line(shut ? `M${s * gap - 7} ${y + 1}q7 6 14 0` : `M${s * gap - 7} ${y + 4}q7 -11 14 0`, lid, 3);
       return;
     }
-    const look = { work: [t < 8 ? -2 : 3, 5], needs: [0, 0], focus: [1, 6], commute: [4, -3], match: [5, 1], music: [t < 8 ? -3 : 3, 1], break: [5, 3] }[scene] || [0, 0];
+    const look = { work: [t < 8 ? -2 : 3, 5], needs: [0, 0], focus: [1, 6], commute: [CALM ? 5 : 4, CALM ? 0 : -3], match: [5, 1], music: [t < 8 ? -3 : 3, 1], break: [5, 3], idle: [Math.round(3 * Math.sin((t / 16) * Math.PI * 2)), 0], hello: [4, 1] }[scene] || [0, 0];
     for (const s of [-1, 1]) {
       const x = s * gap;
       L.oval(x, y, 10, 13, WHITE).oval(x + look[0], y + look[1], 4.6, scene === "needs" ? 6 : 5.6, "#101218").box(x + look[0] - 3, y + look[1] - 4, 3, 3, WHITE);
     }
   }
-  const armsFor = (scene, t) => ({ needs: "sign", done: "up", match: "up" }[scene] || "desk");
+  const armsFor = (scene) => ({ needs: "sign", done: "up", match: CALM ? "desk" : "up" }[scene] || "desk");
 
   function fox(S, x, y, s, scene, t, tuck) {
     const c = FOX, sw = scene === "sleep" ? 0 : bob(t * (scene === "done" ? 2 : 1), 2), puff = scene === "needs";
@@ -85,8 +88,8 @@
     eyes(L, -3, 11.5, scene, t, "#1b1620", happy);
     L.path("M-5 13h10q0 6 -5 6t-5 -6z", c.nose);
     const m = "#1b1620";
-    if (scene === "needs") L.oval(0, 24, 2.5, 2.5, m); else if (happy || scene === "match") L.path("M-5 21h10q-1 6 -5 6t-5 -6z", m); else L.line("M0 18v3M-4 21q4 4 8 0", m, 2);
-    if (scene === "match") scarf(L, 32, 23);
+    if (scene === "needs") L.oval(0, 24, 2.5, 2.5, m); else if (happy || (scene === "match" && !CALM)) L.path("M-5 21h10q-1 6 -5 6t-5 -6z", m); else L.line("M0 18v3M-4 21q4 4 8 0", m, 2);
+    if (scene === "match" && !CALM) scarf(L, 32, 23);
     S.add(L);
     return { fill: c.fur, hand: c.paw, sho: [20, 40], top: -24, side: 41, headY: -4, accent: c.accent };
   }
@@ -103,8 +106,8 @@
     L.path("M25 -20h7v42q0 16 -16 16h-6q15 -2 15 -18z", c.deep, { inside: 1 });
     const happy = scene === "done" || scene === "break";
     eyes(L, -4, 11.5, scene, t, "#0c0e13", happy);
-    if (scene === "needs") L.oval(0, 20, 3, 3.5, c.mouth); else if (happy || scene === "match") L.path("M-6 16h12q-1 8 -6 8t-6 -8z", c.mouth); else L.line("M-4 18q4 4 8 0", c.mouth, 2);
-    if (scene === "match") scarf(L, 29, 33);
+    if (scene === "needs") L.oval(0, 20, 3, 3.5, c.mouth); else if (happy || (scene === "match" && !CALM)) L.path("M-6 16h12q-1 8 -6 8t-6 -8z", c.mouth); else L.line("M-4 18q4 4 8 0", c.mouth, 2);
+    if (scene === "match" && !CALM) scarf(L, 29, 33);
     S.add(L);
     // steam carries the mood
     const st = new Layer(x, y, s), up = (t % 8);
@@ -129,7 +132,7 @@
       // wall clock, for the other side of the room
       const h = new Layer(220, 42); h.oval(0, 0, 14, 14, WHITE).edge(accent).line(night ? "M0 0L-3 -8" : "M0 0L6 -4", "#1b1620", 2).line(night ? "M0 0L8 5" : "M0 0V-10", "#1b1620", 2); S.add(h);
     }
-    if (scene === "commute") for (let i = 0; i < 16; i++) S.at(0, 0).box(8 + (i * 29) % 126, (i * 41 + t * 6) % 96, 1, 6, "#5f97c9");
+    if (scene === "commute" && !CALM) for (let i = 0; i < 16; i++) S.at(0, 0).box(8 + (i * 29) % 126, (i * 41 + t * 6) % 96, 1, 6, "#5f97c9");
     const a = split ? 8 : 24, b = split ? 134 : 243;
     if (!split) S.at(0, 0).box(a + 6, DESK + 6, 6, 38, "#8a6040").box(b - 12, DESK + 6, 6, 38, "#8a6040");
     S.at(0, 0).box(a, DESK, b - a, 6, "#c08a58").box(a, DESK, b - a, 2, "#dcaa76");
@@ -137,9 +140,9 @@
 
   // ---- props: flat, two tones, accent colour first ------------------------
   function props(S, x, scene, t, a, solo, who) {
-    if (who === "both" && ["match", "music", "break"].includes(scene)) return;
+    if (who === "both" && ["match", "music", "break", "hello"].includes(scene)) return;
     const add = (px, fn) => { const l = new Layer(px, DESK); fn(l); S.add(l.edge(scene === "needs" ? "#c42b45" : BG, 2)); };
-    if (["work", "done", "needs", "sleep"].includes(scene)) {
+    if (["work", "done", "needs", "sleep", "idle"].includes(scene)) {
       add(222, (l) => l.line("M0 -14V-32M0 -20H-9V-27M0 -17H9V-23", "#4fae7d", 7).path("M-10 -15H10L7 0H-7Z", a.accent).box(-2, -38, 4, 4, "#ff9fb0"));
       if (solo) add(54, (l) => l.line("M10 -18L18 -34", "#8f9bab", 2).box(-18, -20, 36, 20, a.accent, 3).oval(-8, -10, 7, 7, "#1f232c").oval(-8, -10, 3, 3, "#8f9bab").box(3, -16, 11, 4, WHITE).box(3, -8, 4, 4, "#1f232c").box(10, -8, 4, 4, "#1f232c"));
     }
@@ -157,7 +160,7 @@
 
   // hands (and only as much arm as the pose needs), drawn over the desk
   function hands(S, x, y, s, a, scene, t, n) {
-    const L = new Layer(x, y, s), [sx, sy] = a.sho, pose = armsFor(scene, t), b = beat(t), dy = (DESK - y) / s;
+    const L = new Layer(x, y, s), [sx, sy] = a.sho, pose = armsFor(scene), b = beat(t), dy = (DESK - y) / s;
     const hand = (hx, hy) => L.oval(hx, hy, 7, 6, a.hand);
     const arm = (q, cx, cy, hx, hy) => { L.line(`M${q * sx} ${sy}Q${cx} ${cy} ${hx} ${hy}`, a.fill, 8); };
     const rest = (q, up = 0) => { arm(q, q * (sx + 14), sy + 4, q * (sx + 9), dy - 5 - up); hand(q * (sx + 9), dy - 3 - up); };
@@ -167,15 +170,17 @@
       arm(1, sx + 28, sy + 8, 62 + w, 12); hand(62 + w, 10); rest(-1);
     } else if (pose === "up") {
       const w = bob(t * 2, 2), r = scene === "match" ? 52 : 62; for (const q of [-1, 1]) { arm(q, q * (r - 4), sy + 6, q * r, -14 + w * q); hand(q * r, -18 + w * q); }
+    } else if (CALM && (scene === "commute" || scene === "match")) {
+      rest(-1); rest(1);
     } else if (scene === "commute") {
       arm(1, sx + 14, sy + 10, 46, 12); rest(-1);
     } else if (scene === "break" && a.kind === "coffee") {
       arm(1, sx + 30, sy + 8, 52, -34); rest(-1);
     } else if (scene === "break") { arm(-1, -sx - 22, sy + 14, -40, 24); rest(1); }
     else if (scene === "work") { hand(-22, dy - 4 - b); hand(22, dy - 5 + b); }
-    else if (scene === "music") { rest(-1, b * 4); rest(1, (1 - b) * 4); }
+    else if (scene === "music") { rest(-1, CALM ? 0 : b * 4); rest(1, CALM ? 0 : (1 - b) * 4); }
     else { hand(-20, dy - 3); hand(20, dy - 3); }
-    if (scene === "commute") {
+    if (scene === "commute" && !CALM) {
       const u = new Layer(x, y, s), top = a.kind === "coffee" ? -46 : -44;
       u.line(`M45 12L30 ${top + 2}`, "#a87449", 3).path(`M-22 ${top}C-16 ${top - 24} 60 ${top - 24} 66 ${top}q-7 -5 -14 0q-8 -5 -15 0q-7 -5 -15 0q-7 -5 -15 0q-8 -5 -15 0q-7 -5 -14 0z`, "#f2c14b"); S.add(u.edge(BG, 1));
       hand(45, 10);
@@ -188,13 +193,14 @@
   }
   function headgear(S, x, y, s, a, scene, t) {
     const L = new Layer(x, y, s), w = a.side, h = a.top;
-    if (scene === "music") { L.line(`M${-w} ${a.headY}C${-w} ${h - 16} ${w} ${h - 16} ${w} ${a.headY}`, "#e9edf2", 4).box(-w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4).box(w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4); S.add(L.edge(BG, 1)); }
+    if (scene === "music" && !CALM) { L.line(`M${-w} ${a.headY}C${-w} ${h - 16} ${w} ${h - 16} ${w} ${a.headY}`, "#e9edf2", 4).box(-w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4).box(w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4); S.add(L.edge(BG, 1)); }
     if (scene === "sleep") { L.path(`M${-w + 12} ${h + 5}C-10 ${h - 26} 22 ${h - 20} ${w + 8} ${h + 8}L${w - 10} ${h + 5}Z`, "#5870c8").box(-w + 8, h + 1, w * 2 - 16, 7, WHITE, 3).oval(w + 8, h + 9, 4, 4, WHITE); S.add(L.edge(BG, 1)); }
   }
 
   const memo = new Map();
-  function frame({ who = "fox", scene = "work", t = 0 }) {
-    t = ((t % 16) + 16) % 16; const key = who + scene + t; if (memo.has(key)) return memo.get(key);
+  function frame({ who = "fox", scene = "work", t = 0, calm = false }) {
+    t = ((t % 16) + 16) % 16; const key = who + scene + t + (calm ? "c" : ""); if (memo.has(key)) return memo.get(key);
+    CALM = !!calm;
     const main = who === "coffee" ? "coffee" : "fox", split = SPLIT.has(scene), S = new Layer(), x = split ? 64 : main === "fox" ? 126 : 133;
     const hop = scene === "done" ? -Math.abs(bob(t, 4)) : scene === "sleep" ? 3 : 0, accent = (main === "fox" ? FOX : CUP).accent;
     const s = 1, y = (main === "fox" ? DESK - 48 * s : DESK - 38 * s) + hop + (scene === "sleep" && main === "coffee" ? -3 : 0);
@@ -205,7 +211,7 @@
     props(S, x, scene, t, a, who !== "both", who);
     hands(S, x, y, s, a, scene, t, 2);
     if (who === "both") {
-      const buddy = !split || ["match", "music", "break"].includes(scene), mx = split ? x + 53 : 48, k = split ? .42 : .46;
+      const buddy = !split || ["match", "music", "break", "hello"].includes(scene), mx = split ? x + 53 : 48, k = split ? .42 : .46;
       if (buddy) { const my = DESK - 38 * k - (scene === "done" ? Math.abs(bob(t + 4, 4)) : 0), b = coffee(S, mx, my, k, scene, t); headgear(S, mx, my, k, b, scene, t); }
     }
     if (scene === "done") { const c = ["#f2c14b", "#ff7d92", "#2aa198", WHITE]; for (let i = 0; i < 18; i++) S.at(0, 0).box((i * 53 + 11) % W, (i * 31 + t * 6) % 96, 3, 3, c[i % 4]); }
@@ -213,5 +219,11 @@
     return img;
   }
   window.Studio = { W, H, split: (s) => SPLIT.has(s), draw(c, o) { if (c.width !== W) { c.width = W; c.height = H; } c.getContext("2d").putImageData(frame(o), 0, 0); },
+    // What the device actually shows: one pre-rendered 16-frame sheet per entry (tools/render-buddy.js).
+    sheets: [["work", { scene: "work" }], ["needs", { scene: "needs" }], ["done", { scene: "done" }], ["idle", { scene: "idle" }], ["sleep", { scene: "sleep" }],
+      ["commute-rain", { scene: "commute" }], ["commute-dry", { scene: "commute", calm: true }],
+      ["match-live", { scene: "match" }], ["match-calm", { scene: "match", calm: true }],
+      ["music-on", { scene: "music" }], ["music-off", { scene: "music", calm: true }],
+      ["focus", { scene: "focus" }], ["break", { scene: "break" }], ["hello", { scene: "hello" }]],
     scenes: [["work", "Working"], ["needs", "Needs you"], ["done", "Finished"], ["commute", "Commute"], ["match", "Chelsea"], ["music", "Spotify"], ["focus", "Focus"], ["break", "Coffee break"], ["sleep", "Night"]] };
 })();
