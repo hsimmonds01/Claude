@@ -138,7 +138,9 @@ HISTORY_MAX_AGE_DAYS = 21  # committed every run, and logs all candidates
 MAX_PUSHES_PER_DAY = 3
 
 # ── Gemini (ranker only -- no search tool, closed-book from candidates) ──
-GEMINI_MODELS = ["gemini-flash-latest", "gemini-pro-latest"]
+# Both free-tier. Not "pro": it has no free quota on this key (429), so it
+# was never a working fallback.
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 REQUEST_TIMEOUT_SECONDS = 90
 GEMINI_503_RETRY_DELAYS_SECONDS = [30, 90]

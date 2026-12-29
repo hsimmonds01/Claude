@@ -52,6 +52,10 @@ checked by actually running `probe_sources.py` on a runner):
 | MoneySavingExpert | Blocked by a Cloudflare JS challenge. See "MSE and other blocked sources" below. |
 | VoucherCodes / MyVoucherCodes | Deliberately not used — affiliate-driven, high rate of stale/dead codes. |
 
+**Update at launch:** Reddit's feed returned `404` on every runner request, so
+the agent is currently running on HotUKDeals alone. The request is left in
+place (a failed feed is skipped) in case it comes back.
+
 ## Never invented: codes and links
 
 **A code or URL in the model's reply is never trusted — because there's no

@@ -211,6 +211,8 @@
   only the first succeeded. `deals.py` makes exactly ONE Reddit request per
   run (r/UKDeals) -- never add a second subreddit fetch to the same run
   without re-probing first.
+- At launch Reddit's `.rss` returned `404` from the runner, so only HotUKDeals
+  is feeding the agent. Check the run log before assuming Reddit contributes.
 - `DEALS_NTFY_TOPIC` deliberately has NO hardcoded default (unlike
   dock-alerter/voxi-drop-alerter, which fall back to a shared topic
   string) -- this project must never be able to silently reuse another
