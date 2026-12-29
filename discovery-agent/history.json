@@ -8614,6 +8614,30 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Hackney Brewery to Transform into Lowlu Sauna",
+          "category": "event",
+          "summary": "An old East London brewery in Hackney is set to be transformed into a railway-arch sauna, offering a cool new local spot to check out.",
+          "url": "https://www.timeout.com/london/news/lowlu-sauna-hackney-five-points-brewery-railway-arches-122926",
+          "date_info": "Announced December 29",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Tiffany & Co. 'Time for Speed' Diamond-Set Desk Clock",
+          "category": "product",
+          "summary": "A remarkably engineered toy-car-style desk clock completely iced out with diamonds by Tiffany & Co.—pure high-design novelty.",
+          "url": "https://hypebeast.com/2026/12/tiffany-cotime-for-speed-rare-diamond-set-desk-clock-auction-info",
+          "date_info": "Auction info live",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
