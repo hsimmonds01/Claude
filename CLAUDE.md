@@ -59,7 +59,7 @@
   lives in `discovery-agent/interests.md`), a Fantasy Premier League
   agent (`fpl-agent/`, branch `claude/fantasy-football-agent-plan-fg86nk`),
   and a Deals & Codes push-notification agent (`deals-agent/`, branch
-  `claude/deals-codes-notification-agent-amau0q`: HotUKDeals + Reddit ->
+  `claude/deals-agent-179857265631818`: HotUKDeals + Reddit ->
   Gemini-as-ranker-only -> ntfy; quality bar lives in
   `deals-agent/interests.md`).
   Each has its own GitHub Actions workflow that commits state/history back

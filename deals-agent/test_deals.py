@@ -217,6 +217,31 @@ def test_existing_customer_not_flagged():
     assert not deals.mentions_new_customer(item)
 
 
+def test_ordinary_words_are_not_codes():
+    for text in ("voucher code required at checkout", "discount code applied automatically",
+                 "code needed", "USE CODE AT CHECKOUT", "use code SAVE2...", "Postcode: SE1AB"):
+        assert deals.extract_code({"title": "x", "description": text}) is None, text
+
+
+def test_history_logs_rejected_candidates(tmp_path):
+    set_env(shadow="true")
+    deals.STATE_PATH = tmp_path / "state.json"
+    deals.HISTORY_PATH = tmp_path / "history.json"
+    xml = hukd_feed(hukd_item_xml("500° - Rejected Deal"))
+    deals.requests = FakeRequests(hukd_xml=xml, reddit_xml=reddit_feed(), gemini_text="[]")
+    deals.run(dry_run=False)
+    considered = json.loads(deals.HISTORY_PATH.read_text())[-1]["considered"]
+    assert considered[0]["title"] == "Rejected Deal" and considered[0]["picked"] is False
+
+
+def test_non_latin1_title_can_be_sent():
+    set_env()
+    fake = FakeRequests()
+    deals.requests = fake
+    deals.send_ntfy("Sainsbury\u2019s \u2013 half\nprice", "body")
+    assert fake.ntfy_calls[0]["headers"]["Title"].decode("utf-8") == "Sainsbury\u2019s \u2013 half price"
+
+
 # ── Candidate filtering ──────────────────────────────────────────────────
 
 def test_high_velocity_item_is_candidate():
@@ -374,7 +399,7 @@ def test_shadow_mode_logs_but_does_not_push(tmp_path):
 
     assert fake.ntfy_calls == []
     state = json.loads(deals.STATE_PATH.read_text())
-    assert state["push_count"] == 0  # shadow mode doesn't consume the cap
+    assert state["push_count"] == 1  # counts toward the cap, as live would
     assert len(state["seen"]) == 1  # but still remembered, so it won't be re-proposed
 
 

@@ -26,8 +26,8 @@ lessons:
 
 2. CODES CANNOT BE VERIFIED. There is no way to confirm a voucher code
    works without an account and a live basket. So every code is shown with
-   its source and a "reported" framing ("code SAVE10, seen 3h ago on
-   HotUKDeals, not verified working") -- never implied as a guarantee.
+   its source and a "reported" framing ("code SAVE10, posted 3h ago on
+   HotUKDeals, NOT verified") -- never implied as a guarantee.
 
 State files (committed back to main by the workflow):
   state.json    -- permanent seen-item memory (fuzzy title match, same idea
@@ -62,7 +62,6 @@ import os
 import re
 import sys
 import time
-from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -112,10 +111,17 @@ MAX_REDDIT_CANDIDATES = 8
 # genuinely good find, and low heat is itself useful context for Gemini
 # (a quiet code post is a weaker signal than a trending one, not disqualifying).
 CODE_KEYWORD_RE = re.compile(r"\b(?:code|voucher)s?\b", re.IGNORECASE)
+# The keyword is case-insensitive but the code itself must be written in
+# capitals in the source, or "code required" / "code applied" become codes. The
+# lookahead drops a code cut off by a truncated description ("SAVE2...").
 CODE_EXTRACT_RE = re.compile(
-    r"(?:promo|discount|voucher)?\s*code[:\s]+[\"']?([A-Z0-9]{3,15})\b", re.IGNORECASE
+    r"\b(?i:codes?)\b[:\s]+[\"'\u2018\u201c]?([A-Z0-9]{4,15})(?![A-Za-z0-9]|\.\.|\u2026)"
 )
-CODE_STOPWORDS = {"HERE", "THIS", "BELOW", "ABOVE", "PAGE", "LINK", "APPLY"}
+# Ordinary words that show up in capitals in shouty headlines.
+CODE_STOPWORDS = {
+    "HERE", "THIS", "BELOW", "ABOVE", "PAGE", "LINK", "APPLY", "APPLIED", "CHECKOUT",
+    "REQUIRED", "NEEDED", "ONLY", "FREE", "FROM", "WITH", "WHEN", "DISCOUNT",
+}
 NEW_CUSTOMER_RE = re.compile(
     r"\bnew\s*(?:custom|user)|first[\s-]?(?:order|time)\b", re.IGNORECASE
 )
@@ -127,7 +133,7 @@ FUZZY_MATCH_THRESHOLD = 0.82
 SEEN_CAP = 400
 SEEN_MAX_AGE_DAYS = 14
 HISTORY_CAP = 500
-HISTORY_MAX_AGE_DAYS = 60
+HISTORY_MAX_AGE_DAYS = 21  # committed every run, and logs all candidates
 
 MAX_PUSHES_PER_DAY = 3
 
@@ -426,8 +432,9 @@ def extract_code(item: dict) -> str | None:
     for text in (item["title"], item["description"]):
         match = CODE_EXTRACT_RE.search(text)
         if match:
-            code = match.group(1).upper()
-            if code not in CODE_STOPWORDS and (any(c.isdigit() for c in code) or len(code) >= 5):
+            code = match.group(1)
+            has_letter = any(c.isalpha() for c in code)
+            if code not in CODE_STOPWORDS and has_letter and (any(c.isdigit() for c in code) or len(code) >= 5):
                 return code
     return None
 
@@ -634,7 +641,7 @@ def build_notification(item: dict, reason: str) -> tuple[str, str]:
     source_label = "HotUKDeals" if item["source"] == "hotukdeals" else "Reddit r/UKDeals"
     age = format_age(item)
     if code:
-        lines.append(f"Code: {code} -- reported working {age} ago on {source_label}, NOT verified")
+        lines.append(f"Code: {code} -- posted {age} ago on {source_label}, NOT verified")
     if mentions_new_customer(item):
         lines.append("Reported as new-customers-only")
     lines.append(f"Why: {reason}")
@@ -645,7 +652,9 @@ def build_notification(item: dict, reason: str) -> tuple[str, str]:
 def send_ntfy(title: str, message: str, click: str = "") -> None:
     if not NTFY_TOPIC:
         raise RuntimeError("DEALS_NTFY_TOPIC is not set")
-    headers = {"Title": title, "Priority": "default", "Tags": "moneybag"}
+    # requests encodes str headers as Latin-1, which raises on curly quotes and
+    # long dashes. ntfy accepts UTF-8 bytes. Newlines are illegal in a header.
+    headers = {"Title": " ".join(title.split()).encode("utf-8"), "Priority": "default", "Tags": "moneybag"}
     if click:
         headers["Click"] = click
     response = requests.post(NTFY_URL, data=message.encode("utf-8"), headers=headers, timeout=15)
@@ -701,6 +710,7 @@ def run(dry_run: bool) -> None:
             print(f"DRY RUN -- would push: {title}\n{message}\n")
         elif SHADOW_MODE:
             print(f"SHADOW -- would push (not sent, DEALS_SHADOW_MODE is on): {title}\n{message}\n")
+            state["push_count"] += 1  # so the log shows what live mode would really do
         else:
             send_ntfy(title, message, click=safe_link(item["link"]))
             state["push_count"] += 1
@@ -725,6 +735,14 @@ def run(dry_run: bool) -> None:
             "shadow_mode": SHADOW_MODE,
             "items_fetched": len(items),
             "candidates": len(candidates),
+            "considered": [
+                {
+                    "title": c["clean_title"], "source": c["source"], "link": c["link"],
+                    "heat": c["heat"], "velocity": round(v, 1) if (v := heat_velocity(c)) is not None else None,
+                    "code": extract_code(c), "picked": i in {s["index"] for s in selection},
+                }
+                for i, c in enumerate(candidates)
+            ],
             "model_used": model_used,
             "sent": sent_records,
             "capped_out": capped_records,

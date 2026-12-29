@@ -88,7 +88,7 @@ a code it invents would be the exact failure this design prevents.
 There's no way to confirm a voucher code works without an account and a
 live basket. Every code notification is framed honestly:
 
-> Code: SAVE20 — reported working 3h ago on HotUKDeals, NOT verified
+> Code: SAVE20 — posted 3h ago on HotUKDeals, NOT verified
 
 ...and flagged if the source text mentions "new customers only" / "first
 order," since most posted food-delivery codes are new-customer-only and a
