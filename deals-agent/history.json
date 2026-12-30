@@ -1009,5 +1009,329 @@
       }
     ],
     "capped_out": []
+  },
+  {
+    "timestamp": "2026-12-30T22:00:05.369127+00:00",
+    "shadow_mode": true,
+    "items_fetched": 60,
+    "candidates": 33,
+    "considered": [
+      {
+        "title": "NOCO Boost GB20 500A Jump Starter Power Pack - 4.0L Petrol Engines UltraSafe: Spark-Proof & Reverse Polarity Protection, USB Power Bank",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/noco-boost-gb20-500a-jump-starter-power-pack-40l-petrol-engines-ultrasafe-spark-proof-reverse-polarity-protection-usb-power-bank-5077739?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=noco-boost-gb20-500a-jump-starter-power-pack-40l-petrol-engines-ultrasafe-spark-proof-reverse-polarity-protection-usb-power-bank-5077739",
+        "heat": 105,
+        "velocity": 1050.0,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "Metroid Ravenous - Nintendo Switch 2 (Pre Order w/code)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/metroid-ravenous-switch-2-pre-order-wcode-5078019?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=metroid-ravenous-switch-2-pre-order-wcode-5078019",
+        "heat": 106,
+        "velocity": 416.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Death Stranding Director's Cut, Xbox Series X|S",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/death-stranding-directors-cut-xbox-series-xs-5078017?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=death-stranding-directors-cut-xbox-series-xs-5078017",
+        "heat": 120,
+        "velocity": 450.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Rab Mens Superflux Fleece Jacket (Tempest Blue) Sizes M-L",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/rab-mens-superflux-fleece-jacket-tempest-blue-sizes-m-l-5077708?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=rab-mens-superflux-fleece-jacket-tempest-blue-sizes-m-l-5077708",
+        "heat": 106,
+        "velocity": 293.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Trek Marlin 7 Gen 3 2026 Mountain Bike XS - XXL (£4.99 store collection)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/trek-marlin-7-gen-3-5076666?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=trek-marlin-7-gen-3-5076666",
+        "heat": 110,
+        "velocity": 290.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "AEG 5000 Series Freestanding Washing Machine 9kg 1400rpm LFX50942B Used Very Good / like new for £270 - Amazon Resale",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/aeg-5000-series-freestanding-washing-machine-9kg-1400rpm-lfx50942b-very-good-for-ps262-and-like-new-for-ps270-on-amazon-5077768?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=aeg-5000-series-freestanding-washing-machine-9kg-1400rpm-lfx50942b-very-good-for-ps262-and-like-new-for-ps270-on-amazon-5077768",
+        "heat": 116,
+        "velocity": 243.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Cave Story+ (Nintendo Switch Game) - PEGI 12",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/cave-story-nintendo-switch-5077205?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=cave-story-nintendo-switch-5077205",
+        "heat": 103,
+        "velocity": 199.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Figment (Nintendo Switch Game, Digital Download) - PEGI 12",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/figment-nintendo-switch-digital-download-pegi-12-5077473?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=figment-nintendo-switch-digital-download-pegi-12-5077473",
+        "heat": 107,
+        "velocity": 206.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pac-Land (Arcade Archives) Nintendo Switch Game",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pac-land-arcade-archives-nintendo-switch-5077511?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pac-land-arcade-archives-nintendo-switch-5077511",
+        "heat": 118,
+        "velocity": 225.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Sonos Play 1 Compact Wireless Speaker - Black / White, Grade C - Free C&C + 5 Year Warranty (Grade B White £62)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/sonos-play-1-compact-wireless-speaker-black-white-c-free-cc-5-year-warranty-5077822?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=sonos-play-1-compact-wireless-speaker-black-white-c-free-cc-5-year-warranty-5077822",
+        "heat": 147,
+        "velocity": 214.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Grand Seiko Spring Drive GMT Green Watch",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/grand-seiko-5077978?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=grand-seiko-5077978",
+        "heat": 127,
+        "velocity": 182.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Wu-Tang Clan - Enter the Wu-Tang (36 Chambers) - CD Album",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/wu-tang-clan-enter-the-wu-tang-36-chambers-cd-album-5076859?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=wu-tang-clan-enter-the-wu-tang-36-chambers-cd-album-5076859",
+        "heat": 139,
+        "velocity": 196.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Moss Sale - Suits, Shirts & Jackets - Shirts, Shacket £29.95, Suit £99.95",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/moss-sale-up-to-70-off-suits-shirts-jackets-shirts-ps1495-shacket-ps2995-suit-ps9995-ps495-delivery-5077666?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=moss-sale-up-to-70-off-suits-shirts-jackets-shirts-ps1495-shacket-ps2995-suit-ps9995-ps495-delivery-5077666",
+        "heat": 139,
+        "velocity": 190.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Radiant Silvergun (Nintendo Switch)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/radiant-silvergun-nintendo-switch-5077847?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=radiant-silvergun-nintendo-switch-5077847",
+        "heat": 116,
+        "velocity": 154.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "STATUS 4 Socket Cable Reel, 5m Outdoor Garden Extension Lead - Discount At Checkout via Amazon Haul",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/status-4-socket-cable-reel-5m-outdoor-garden-extension-lead-discount-at-checkout-via-amazon-haul-5078008?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=status-4-socket-cable-reel-5m-outdoor-garden-extension-lead-discount-at-checkout-via-amazon-haul-5078008",
+        "heat": 128,
+        "velocity": 145.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "OLIGHT Oclip Pro EDC Torch Rechargeable Clip on Flashlight (3 Colours), Sold by Olight GmbH / FBA",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/olight-oclip-pro-edc-torch-rechargeable-clip-on-flashlight-3-colours-sold-by-olight-gmbh-fba-5077823?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=olight-oclip-pro-edc-torch-rechargeable-clip-on-flashlight-3-colours-sold-by-olight-gmbh-fba-5077823",
+        "heat": 162,
+        "velocity": 171.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Frontier 2 Watch Face (WearOS) App",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/frontier-2-watch-face-wearos-5077893?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=frontier-2-watch-face-wearos-5077893",
+        "heat": 131,
+        "velocity": 131.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Gymshark Sale Leggings - Extra 20% Off With Code (200+ Styles) - Washed / Vital £10.80 / Adapt £12 / Relay £12 / Seamless £14 & More",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/gymshark-sale-leggings-extra-20-off-with-code-200-styles-washed-vital-ps1080-adapt-ps12-seamless-ps14-more-5077829?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=gymshark-sale-leggings-extra-20-off-with-code-200-styles-washed-vital-ps1080-adapt-ps12-seamless-ps14-more-5077829",
+        "heat": 148,
+        "velocity": 135.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "X4: Foundations (PC Steam)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/x4-foundations-pc-steam-ps399-at-steam-90-off-was-ps3999-5075754?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=x4-foundations-pc-steam-ps399-at-steam-90-off-was-ps3999-5075754",
+        "heat": 112,
+        "velocity": 97.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Longines Spirit Zulu Dark Grey Dial & Titanium Bracelet Watch (with code)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/longines-spirit-zulu-dark-grey-dial-titanium-bracelet-watch-5077401?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=longines-spirit-zulu-dark-grey-dial-titanium-bracelet-watch-5077401",
+        "heat": 116,
+        "velocity": 98.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Shark NeverChange5 Air Purifier Compact Pro HP072UK. Rotator White/Lavendar/Mint/Quartz - W/Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/shark-neverchange5-air-purifier-compact-pro-hp072uk-whitelavendarmintquartz-5077986?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=shark-neverchange5-air-purifier-compact-pro-hp072uk-whitelavendarmintquartz-5077986",
+        "heat": 171,
+        "velocity": 139.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "WORKPRO Folding Utility Knife with 10 SK5 Blades, Box Cutter with Belt Clip Quick-Change Mechanism/ Pink Version £6.39",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/workpro-folding-utility-knife-with-10-sk5-blades-box-cutter-with-belt-clip-quick-change-mechanism-pink-version-ps639-5076828?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=workpro-folding-utility-knife-with-10-sk5-blades-box-cutter-with-belt-clip-quick-change-mechanism-pink-version-ps639-5076828",
+        "heat": 115,
+        "velocity": 85.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "National Lampoon's Christmas Vacation [Blu-ray]",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/national-lampoons-vacation-blu-ray-5077842?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=national-lampoons-vacation-blu-ray-5077842",
+        "heat": 154,
+        "velocity": 114.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Edradour 10 Year Old - Single Malt Scotch Whisky - Distillery Edition 200th Anniversary - 70cl - 46% ABV - Free C&C",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/edradour-10-year-old-single-malt-scotch-whisky-distillery-edition-200th-anniversary-70cl-46-abv-5077911?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=edradour-10-year-old-single-malt-scotch-whisky-distillery-edition-200th-anniversary-70cl-46-abv-5077911",
+        "heat": 138,
+        "velocity": 102.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Disney Nightmare Before Christmas My Busy Books - Storybook with 10 Figurines and Playmat",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/disney-nightmare-before-christmas-my-busy-books-storybook-10-figurines-playmat-with-storybook-10-figurines-and-a-playmat-5077960?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=disney-nightmare-before-christmas-my-busy-books-storybook-10-figurines-playmat-with-storybook-10-figurines-and-a-playmat-5077960",
+        "heat": 151,
+        "velocity": 104.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "YORKSHIRE MURDERS BOOK 1: nine gripping British crime thrillers (Detective Stewart Gardener Box Set Book 1)Ray Clarke - Kindle Edition",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/yorkshire-murders-books-1-9-nine-gripping-british-crime-thrillers-detective-stewart-gardener-box-set-book-1ray-clarke-kindle-5076354?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=yorkshire-murders-books-1-9-nine-gripping-british-crime-thrillers-detective-stewart-gardener-box-set-book-1ray-clarke-kindle-5076354",
+        "heat": 117,
+        "velocity": 79.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Daniel Arenson - Earth Alone (Earthrise Book 1) Kindle Edition",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/daniel-arenson-earth-alone-earthrise-book-1-kindle-edition-5077878?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=daniel-arenson-earth-alone-earthrise-book-1-kindle-edition-5077878",
+        "heat": 113,
+        "velocity": 74.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Nakd Blueberry Muffin Natural Fruit & Nut Bars - Vegan - Gluten Free - Healthy Snack, 35 g (Pack of 18)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/nakd-blueberry-muffin-natural-fruit-nut-bars-vegan-gluten-free-healthy-snack-35-g-pack-of-18-5077780?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=nakd-blueberry-muffin-natural-fruit-nut-bars-vegan-gluten-free-healthy-snack-35-g-pack-of-18-5077780",
+        "heat": 132,
+        "velocity": 85.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LAP G13 T8 LED Tube 1200lm 12W 909mm (3') - Free C&C (Very Limited Stores)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lap-g13-t8-led-tube-1200lm-12w-909mm-3-free-cc-5076542?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lap-g13-t8-led-tube-1200lm-12w-909mm-3-free-cc-5076542",
+        "heat": 139,
+        "velocity": 88.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "SUNLU AMS Heater for Bambu Lab AMS Gen 1 Upgrade, 4-Spool Print & Dry Simultaneously - With Applied Code (Possible Bundle Deal Available)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/glitch-sunlu-ams-filament-dryer-and-10kg-of-matte-pla-offer-mixup-5078050?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=glitch-sunlu-ams-filament-dryer-and-10kg-of-matte-pla-offer-mixup-5078050",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "The Big Jan Sale - 1-Night Rooms / Select Locations - With Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/5510-5078047?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=5510-5078047",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "PHILIPS 5500 Series Bean to Cup Coffee Machine, LatteGo, 20 Hot/Iced Drinks (£50 off using voucher on webpage)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/philips-5500-series-bean-to-cup-coffee-machine-lattego-20-hoticed-drinks-ps50-off-using-voucher-on-webpage-5078029?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=philips-5500-series-bean-to-cup-coffee-machine-lattego-20-hoticed-drinks-ps50-off-using-voucher-on-webpage-5078029",
+        "heat": null,
+        "velocity": null,
+        "code": "EP554650",
+        "picked": false
+      },
+      {
+        "title": "Philips Hue GU10 4.2W White and Color Smart Light Bulb - Pack of 6 - W/Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/philips-hue-gu10-42w-white-and-color-smart-light-bulb-pack-of-6-5078027?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=philips-hue-gu10-42w-white-and-color-smart-light-bulb-pack-of-6-5078027",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      }
+    ],
+    "model_used": "gemini-flash-lite-latest",
+    "sent": [
+      {
+        "title": "NOCO Boost GB20 500A Jump Starter Power Pack - 4.0L Petrol Engines UltraSafe: Spark-Proof & Reverse Polarity Protection, USB Power Bank",
+        "source": "hotukdeals",
+        "category": "Car & Motorcycle",
+        "merchant": "Amazon",
+        "price": "£73.99",
+        "code": null,
+        "reason": "The NOCO Boost GB20 jump starter is at a genuinely strong price point with massive hourly heat velocity, making it an exceptionally practical item worth knowing about.",
+        "pushed": false
+      }
+    ],
+    "capped_out": [
+      {
+        "title": "SUNLU AMS Heater for Bambu Lab AMS Gen 1 Upgrade, 4-Spool Print & Dry Simultaneously - With Applied Code (Possible Bundle Deal Available)",
+        "reason": "The Sunlu AMS Filament drier is a notable potential pricing glitch combining a direct discount with an extra voucher, though the code is unverified."
+      }
+    ]
   }
 ]
