@@ -345,5 +345,286 @@
       }
     ],
     "capped_out": []
+  },
+  {
+    "timestamp": "2026-12-30T01:18:57.362362+00:00",
+    "shadow_mode": true,
+    "items_fetched": 60,
+    "candidates": 30,
+    "considered": [
+      {
+        "title": "ManCave Caffeine Hair Thickening Duo, Shampoo and Conditioner Gift Set 2x500ml",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/mancave-caffeine-hair-thickening-duo-shampoo-and-conditioner-gift-set-2x500ml-with-shea-butter-vitamin-e-sulphate-free-vegan-gift-set-5077128?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=mancave-caffeine-hair-thickening-duo-shampoo-and-conditioner-gift-set-2x500ml-with-shea-butter-vitamin-e-sulphate-free-vegan-gift-set-5077128",
+        "heat": 105,
+        "velocity": 746.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Wicked - Gregory Maguire - Kindle Edition",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/wicked-gregory-maguire-kindle-edition-5075937?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=wicked-gregory-maguire-kindle-edition-5075937",
+        "heat": 107,
+        "velocity": 740.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "DJI Power 500 Portable Power Station",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/dji-power-500-portable-power-station-5077180?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=dji-power-500-portable-power-station-5077180",
+        "heat": 107,
+        "velocity": 291.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "WUCHANG: Fallen Feathers Day One Edition - Xbox Series X - Discount at Checkout",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/wuchang-fallen-feathers-day-one-edition-xbox-5026439?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=wuchang-fallen-feathers-day-one-edition-xbox-5026439",
+        "heat": 109,
+        "velocity": 270.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Muchi Muchi Pork! & PinkSweets Boosted: Muchi Muchi More Edition (Nintendo Switch Game)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/muchi-muchi-pork-pinksweets-boosted-muchi-muchi-more-edition-nintendo-switch-5033090?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=muchi-muchi-pork-pinksweets-boosted-muchi-muchi-more-edition-nintendo-switch-5033090",
+        "heat": 114,
+        "velocity": 280.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "The Walking Dead: Streets of Survival - Deluxe Edition (Nintendo Switch Game)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/the-walking-dead-streets-of-survival-deluxe-edition-nintendo-switch-5044534?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=the-walking-dead-streets-of-survival-deluxe-edition-nintendo-switch-5044534",
+        "heat": 109,
+        "velocity": 264.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Earthion - PS5 Game - Sold by Retro Games Europe / FBA",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/earthion-ps5-game-5063370?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=earthion-ps5-game-5063370",
+        "heat": 109,
+        "velocity": 260.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Bathroom Sale - Up to 30% Off Selected Showers, Taps, Basins & Toilet Seats (Free C&C)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/bathroom-sale-up-to-30-off-selected-showers-taps-basins-toilet-seats-ends-31-jan-5076532?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=bathroom-sale-up-to-30-off-selected-showers-taps-basins-toilet-seats-ends-31-jan-5076532",
+        "heat": 101,
+        "velocity": 232.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Snickers Peanut Caramel Nougat Milk Chocolate Bars Multipack Snack 8 Pack, 32.5g x8 (£2.61 / £2.34 max S&S)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/snickers-peanut-caramel-nougat-milk-chocolate-bars-multipack-snack-8-pack-325g-x8-ps234-with-ss-5077047?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=snickers-peanut-caramel-nougat-milk-chocolate-bars-multipack-snack-8-pack-325g-x8-ps234-with-ss-5077047",
+        "heat": 120,
+        "velocity": 184.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Viz The Ratcatchers Bait Box 2027 - Truro",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/vvz-the-ratcatchers-bait-box-2027-ps2-99-at-waterstones-truro-instore-5077057?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=vvz-the-ratcatchers-bait-box-2027-ps2-99-at-waterstones-truro-instore-5077057",
+        "heat": 111,
+        "velocity": 168.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Fairy Platinum Dishwasher Tablets, Lemon (£14.25 / £12.75 max S&S)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/fairy-platinum-dishwasher-tablets-lemon-5077127?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=fairy-platinum-dishwasher-tablets-lemon-5077127",
+        "heat": 107,
+        "velocity": 160.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "adidas Men's Galaxy 7 Running Shoes 9, 9.5",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/adidas-mens-galaxy-7-running-shoes-9-95uk-5077083?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=adidas-mens-galaxy-7-running-shoes-9-95uk-5077083",
+        "heat": 109,
+        "velocity": 161.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "PRO H610M-G Intel 12th & 13th Gen Core Processors, LGA 1700 - DDR5 Memory Boost 4800MHz/MAX, PCIe 4.0 x16 Slot, M.2 Gen3 Slot",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pro-h610m-g-5077168?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pro-h610m-g-5077168",
+        "heat": 114,
+        "velocity": 145.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Alpinella 100g Chocolate Bars - 4 flavours - Instore",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/alpinella-100g-chocolate-bars-at-farmfoods-instore-5076952?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=alpinella-100g-chocolate-bars-at-farmfoods-instore-5076952",
+        "heat": 121,
+        "velocity": 146.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Spontex Washups General Purpose Sponge, 8.6cm, pack of 4 (£0.81 / £0.76 max S&S)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/spontex-washups-general-purpose-sponge-86cm-pack-of-4-81p-or-less-with-sub-and-save-5076971?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=spontex-washups-general-purpose-sponge-86cm-pack-of-4-81p-or-less-with-sub-and-save-5076971",
+        "heat": 110,
+        "velocity": 123.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Dairy Milk 95g/Dairy Milk Caramel 120g instore",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/daity-milk-95gdairy-milk-caramel-120g-at-farmfoods-instore-5076946?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=daity-milk-95gdairy-milk-caramel-120g-at-farmfoods-instore-5076946",
+        "heat": 131,
+        "velocity": 131.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Walkers Sensation Crisps 150g Roast Ham Flavour / Kellogg's Pop-Tarts 8 Pack £1 / PG Tips Original 240 Teabags £3.99",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/walkers-sensation-crisps-150g-roast-ham-flavour-ps1kelloggs-poptarts-8-pack-ps1-pg-tips-original-240-teabags-ps399-at-farmfoods-instore-5076958?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=walkers-sensation-crisps-150g-roast-ham-flavour-ps1kelloggs-poptarts-8-pack-ps1-pg-tips-original-240-teabags-ps399-at-farmfoods-instore-5076958",
+        "heat": 119,
+        "velocity": 107.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Nescafe Original 300g - Regular or Decaf",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/nescafe-5076942?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=nescafe-5076942",
+        "heat": 125,
+        "velocity": 112.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Guinness 0.0% Alcohol Free Draught Stout 4 X 440ml - Clubcard Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/guinness-00-alcohol-free-draught-stout-4-x-440ml-clubcard-price-5076707?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=guinness-00-alcohol-free-draught-stout-4-x-440ml-clubcard-price-5076707",
+        "heat": 546,
+        "velocity": 475.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Parkside Performance 20V/12 Ah Smart Battery",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/ni-only-parkside-performance-12ah-20v-5067310?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ni-only-parkside-performance-12ah-20v-5067310",
+        "heat": 196,
+        "velocity": 170.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Fit For The Job 5 pc Mixed Sizes Paint Brush Set for a Smooth Finish",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/fit-for-the-job-5-pc-mixed-sizes-paint-brush-set-for-a-smooth-finish-5077019?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=fit-for-the-job-5-pc-mixed-sizes-paint-brush-set-for-a-smooth-finish-5077019",
+        "heat": 113,
+        "velocity": 87.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Chocolate Reductions e.g. Cadbury Mini Baubles 72g (instore - Warwickshire)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/waitrose-chocolate-reductions-upto-75-5076655?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=waitrose-chocolate-reductions-upto-75-5076655",
+        "heat": 115,
+        "velocity": 87.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Zombie Army 4: Dead War PC Key",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/zombie-army-4-dead-war-pc-key-5076706?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=zombie-army-4-dead-war-pc-key-5076706",
+        "heat": 101,
+        "velocity": 77.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "PERFECT CHRISTMAS French Brie 500g",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/perfect-christmas-french-brie-500g-5077158?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=perfect-christmas-french-brie-500g-5077158",
+        "heat": 119,
+        "velocity": 90.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "EMPORIUM Smoky Cheddar Cheese Truckle, 100G",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/emporium-smoky-cheddar-cheese-truckle-100g-5077157?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=emporium-smoky-cheddar-cheese-truckle-100g-5077157",
+        "heat": 114,
+        "velocity": 86.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Aldi Big Seasonal Savings - E.g. Kooliburra New Zealand Sauvignon Blanc 75cl £4.99",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/aldi-big-seasonal-savings-champagne-ps999-was-ps1399-prosecco-ps439-in-store-until-31-dec-5077125?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=aldi-big-seasonal-savings-champagne-ps999-was-ps1399-prosecco-ps439-in-store-until-31-dec-5077125",
+        "heat": 118,
+        "velocity": 89.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Play-Doh 24-Pack Toddlers Storage Tub",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/play-doh-24-pack-toddlers-storage-tub-5077119?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=play-doh-24-pack-toddlers-storage-tub-5077119",
+        "heat": 135,
+        "velocity": 95.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Sony WH-CH730N Wireless Noise Cancelling Headphones (Only Blue, Beige & Pink)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/sony-wh-ch730n-wireless-noise-cancelling-headphones-only-blue-beige-pink-5076092?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=sony-wh-ch730n-wireless-noise-cancelling-headphones-only-blue-beige-pink-5076092",
+        "heat": 140,
+        "velocity": 95.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Professional Eyebrow Tweezers, 4 Pcs Stainless Steel Precision Tweezers Set - Sold by yangyik / FBA",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/professional-eyebrow-tweezers-4-pcs-stainless-steel-precision-tweezers-set-sold-by-yangyik-fba-5076851?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=professional-eyebrow-tweezers-4-pcs-stainless-steel-precision-tweezers-set-sold-by-yangyik-fba-5076851",
+        "heat": 118,
+        "velocity": 75.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Monopoly 2024 (Code in Box) (Nintendo Switch)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/monopoly-2024-code-in-box-nintendo-switch-5077243?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=monopoly-2024-code-in-box-nintendo-switch-5077243",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      }
+    ],
+    "model_used": "gemini-flash-latest",
+    "sent": [],
+    "capped_out": []
   }
 ]
