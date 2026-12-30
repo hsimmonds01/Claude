@@ -8638,6 +8638,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "model": "gemini-3.5-flash-lite",
+      "items": [
+        {
+          "title": "E5 Bakehouse Opening Reopening Timeline",
+          "category": "other",
+          "summary": "East London's beloved London Fields bakery E5 Bakehouse has officially set its sights on an early 2027 reopening, perfect for sorting your local artisan bread and pastry fix near SE London.",
+          "url": "https://www.timeout.com/london/news/e5-bakehouse-bakery-london-fields-reopening-early-2027-123026",
+          "date_info": "Early 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Lowlu Sauna at Hackney's Five Points Brewery Arches",
+          "category": "event",
+          "summary": "An old east London railway arch brewery is getting transformed into a proper Scandinavian-style sauna setup called Lowlu Sauna, ideal for shaking off the winter chill.",
+          "url": "https://www.timeout.com/london/news/lowlu-sauna-hackney-five-points-brewery-railway-arches-122926",
+          "date_info": "Opening soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "West End Theatre Closures: Final Weeks",
+          "category": "event",
+          "summary": "Seven major West End shows—including My Neighbour Totoro and Beetlejuice—are entering their final weeks before closing for good in January.",
+          "url": "https://www.timeout.com/london/news/seven-west-end-theatre-shows-closing-january-totoro-beetlejuice-titanique-123026",
+          "date_info": "Closing January 2027",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
