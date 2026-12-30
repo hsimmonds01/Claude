@@ -626,5 +626,388 @@
     "model_used": "gemini-flash-latest",
     "sent": [],
     "capped_out": []
+  },
+  {
+    "timestamp": "2026-12-30T16:00:34.255027+00:00",
+    "shadow_mode": true,
+    "items_fetched": 60,
+    "candidates": 39,
+    "considered": [
+      {
+        "title": "Epson EcoTank 664 Ink Bottles, 70ml, Cyan or Magenta, Approx 6,500 Pages Each (Free C&C Only)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/epson-ecotank-664-ink-bottles-70ml-cyan-or-magenta-approx-6500-pages-each-free-cc-5077574?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=epson-ecotank-664-ink-bottles-70ml-cyan-or-magenta-approx-6500-pages-each-free-cc-5077574",
+        "heat": 118,
+        "velocity": 418.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Another Crab's Treasure (PC) - Free to Keep",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/another-crabs-treasure-pc-free-to-keep-epic-5077749?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=another-crabs-treasure-pc-free-to-keep-epic-5077749",
+        "heat": 117,
+        "velocity": 411.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Robocop: Rogue City Collection (Both Games, All DLC) - [PC Steam] Sold by KeyVerse - W/Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/robocop-rogue-city-collection-both-games-all-dlc-pc-steam-sold-by-keyverse-w-code-5077684?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=robocop-rogue-city-collection-both-games-all-dlc-pc-steam-sold-by-keyverse-w-code-5077684",
+        "heat": 132,
+        "velocity": 319.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Hoseasons Bath Mill Lodge Retreat 14 August 7 Nights, 1 Bedroom, 2 Guests",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/hoseasons-bath-mill-lodge-retreat-14-august-7-nights-5077474?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=hoseasons-bath-mill-lodge-retreat-14-august-7-nights-5077474",
+        "heat": 113,
+        "velocity": 258.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Ryzen 9 9950X3D AMD CPU New Gaming CPU Processor 16-Core 32-Thread AM5 w/code [possible £8 off w/PP] @ CAMHTOO LTD Store [UK stock]",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/ryzen-9-9950x3d-amd-cpu-new-gaming-cpu-processor-16-core-32-thread-am5-wcode-possible-ps8-off-wpp-at-camhtoo-ltd-store-uk-stock-5077646?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ryzen-9-9950x3d-amd-cpu-new-gaming-cpu-processor-16-core-32-thread-am5-wcode-possible-ps8-off-wpp-at-camhtoo-ltd-store-uk-stock-5077646",
+        "heat": 124,
+        "velocity": 195.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "[PC] Anna's Quest - Free To Keep",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pc-annas-quest-free-to-keep-5077700?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pc-annas-quest-free-to-keep-5077700",
+        "heat": 170,
+        "velocity": 158.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Philips OneBlade 360 Face QP2724/23 with 3 Stubble Combs (Free C&C)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/philips-oneblade-360-face-qp272423-with-3-stubble-combs-5077634?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=philips-oneblade-360-face-qp272423-with-3-stubble-combs-5077634",
+        "heat": 198,
+        "velocity": 175.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Tom Ford Costa Azzurra Eau de Parfum Spray 100ml",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/tom-ford-costa-azzura-edp-100ml-5077179?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=tom-ford-costa-azzura-edp-100ml-5077179",
+        "heat": 112,
+        "velocity": 95.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "ASDA Thin Cut 21 Day Matured Beef Steaks 600g",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/asda-thin-cut-21-day-matured-beef-steaks-600g-at-ps5-5077571?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=asda-thin-cut-21-day-matured-beef-steaks-600g-at-ps5-5077571",
+        "heat": 164,
+        "velocity": 130.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "4 x Finish Ultimate Diamond All in One Lemon 50s Dishwasher Tablets 650g - Clubcard Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/4-x-finish-ultimate-diamond-all-in-one-lemon-50s-dishwasher-tablets-650g-clubcard-price-5077660?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=4-x-finish-ultimate-diamond-all-in-one-lemon-50s-dishwasher-tablets-650g-clubcard-price-5077660",
+        "heat": 138,
+        "velocity": 108.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Ninja Luxe Café Premier Plus Series Espresso Machine - Raspberry Blush or Lunar Steel - with code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/ninja-luxe-cafe-premier-plus-series-espresso-machine-with-code-5077566?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ninja-luxe-cafe-premier-plus-series-espresso-machine-with-code-5077566",
+        "heat": 148,
+        "velocity": 115.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LEGO Icons Ford Model T 11376 Set for Adults, Retro Car Model Kit, Fabric Roof & Tall Wheels, DIY Room Decor, 1060 Pieces",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lego-icons-ford-model-t-11376-set-for-adults-retro-car-model-kit-fabric-roof-tall-wheels-diy-room-decor-1060-pieces-5077214?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lego-icons-ford-model-t-11376-set-for-adults-retro-car-model-kit-fabric-roof-tall-wheels-diy-room-decor-1060-pieces-5077214",
+        "heat": 131,
+        "velocity": 101.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Neo: The World Ends with You (Nintendo Switch Game) W/Code @ Rarewaves Outlet",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/neo-the-world-ends-with-you-nintendo-switch-new-5077185?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=neo-the-world-ends-with-you-nintendo-switch-new-5077185",
+        "heat": 105,
+        "velocity": 80.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LEGO Icons Mayor's Mansion 11383 - Discount at Checkout",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lego-icons-mayors-mansion-11383-discount-at-checkout-5077681?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lego-icons-mayors-mansion-11383-discount-at-checkout-5077681",
+        "heat": 192,
+        "velocity": 145.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Beavertown Gamma Ray American Pale Ale - 5.4% - 4 x 330ml - In-store Fulbourn",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/beavertown-gemma-ray-american-pale-ale-54-4x330ml-5077680?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=beavertown-gemma-ray-american-pale-ale-54-4x330ml-5077680",
+        "heat": 177,
+        "velocity": 111.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "New Balance Rebel v5 Men's Running Shoes (with DFC discount)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/new-balance-rebel-v5-5077411?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=new-balance-rebel-v5-5077411",
+        "heat": 145,
+        "velocity": 90.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Lindt Lindor Assorted Truffles 600gms Instore Pinner",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lindt-lindor-assorted-truffles-600gms-at-975-instite-tesco-5077187?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lindt-lindor-assorted-truffles-600gms-at-975-instite-tesco-5077187",
+        "heat": 118,
+        "velocity": 67.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Value Pack Chapatti 800g - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/value-pack-chapatti-800g-nectar-price-5072978?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=value-pack-chapatti-800g-nectar-price-5072978",
+        "heat": 112,
+        "velocity": 63.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Carr's Rosemary Crackers 141g - Nectar Price (Selected Areas)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/carrs-rosemary-crackers-141g-nectar-card-5077261?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=carrs-rosemary-crackers-141g-nectar-card-5077261",
+        "heat": 118,
+        "velocity": 67.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Monkey Shoulder Blended Malt Scotch Whisky, 70cl - Discount at Checkout (£22.00 / £20.75 max S&S)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/monkey-shoulder-blended-malt-scotch-whisky-70-cl-save-at-checkout-ps2075-with-ss-5077422?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=monkey-shoulder-blended-malt-scotch-whisky-70-cl-save-at-checkout-ps2075-with-ss-5077422",
+        "heat": 132,
+        "velocity": 74.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Aldi Super 6 Vegetables Free - In-store, Windsor Berks",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/aldi-super-6-vegetables-free-5077612?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=aldi-super-6-vegetables-free-5077612",
+        "heat": 174,
+        "velocity": 98.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LIQUI MOLY Rubber Care Stick | 75 ml | Car Care",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/liqui-moly-rubber-care-stick-75-ml-car-care-5077514?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=liqui-moly-rubber-care-stick-75-ml-car-care-5077514",
+        "heat": 135,
+        "velocity": 75.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LEGO Icons PAC-MAN Arcade Mini Arcade Set for Adults 10323 (with code) - free C&C",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lego-icons-pac-man-arcade-mini-arcade-set-for-adults-10323-5077431?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lego-icons-pac-man-arcade-mini-arcade-set-for-adults-10323-5077431",
+        "heat": 151,
+        "velocity": 81.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Genuine Official Samsung Galaxy S26, Silicone Magnet Case, White",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/genuine-official-samsung-galaxy-s26-silicone-magnet-case-white-5077524?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=genuine-official-samsung-galaxy-s26-silicone-magnet-case-white-5077524",
+        "heat": 127,
+        "velocity": 68.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Chicago Town Pizzas x2 (310g) - All Varieties (Nectar Price)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/chicago-town-pizzas-x2-310g-all-varieties-with-nectar-card-5077284?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=chicago-town-pizzas-x2-310g-all-varieties-with-nectar-card-5077284",
+        "heat": 139,
+        "velocity": 74.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Kirby and the World Beyond (Nintendo Switch 2) Pre-order - with code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/kirby-and-the-world-beyond-nintendo-switch-2-pre-order-with-code-5077269?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=kirby-and-the-world-beyond-nintendo-switch-2-pre-order-with-code-5077269",
+        "heat": 104,
+        "velocity": 55.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Yankee Candle Home Inspirations Large Jar Candles 538g (Stony Cove, Vanilla Frosting, Cosy Up)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/yankee-candle-large-jar-candles-538g-stony-cove-vanilla-frosting-cosy-up-half-price-5075699?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=yankee-candle-large-jar-candles-538g-stony-cove-vanilla-frosting-cosy-up-half-price-5075699",
+        "heat": 109,
+        "velocity": 56.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Asda 12 Christmas Crackers - In-store Swansea",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/asda-12-christmas-crackers-20p-in-store-swansea-5077580?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=asda-12-christmas-crackers-20p-in-store-swansea-5077580",
+        "heat": 156,
+        "velocity": 75.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Wrangler - Mens Jeans - Regular Straight Fit - Authentics - Dark Stonewash - 36W / 32L",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/wrangler-mens-jeans-regular-straight-fit-authentics-dark-stonewash-5077588?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=wrangler-mens-jeans-regular-straight-fit-authentics-dark-stonewash-5077588",
+        "heat": 158,
+        "velocity": 75.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Philips Sonicare 1100 HX3901/02 Electric Toothbrush Black",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/philips-sonicare-1100-hx390102-electric-toothbrush-black-5077107?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=philips-sonicare-1100-hx390102-electric-toothbrush-black-5077107",
+        "heat": 106,
+        "velocity": 49.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Culinare Magican Grey Tin Opener - VOUCHER (£1.18 Off) Discount at checkout, Manual Can Opener with Comfortable Handle",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/culinare-magican-grey-tin-opener-voucher-ps118-off-discount-at-checkout-manual-can-opener-with-comfortable-handle-5077795?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=culinare-magican-grey-tin-opener-voucher-ps118-off-discount-at-checkout-manual-can-opener-with-comfortable-handle-5077795",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "50% off Entry - With Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/vouchers/peak-wildlife-park-50-off-admission-5077791?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=peak-wildlife-park-50-off-admission-5077791",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Regatta Women's Fionne Insulated Quilted Jacket (Sizes 8-20, 4 Colours) sold & delivered by Regatta",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/regatta-womens-fionne-insulated-quilted-jacket-sizes-8-20-4-colours-ps30-at-debenhams-5077790?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=regatta-womens-fionne-insulated-quilted-jacket-sizes-8-20-4-colours-ps30-at-debenhams-5077790",
+        "heat": null,
+        "velocity": null,
+        "code": "SPEEDY",
+        "picked": false
+      },
+      {
+        "title": "Free Barista-Made Drink for New App Users - With Code - No Min Spend - Dine-in or Takeaway",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/free-barista-made-drink-at-coffee1-5077788?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=free-barista-made-drink-at-coffee1-5077788",
+        "heat": null,
+        "velocity": null,
+        "code": "NOREALLY",
+        "picked": true
+      },
+      {
+        "title": "River Island Adult & Kids Clothing & Accessories Sale + Extra 10% Discount Using Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/river-island-adult-kids-clothing-accessories-sale-extra-10-discount-using-code-5077787?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=river-island-adult-kids-clothing-accessories-sale-extra-10-discount-using-code-5077787",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Any Classic Pizza £5 with Drink Purchase + Free Nutella Doughnut Balls for New App Members – Tuesdays in January - Participating Restaurants",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/prezzo-any-classic-pizza-ps5-with-drink-purchase-free-nutella-doughnut-balls-for-new-app-members-tuesdays-in-january-5077771?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=prezzo-any-classic-pizza-ps5-with-drink-purchase-free-nutella-doughnut-balls-for-new-app-members-tuesdays-in-january-5077771",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "20% off Selected Fragrance With Code - e.g. DIOR Sauvage Eau de Toilette - 60ml - Free C&C",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/20-off-selected-fragrance-with-code-frag20-online-only-ends-5-jan-eg-dior-sauvage-60ml-ps6320-delivered-5077769?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=20-off-selected-fragrance-with-code-frag20-online-only-ends-5-jan-eg-dior-sauvage-60ml-ps6320-delivered-5077769",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "Feytory 3.8M Telescopic Ladder Stainless Steel w/code @ Zhitaozhang Tool Store [UK stock]",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/feytory-38m-telescopic-ladder-stainless-steel-wcode-at-zhitaozhang-tool-store-uk-stock-5077760?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=feytory-38m-telescopic-ladder-stainless-steel-wcode-at-zhitaozhang-tool-store-uk-stock-5077760",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Halfords Advanced 17 Piece Torx Bit Set + Lifetime Guarantee - W/Code via HSD/DFC (Extra 4% Off With Giftcard) (Free C&C)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/halfords-advanced-17-piece-torx-bit-set-lifetime-guarantee-wcode-via-hsddfc-extra-4-off-with-giftcard-free-cc-5077759?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=halfords-advanced-17-piece-torx-bit-set-lifetime-guarantee-wcode-via-hsddfc-extra-4-off-with-giftcard-free-cc-5077759",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      }
+    ],
+    "model_used": "gemini-flash-lite-latest",
+    "sent": [
+      {
+        "title": "Free Barista-Made Drink for New App Users - With Code - No Min Spend - Dine-in or Takeaway",
+        "source": "hotukdeals",
+        "category": "Services & Contracts",
+        "merchant": "Coffee#1",
+        "price": "",
+        "code": "NOREALLY",
+        "reason": "A free barista-made drink with no minimum spend for new app users is a genuinely useful perk that requires very little effort to claim, and the code is unverified.",
+        "pushed": false
+      },
+      {
+        "title": "20% off Selected Fragrance With Code - e.g. DIOR Sauvage Eau de Toilette - 60ml - Free C&C",
+        "source": "hotukdeals",
+        "category": "Health & Beauty",
+        "merchant": "Boots",
+        "price": "£63.20",
+        "code": null,
+        "reason": "A 20% off code from Boots on selected major fragrance lines like Dior Sauvage is a specific, practical discount, and the code is unverified.",
+        "pushed": false
+      }
+    ],
+    "capped_out": []
   }
 ]
