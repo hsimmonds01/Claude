@@ -9,15 +9,15 @@
     "sent": false
   },
   "morning": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "evening": {
-      "mm": 0.1,
-      "prob": 10,
+      "mm": 0.0,
+      "prob": 6,
       "wet": false
     },
     "morning": {
-      "mm": 0.2,
-      "prob": 14,
+      "mm": 0.0,
+      "prob": 2,
       "wet": false
     },
     "sent": false
