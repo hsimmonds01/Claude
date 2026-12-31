@@ -8671,6 +8671,39 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Gregory x BEAMS 50th Anniversary 'Day Pack 1977'",
+          "category": "drop",
+          "summary": "Gregory and BEAMS have teamed up to reissue their quilted Day Pack 1977 for a milestone dual anniversary drop, perfect if you appreciate heritage outdoor gear with a clean design edge.",
+          "url": "https://hypebeast.com/2026/12/gregory-x-beams-reissue-day-pack-1977-collab-release-info",
+          "date_info": "Out now / upcoming winter release",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "V.A. x ACRONYM x ALIVEFORM Modular 'J121VA-KI' Jacket",
+          "category": "drop",
+          "summary": "A heavyweight technical outerwear collaboration bringing together ACRONYM, V.A., and ALIVEFORM for a modular jacket with serious futuristic design credentials.",
+          "url": "https://hypebeast.com/2026/12/va-acronym-aliveform-j121va-ki-jacket-collab-release-info",
+          "date_info": "Dropping this winter season",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Xbox Gilded Lunar New Year Controller",
+          "category": "product",
+          "summary": "Microsoft closes out its Breaker series with a striking gilded Lunar New Year controller that stands out from standard peripheral refreshes.",
+          "url": "https://hypebeast.com/2026/12/xbox-controller-lunar-new-year-edition-release-info",
+          "date_info": "Releasing ahead of Lunar New Year",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
