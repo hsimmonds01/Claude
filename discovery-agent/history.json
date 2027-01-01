@@ -8704,6 +8704,48 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "ANCELLM and WISM's Aging Flight Jacket",
+          "category": "drop",
+          "summary": "Japanese label ANCELLM has teamed up with WISM for a heavily distressed, faded flight jacket drop in beige and black that nails that worn-in utility aesthetic.",
+          "url": "https://hypebeast.com/2026/12/ancellm-wism-aging-flight-jacket-collaboration-release-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "East London Bakery E5 Bakehouse Reopening",
+          "category": "event",
+          "summary": "A massive staple for East London foodies, the beloved E5 Bakehouse in London Fields is gearing up to officially reopen its doors early this year.",
+          "url": "https://www.timeout.com/london/news/e5-bakehouse-bakery-london-fields-reopening-early-2027-123026",
+          "date_info": "Reopening early 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "A24 Acquires Historic Los Feliz Theatre",
+          "category": "film",
+          "summary": "Indie powerhouse A24 has bought the historic Los Feliz Theatre in Los Angeles, signaling more cool physical cinema and repertory programming spaces to watch from the studio.",
+          "url": "https://hypebeast.com/2026/12/a24-buys-los-feliz-theatre-los-angeles-american-cinematheque",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "London Transport and Tube Network Upgrades for 2027",
+          "category": "event",
+          "summary": "Worth scanning before your next cross-town journey: TfL has outlined major service changes, new transport links, and network upgrades rolling out across London this year.",
+          "url": "https://www.timeout.com/london/news/london-transport-tfl-2027-new-upgrades-services-changes-123026",
+          "date_info": "Active through 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }

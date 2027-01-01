@@ -1,26 +1,6 @@
 {
-  "last_sent_date": "2026-12-31",
+  "last_sent_date": "2027-01-01",
   "seen": [
-    {
-      "title": "Amazon's Early Black Friday Deals Are Live",
-      "url": "https://www.aboutamazon.com.au/news/retail/when-is-black-friday-2026-heres-everything-aussies-need-to-know",
-      "date": "2026-11-08"
-    },
-    {
-      "title": "Gorsch's FW26 'The Dancing People' Collection Drops",
-      "url": "https://hypebeast.com/2026/11/gorsch-fw-fall-winter-2026-collection-release-info",
-      "date": "2026-11-08"
-    },
-    {
-      "title": "BEAMS x 2026 MAMA AWARDS 'DEAR VINTAGE COLLECTION' Released",
-      "url": "https://hypebeast.com/2026/11/2026-mama-awards-beams-collaboration-collection-release-info",
-      "date": "2026-11-08"
-    },
-    {
-      "title": "Alpha Industries x No Problemo CWU-45 Jacket Available",
-      "url": "https://hypebeast.com/2026/11/alpha-industries-no-problemo-cwu-45-jacket-release-info",
-      "date": "2026-11-08"
-    },
     {
       "title": "Trafalgar Square Christmas Tree Arrives December 3",
       "url": "https://www.timeout.com/london/news/trafalgar-square-christmas-tree-arrival-date-2026-110626",
@@ -1250,6 +1230,26 @@
       "title": "Xbox Gilded Lunar New Year Controller",
       "url": "https://hypebeast.com/2026/12/xbox-controller-lunar-new-year-edition-release-info",
       "date": "2026-12-31"
+    },
+    {
+      "title": "ANCELLM and WISM's Aging Flight Jacket",
+      "url": "https://hypebeast.com/2026/12/ancellm-wism-aging-flight-jacket-collaboration-release-info",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "East London Bakery E5 Bakehouse Reopening",
+      "url": "https://www.timeout.com/london/news/e5-bakehouse-bakery-london-fields-reopening-early-2027-123026",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "A24 Acquires Historic Los Feliz Theatre",
+      "url": "https://hypebeast.com/2026/12/a24-buys-los-feliz-theatre-los-angeles-american-cinematheque",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "London Transport and Tube Network Upgrades for 2027",
+      "url": "https://www.timeout.com/london/news/london-transport-tfl-2027-new-upgrades-services-changes-123026",
+      "date": "2027-01-01"
     }
   ]
 }
