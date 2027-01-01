@@ -191,6 +191,24 @@
   login automation, no credentials, no auto-buying -- the design needs none,
   which is part of why it was chosen for a public repo.
 
+## carthing project
+- Two retired Spotify Car Things -> home dashboard (`profile: "home"`) and a
+  desk Claude buddy (`profile: "desk"`). Branch `claude/hopeful-sagan-xv2er2`.
+  `carthing/PLAN.md` is the design record, incl. a verified/unverified table;
+  `carthing/device/BRINGUP.md` is the plug-in-day checklist.
+- Split: community flasher + base OS (yocto-superbird first choice), but the
+  screens (`carthing/app/`, plain JS, no build) and PC hub
+  (`carthing/hub/hub.py`, stdlib) are ours. The user explicitly did NOT want
+  a copy of DeskThing/Nocturne.
+- No usable Wi-Fi on the device. Home unit -> iPhone Bluetooth hotspot
+  (untested); fallback is a Raspberry Pi **Zero 2 W** -- NOT a Pico (the user
+  nearly bought a Pico 2 W, which can't do the job).
+- Home dock, station, phone MAC etc. go in git-ignored `app/config.local.js`
+  only. Test with `?mock=1`; `tools/screenshots.js` renders + checks every
+  screen. Real key codes unknown until the Key Tester screen is used.
+- Buddy = fox + coffee, pre-rendered sheets (`tools/render-buddy.js` after any
+  art change). Extras live in `fx.js`/`eggs.js`; tests pin dates because of hats.
+
 ## deals-agent project
 - Push-notification agent for genuinely good price drops and voucher/
   discount codes (Deliveroo, Uber Eats, general retail). Free, no billing.
