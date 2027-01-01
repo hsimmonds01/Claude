@@ -68,16 +68,15 @@ data cable and a microSD card). Nothing needs buying yet.
    device bring-up notes, Bluetooth script draft.
 2. **Plug-in day:** flash a base image, map the keys, copy the app across,
    Bluetooth tethering, desk device and hub.
-3. **Cloud Claude sessions → buddy.** Phone and web sessions run in the cloud
-   and can't reach the PC. The planned route: a hook posts to a private ntfy
-   topic, and the hub (or device) subscribes to that topic. The cloud
-   environment would need `ntfy.sh` allowed, and the topic name kept out of
-   the repo.
-4. **Spotify:** register a Spotify developer app (client id), do a one-off
-   PKCE login on the PC, and put the refresh token on the device only. Then
-   add now-playing and the dial as a volume knob. Spotify has changed
-   developer-mode rules before, so check the current terms. Playback control
-   needs Premium, I believe.
+3. **Cloud Claude sessions -> buddy. Built 1 Jan 2027.** Hooks in the repo's
+   `.claude/settings.json` run `cloud/notify.sh`, which posts a state word and a
+   scrambled id to a secret ntfy topic; `hub/cloud.py` listens. ntfy.sh is a public
+   relay, so nothing meaningful is ever sent. Sent only when the state changes
+   (free limit is about 250 messages a day). Not yet seen from a real phone session.
+4. **Spotify. Built 1 Jan 2027.** `hub/spotify.py`: PKCE (no secret), one read-only
+   scope, login kept in `~/.carthing` on the PC. So the song needs the PC hub: the
+   home device cannot show it on its own yet. Needs Premium; login lasts 180 days.
+   Playback control was left out on purpose (it needs a wider permission).
 5. **Ideas backlog:**
    - an "are my alerters OK?" board (GitHub Actions status per workflow)
    - Daily Discovery headline

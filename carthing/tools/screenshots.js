@@ -90,6 +90,10 @@ function layoutProblems() {
 (async () => {
   const browser = await pw.chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
   const ctx = await browser.newContext({ viewport: { width: 800, height: 480 }, deviceScaleFactor: Number(process.env.DSF || 1) });
+  // NEVER load the real config.local.js: these pictures go on public GitHub and
+  // that file says where the user lives. Tests supply made-up settings instead.
+  let localConfig = "";
+  await ctx.route("**/config.local.js", (r) => r.fulfill({ contentType: "text/javascript", body: localConfig }));
   const page = await ctx.newPage();
   const errors = [];
   let expectedAborts = false; // set while a test blocks the art on purpose
@@ -125,6 +129,48 @@ function layoutProblems() {
     for (const p of await page.evaluate(layoutProblems)) errors.push(`${name}: ${p}`);
     await page.screenshot({ path: path.join(edge ? EDGE : OUT, name + ".png") });
     console.log("ok", name);
+  }
+
+  // ---- backup dock, two stations, Spotify states (made-up settings) -------------
+  localConfig = `window.CT_LOCAL = { backupDock: { id: "B", label: "Backup St" }, tube: { stations: [{ id: "X", label: "First" }, { id: "Y", label: "Second" }] } };`;
+  for (const [name, qs, want] of [["edge-backup", MORNING, "docks free"], ["edge-backup-evening", EVENING + "&tube=suspended", "bikes"]]) {
+    await page.goto(url("screen=commute&" + qs));
+    await page.waitForTimeout(700);
+    const txt = await page.textContent(".docks");
+    check(txt.includes("Backup St") && txt.includes("Tooley St") && txt.includes(want) && !txt.includes("homeDock"), `${name}: got ${txt}`);
+    check(/First.*Second/.test(await page.textContent(".tube-deps")), name + ": both stations");
+    for (const p of await page.evaluate(layoutProblems)) errors.push(`${name}: ${p}`);
+    await page.screenshot({ path: path.join(EDGE, name + ".png") });
+  }
+  errors.push(...(await page.evaluate(() => {
+    const bad = [], ok = (c, m) => { if (!c) bad.push("docks: " + m); };
+    const d = (bikes, emptyDocks) => ({ bikes, standard: bikes, ebikes: 0, emptyDocks, totalDocks: 20 });
+    const c = { workDock: { id: "W", label: "Work" }, backupDock: { id: "B", label: "Backup" }, homeDock: { id: "H", label: "Home" } };
+    const go = (cfg, w, b, am) => window.CT.dockCards(cfg, { W: w, B: b, H: d(4, 6) }, am);
+    let r = go(c, d(5, 0), d(3, 8), true);
+    ok(r[0].label === "Home" && r[0].n === 4 && r[1].label === "Backup" && r[1].n === 8 && r[1].note === "Work is full", "full work dock switches to backup");
+    r = go(c, d(5, 3), d(3, 8), true);
+    ok(r[1].label === "Work" && r[1].n === 3 && r[1].note === "Backup: 8", "work dock with space stays");
+    r = go(c, d(0, 9), d(3, 8), false);
+    ok(r[0].label === "Backup" && r[0].n === 3 && r[1].label === "Home" && r[1].n === 6, "evening with no bikes");
+    r = go(c, d(0, 0), d(0, 0), true);
+    ok(r[1].label === "Work" && r[1].n === 0, "both full: say so, do not pretend");
+    r = go(Object.assign({}, c, { homeDock: null }), undefined, d(3, 8), true);
+    ok(r[0].n === null && r[1].n === 8, "one dock missing does not break the other");
+    return bad;
+  })));
+  localConfig = "";
+  for (const [reply, want, art] of [
+    [{ setup: false }, "Not set up yet", "music-off"], [{ setup: true, relogin: true }, "Log in again", "music-off"],
+    [{ setup: true, waiting: true }, "Can't reach Spotify", "music-off"], [{ setup: true, playing: false }, "Nothing playing", "music-off"],
+    [{ setup: true, playing: true, title: "Live Song", artist: "Someone", art: null, progress: 5000, duration: 60000 }, "Live Song", "music-on"]]) {
+    await page.route("**/spotify/now", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify(reply) }));
+    await page.goto(`${BASE}/app/index.html?proxy=1&screen=spotify&${NOON}`);
+    await page.waitForTimeout(900);
+    const title = await page.textContent(".sp-title");
+    check(title === want && (await scene()) === art, `spotify live: expected ${want}/${art}, got ${title}/${await scene()}`);
+    for (const p of await page.evaluate(layoutProblems)) errors.push(`spotify ${want}: ${p}`);
+    await page.unroute("**/spotify/now");
   }
 
   // ---- goals and fun extras ---------------------------------------------------

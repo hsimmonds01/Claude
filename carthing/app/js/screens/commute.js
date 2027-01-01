@@ -3,6 +3,7 @@
  * Northern line, and a small Chelsea corner. The fox sits on the left and
  * holds an umbrella only while rain is due (CT.umbrellaDue).
  *
+ * Which docks the two cards show is decided by CT.dockCards (sources.js).
  * Morning: you need a BIKE at home and a free DOCK at Tooley St.
  * Evening: the other way round. The number that matters is shown big.
  */
@@ -39,41 +40,15 @@
       );
 
       function renderDocks() {
-        const t = CT.london();
-        const morning = t.hour < 12;
-        const bikes = (CT.sources.bikes.value) || {};
-        const home = cfg.homeDock ? bikes[cfg.homeDock.id] : CT.mock ? Object.values(bikes)[0] : null;
-        const work = bikes[cfg.workDock.id];
-        // Morning: home -> work. Evening: work -> home.
-        const [a, b] = morning ? [home, work] : [work, home];
-        const [aLabel, bLabel] = morning
-          ? [(cfg.homeDock && cfg.homeDock.label) || "Home", cfg.workDock.label]
-          : [cfg.workDock.label, (cfg.homeDock && cfg.homeDock.label) || "Home"];
-
-        setText(from.name, aLabel);
-        if (a) {
-          setText(from.big, a.standard ?? a.bikes ?? "?");
-          setText(from.unit, "bikes");
-          setText(from.sub, a.ebikes ? `+${a.ebikes} e-bike${a.ebikes === 1 ? "" : "s"}` : "");
-          from.el.dataset.level = level(a.standard ?? a.bikes);
-        } else {
-          setText(from.big, "–");
-          setText(from.unit, "");
-          setText(from.sub, aLabel === "Home" ? "set homeDock in config.local.js" : "");
-          from.el.dataset.level = "";
-        }
-        setText(to.name, bLabel);
-        if (b) {
-          setText(to.big, b.emptyDocks ?? "?");
-          setText(to.unit, "docks free");
-          setText(to.sub, b.totalDocks ? `of ${b.totalDocks}` : "");
-          to.el.dataset.level = level(b.emptyDocks);
-        } else {
-          setText(to.big, "–");
-          setText(to.unit, "");
-          setText(to.sub, bLabel === "Home" ? "set homeDock in config.local.js" : "");
-          to.el.dataset.level = "";
-        }
+        const cards = CT.dockCards(cfg, CT.sources.bikes.value || {}, CT.london().hour < 12, CT.mock);
+        [from, to].forEach((el, i) => {
+          const c = cards[i];
+          setText(el.name, c.label);
+          setText(el.big, c.n ?? "–");
+          setText(el.unit, c.n === null ? "" : c.unit);
+          setText(el.sub, c.note);
+          el.el.dataset.level = level(c.n);
+        });
       }
 
       function level(n) {
@@ -95,7 +70,7 @@
           el.dataset.level = v.wet ? "bad" : v.maybe ? "warn" : "ok";
           el.replaceChildren(
             h("div", { class: "rain-label" }, label),
-            h("div", { class: "rain-verdict" }, v.wet ? "☔ Rain" : v.maybe ? "🌦 Maybe" : "Dry"),
+            h("div", { class: "rain-verdict" }, v.wet ? "☔ Rain" : v.maybe ? "Maybe wet" : "Dry"),
             h("div", { class: "rain-detail" }, v.wet || v.maybe ? `${v.prob}% · ${v.mm}mm` : `${v.prob}%`),
           );
         };
@@ -113,7 +88,11 @@
         }
         setText(tubeStatus, t.status);
         tubeStatus.dataset.level = t.good ? "ok" : "warn";
-        if (t.departures && t.departures.length) {
+        if (t.stations && t.stations.length) {
+          tubeDeps.replaceChildren(...t.stations.map((s) =>
+            h("span", { class: "dep ell" }, h("span", { class: "muted" }, s.label + " "),
+              h("b", {}, s.mins.length ? s.mins.map((m) => (m === 0 ? "due" : m + "m")).join("  ") : "–"))));
+        } else if (t.departures && t.departures.length) {
           tubeDeps.replaceChildren(...t.departures.slice(0, 3).map((d) =>
             h("span", { class: "dep ell" }, h("b", {}, d.mins === 0 ? "due" : `${d.mins}m`), " ", d.towards)));
         } else {

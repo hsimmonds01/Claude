@@ -52,6 +52,11 @@
       out[home.id] = { label: home.label, name: "Home dock", bikes: 6, ebikes: 2, standard: 4, emptyDocks: 12, totalDocks: 18 };
       const work = CT.config.workDock;
       out[work.id] = { label: work.label, name: "Tooley Street", bikes: 19, ebikes: 1, standard: 18, emptyDocks: 3, totalDocks: 22 };
+      const b = CT.config.backupDock;
+      if (b) {
+        out[b.id] = { label: b.label, name: "Backup", bikes: 7, ebikes: 2, standard: 5, emptyDocks: 9, totalDocks: 20 };
+        if (CT.params.get("full") === "1") out[work.id].emptyDocks = 0; // ?full=1: the work dock is full
+      }
       return out;
     },
     tube() {
@@ -59,6 +64,7 @@
       const bad = CT.params.get("tube") === "suspended";
       return {
         status: bad ? "Part Suspended" : "Minor Delays", good: false, reason: "Northern Line: Minor delays due to an earlier signal failure.",
+        stations: CT.config.tube.stations ? CT.config.tube.stations.map((s, i) => ({ label: s.label, mins: [1 + i, 5 + i, 11 + i] })) : null,
         departures: [{ mins: 2, towards: "Morden" }, { mins: 5, towards: "Kennington" }, { mins: 9, towards: "Morden" }],
       };
     },

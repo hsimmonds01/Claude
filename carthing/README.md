@@ -94,8 +94,38 @@ We use them to tell the hub.
 If the hub isn't running, the hooks just fail quietly and Claude carries on
 as normal.
 
-Sessions on your **phone or the web** run in the cloud and can't reach your
-PC. Covering those is phase 3 in `PLAN.md`.
+### Claude on your phone or the web
+
+Those sessions run on Anthropic's computers and can't reach your PC directly, so
+they leave a note on a relay service (ntfy.sh) and the hub picks it up. The note
+holds **only** "working", "needs you", "done" or "ended", and a scrambled number.
+No project names, messages or code. The channel name is long and random: treat it
+like a password.
+
+1. On your PC, double-click `hub\phone-setup.bat`. It copies one line.
+2. Go to **claude.ai/code**, open the environment menu under the message box, and
+   click the settings icon beside your environment.
+3. Under **Environment variables**, paste the line.
+4. Under **Network access**, keep **Limited** and add `ntfy.sh` to **Allowed domains**.
+5. Save, then start a new session.
+
+This works for sessions on this repo, because the hooks are in its
+`.claude/settings.json`. Another repo needs that file and `carthing/cloud/notify.sh`.
+
+## Connect Spotify
+
+Needs Spotify Premium. The only permission it asks for is seeing what is playing
+now. The login stays on your PC in `%USERPROFILE%\.carthing`, outside this repo.
+
+1. Go to **developer.spotify.com/dashboard**, log in and click **Create app**.
+2. Any name and description. For **Redirect URI** enter
+   `http://127.0.0.1:8766/callback`. Tick **Web API**. Save.
+3. Copy the **Client ID** from the app's page. (Never needed: the client secret.)
+4. Double-click `hub\spotify-login.bat`, paste the Client ID, press Enter, then
+   click **Agree** in the browser.
+
+Spotify logs you out every 6 months: when the screen says "Log in again", repeat
+step 4. To disconnect, remove the app at spotify.com/account/apps.
 
 The hub only turns the buddy red for things that really wait for you:
 permission prompts, questions, plans to approve. Other notifications (login
@@ -117,13 +147,15 @@ turn the hooks off for those sessions or remove them from `settings.json`.
   with `python -c "import secrets; print(secrets.token_urlsafe(32))"`, put it
   in `hub/hub-token.txt` (git-ignored) and as `hubToken` in the device's
   `config.local.js`.
+- Your private settings file can't be loaded by other websites, and the Spotify
+  login is never sent to any screen.
 - `/proxy` only reaches three listed hosts over https, ignores redirects, and
   caps cache and reply size.
 
 ## Your private settings
 
 Copy `app/config.local.example.js` to `app/config.local.js` and fill in your
-home bike dock and tube station. That file is **never uploaded** (it's
+home bike dock, backup dock and tube stations. That file is **never uploaded** (it's
 git-ignored), because this repo is public and those say where you live.
 
 ## Plug-in day (when you have the Car Things)
@@ -151,5 +183,5 @@ follows `device/BRINGUP.md`. Roughly:
 | `tools/screenshots.js` | Renders every screen and checks layout, scenes and the dial/buttons logic |
 | `docs/screens/` | Preview images (made-up data) |
 
-Tests: `cd hub && python -m unittest test_hub`. Screens: start the hub,
+Tests: `cd hub && python -m unittest test_hub test_connections`. Screens: start the hub,
 then run `node tools/screenshots.js` (needs Playwright; see PLAN.md).

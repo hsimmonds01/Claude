@@ -47,6 +47,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
+from cloud import Cloud
+from spotify import Spotify
+
 APP_DIR = (Path(__file__).resolve().parent.parent / "app").resolve()
 
 # /proxy will only ever fetch from these hosts.
@@ -283,7 +286,7 @@ def host_name(header: str | None) -> str:
     return h.rsplit(":", 1)[0] if h.count(":") == 1 else h
 
 
-def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extra_hosts: frozenset = frozenset()):
+def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extra_hosts: frozenset = frozenset(), spotify=None):
     allowed_hosts = LOCAL_NAMES | set(extra_hosts)
 
     class Handler(BaseHTTPRequestHandler):
@@ -304,6 +307,8 @@ def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extr
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("X-Content-Type-Options", "nosniff")
+            # CORS does not cover <script> and <img> tags on other sites; this does.
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
@@ -347,6 +352,8 @@ def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extr
                 return self._json(200, {"ok": True})
             if url.path == "/claude/state":
                 return self._json(200, board.snapshot())
+            if url.path == "/spotify/now":  # the song only; the login never leaves spotify.py
+                return self._json(200, spotify.now() if spotify else {"setup": False})
             if url.path == "/proxy":
                 target = urllib.parse.parse_qs(url.query).get("url", [""])[0]
                 status, body = proxy.get(target)
@@ -366,6 +373,10 @@ def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extr
             target = (APP_DIR / rel).resolve()
             if APP_DIR not in target.parents and target != APP_DIR:
                 return self._json(403, {"error": "outside app folder"})
+            # The private settings (home area, hub token) must never load as a
+            # <script> on someone else's page. Browsers say where they came from.
+            if target.name.lower() == "config.local.js" and self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json(403, {"error": "private"})
             if not target.is_file():
                 return self._json(404, {"error": "not found"})
             ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
@@ -411,17 +422,17 @@ def make_handler(board: Board, proxy: ProxyCache, token: str | None = None, extr
     return Handler
 
 
-def serve_many(hosts: list[str], port: int, token: str | None = None) -> list[ThreadingHTTPServer]:
+def serve_many(hosts: list[str], port: int, token: str | None = None, board: Board | None = None, spotify=None) -> list[ThreadingHTTPServer]:
     """One server per address, all sharing one scoreboard and one proxy cache.
     Used so the PC's hooks (127.0.0.1) and the Car Thing (USB-link address)
     see the same sessions. Every address is validated before any is opened."""
-    board, proxy = Board(), ProxyCache()
+    board, proxy = board or Board(), ProxyCache()
     for host in hosts:
         _check_bind(host, token)
     servers: list[ThreadingHTTPServer] = []
     try:
         for host in hosts:
-            servers.append(_make_server(host, port, token, board, proxy))
+            servers.append(_make_server(host, port, token, board, proxy, spotify))
     except OSError:
         for s in servers:
             s.server_close()
@@ -459,9 +470,9 @@ class HubServer(ThreadingHTTPServer):
         self.server_name, self.server_port = self.server_address[:2]
 
 
-def _make_server(host: str, port: int, token: str | None, board: Board, proxy: ProxyCache) -> ThreadingHTTPServer:
+def _make_server(host: str, port: int, token: str | None, board: Board, proxy: ProxyCache, spotify=None) -> ThreadingHTTPServer:
     # Accept the address we are bound to as a Host value too (e.g. 172.16.42.1).
-    return HubServer((host, port), make_handler(board, proxy, token, frozenset({host.lower()})))
+    return HubServer((host, port), make_handler(board, proxy, token, frozenset({host.lower()}), spotify))
 
 
 def main():
@@ -472,12 +483,14 @@ def main():
     ap.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
     hosts = args.host or ["127.0.0.1"]
+    board = Board()
     try:
-        servers = serve_many(hosts, args.port, load_token())
+        servers = serve_many(hosts, args.port, load_token(), board, Spotify())
     except ValueError as exc:
         raise SystemExit(f"Not started: {exc}")
     except OSError as exc:
         raise SystemExit(f"Not started: could not listen on {', '.join(hosts)}:{args.port} ({exc.strerror or exc})")
+    Cloud(board).start()  # does nothing until phone-setup.bat has been run
     for s in servers[1:]:
         threading.Thread(target=s.serve_forever, daemon=True).start()
     print(f"Car Thing hub running on {', '.join(hosts)}. Preview: http://localhost:{args.port}/   (Ctrl+C to stop)")

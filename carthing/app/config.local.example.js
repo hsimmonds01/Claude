@@ -15,7 +15,13 @@ window.CT_LOCAL = {
   // https://api.tfl.gov.uk/BikePoint?query=<street name>
   // homeDock: { id: "BikePoints_XXX", label: "Home" },
 
-  // Northern line departures from your station.
+  // Where you go when the work dock is full (or has no bikes).
+  // backupDock: { id: "BikePoints_XXX", label: "Backup" },
+
+  // Northern line: one or more stations, next three trains each.
+  // On the Northern line, outbound = northbound, inbound = southbound.
+  // tube: { stations: [{ id: "940GZZLUXXX", label: "My stn" }], direction: "outbound" },
+  // Or a single station, which also shows where each train is going:
   // tube: { line: "northern", stationId: "940GZZLUXXX", stationLabel: "My stn", direction: "outbound" },
 
   // Spotify developer app client id (see PLAN.md, "Spotify").
