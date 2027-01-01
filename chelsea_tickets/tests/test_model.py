@@ -18,6 +18,7 @@ from chelsea.model import (
     UNKNOWN,
     FeedError,
     is_relevant_window,
+    parse_opening_time,
     parse_application_dates,
     parse_home_fixtures,
     strip_html,
@@ -97,13 +98,12 @@ class TestWindowState:
 
     @pytest.mark.parametrize("label", ["On-sale: Now", "On-sale: Nov 09, 2026"])
     def test_a_real_on_sale_label_is_open(self, label):
-        # "On-sale: <date>" appears while the window is still about to open
-        # (seen 30 minutes before a 12pm start), and "On-sale: Now" once live.
+        # "On-sale: Now" once live; a dated label once that date has arrived.
         feed = make_feed(make_entry(tickets=[
             {"title": "Ticket Application Window", "label": label},
         ]))
 
-        assert parse_home_fixtures(feed)[0].windows[0].state == OPEN
+        assert parse_home_fixtures(feed, utc(2026, 11, 9, 13))[0].windows[0].state == OPEN
 
     @pytest.mark.parametrize("label", ["", "   ", "TO BE ANNOUNCED", "To Be Confirmed", "TBA"])
     def test_a_placeholder_window_is_scheduled_not_open(self, label):
@@ -229,6 +229,39 @@ class TestWindowStages:
             info=self.OPENS + self.CLOSES,
         ))
         assert parse_home_fixtures(feed, utc(2026, 11, 20, 16))[0].windows[0].state == CLOSED
+
+
+class TestYearlessDates:
+    """Chelsea omits the year in the details text ("Friday 21 August 12pm")."""
+
+    def opens_at(self, text, now):
+        return parse_opening_time(text, now)
+
+    def test_a_date_months_ago_stays_in_the_past_across_new_year(self):
+        # Regression: guessing "this calendar year" flipped on 1 Jan 2027, so a
+        # stale "Friday 21 August" became August 2027 -- a future window that did
+        # not exist -- and the test gating the live watcher failed for hours.
+        when = self.opens_at("Friday 21 August 12pm", utc(2027, 1, 1, 12))
+        assert when < utc(2027, 1, 1, 12)
+        assert when.year == 2026
+
+    def test_a_december_date_read_in_january_is_last_month_not_next_year(self):
+        when = self.opens_at("Monday 21 December 12pm", utc(2027, 1, 5, 12))
+        assert (when.year, when.month) == (2026, 12)
+
+    def test_a_january_date_read_in_december_is_next_month_not_last_year(self):
+        when = self.opens_at("Monday 4 January 12pm", utc(2026, 12, 28, 12))
+        assert (when.year, when.month) == (2027, 1)
+
+    def test_an_explicit_year_is_always_used(self):
+        assert self.opens_at("Monday 4 January 2027 12pm", utc(2026, 8, 1)).year == 2027
+
+    def test_an_impossible_date_is_ignored(self):
+        assert self.opens_at("Monday 30 February 12pm", utc(2027, 1, 1)) is None
+
+    def test_a_leap_day_resolves_to_a_leap_year(self):
+        when = self.opens_at("Tuesday 29 February 12pm", utc(2028, 2, 20))
+        assert (when.year, when.month, when.day) == (2028, 2, 29)
 
 
 class TestWindowRelevance:

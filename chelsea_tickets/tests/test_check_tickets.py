@@ -22,6 +22,9 @@ from chelsea.detect import REMINDER_AFTER
 
 REAL_RESPONSE = Path(__file__).parent.parent / "fixtures" / "api-response-2026-08-22.json"
 HULL_ID = "6rixcGFDEWH5V98iSqSPLa"
+# When the saved feed was captured. Its yearless dates ("21 August") only mean
+# "past" relative to this, so tests built on it pin their clock here.
+CAPTURED_AT = datetime(2026, 8, 22, 12, 0, tzinfo=timezone.utc)
 
 
 @pytest.fixture
@@ -259,18 +262,18 @@ class TestPlaceholderWindows:
     def test_placeholder_stays_silent_then_the_real_opening_alerts(self, watcher, feed):
         # --- Run 1: baseline with Hull listed as a dateless placeholder ----
         watcher.set_feed(self.placeholder(copy.deepcopy(feed), "TO BE ANNOUNCED"))
-        watcher.run()
+        watcher.run(now=CAPTURED_AT)
         assert watcher.sent == []
 
         # --- Run 2: nothing changed -- a placeholder is not an open ballot -
-        watcher.run()
+        watcher.run(now=CAPTURED_AT)
         assert watcher.sent == [], "a placeholder must not read as OPEN"
 
         # --- Run 3: Chelsea gives the window a real date and it goes live --
         # (regression: with the placeholder stored as OPEN this was OPEN ->
         #  OPEN, so the real opening never alerted)
         watcher.set_feed(self.placeholder(copy.deepcopy(feed), "On-sale: Now"))
-        watcher.run()
+        watcher.run(now=CAPTURED_AT)
         assert len(watcher.sent) == 1
         assert watcher.sent[0]["priority"] == "urgent"
         assert "applications OPEN" in watcher.sent[0]["title"]
@@ -278,11 +281,11 @@ class TestPlaceholderWindows:
     def test_a_fixture_first_listed_as_a_placeholder_is_only_a_heads_up(self, watcher, feed):
         # Arrange -- baseline without Hull, then Hull appears as a placeholder
         watcher.set_feed(drop_entry(copy.deepcopy(feed), HULL_ID))
-        watcher.run()
+        watcher.run(now=CAPTURED_AT)
 
         # Act
         watcher.set_feed(self.placeholder(copy.deepcopy(feed), ""))
-        watcher.run()
+        watcher.run(now=CAPTURED_AT)
 
         # Assert
         assert len(watcher.sent) == 1

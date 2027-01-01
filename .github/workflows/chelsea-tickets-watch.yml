@@ -52,14 +52,6 @@ jobs:
         working-directory: chelsea_tickets
         run: pip install -r requirements.txt
 
-      - name: Run the tests
-        working-directory: chelsea_tickets
-        # Fast (<1s) and entirely offline, so it is cheap insurance against a
-        # bad commit silently breaking the watch.
-        run: |
-          pip install pytest
-          python -m pytest -q
-
       - name: Check the ticket feed
         working-directory: chelsea_tickets
         env:
@@ -93,3 +85,15 @@ jobs:
           else
             echo "No state change, nothing to commit."
           fi
+
+      - name: Run the tests
+        working-directory: chelsea_tickets
+        # Fast (<1s) and entirely offline. Deliberately run LAST, after the
+        # watcher has checked the feed and saved its state: the tests used to
+        # gate the check, so when one started failing (a date-dependent test,
+        # 1 Jan 2027) every run stopped here and the watcher was blind for
+        # hours with no alert. Run last, a failing test still turns the run
+        # red and emails the owner, but can no longer stop the watch.
+        run: |
+          pip install pytest
+          python -m pytest -q
