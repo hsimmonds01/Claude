@@ -75,7 +75,7 @@ body { font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans
 .temp span { font-size: 28px; line-height: 1; }
 .rain { display: flex; flex-direction: column; justify-content: center; border-left: 5px solid var(--lv, var(--line)); padding: 8px 8px 8px 10px; }
 .rain-label { font-size: 16px; color: var(--muted); }
-.rain-verdict { font-size: 22px; font-weight: 700; color: var(--lv, var(--text)); margin: 2px 0; }
+.rain-verdict { font-size: 21px; white-space: nowrap; letter-spacing: -.02em; font-weight: 700; color: var(--lv, var(--text)); margin: 2px 0; }
 .rain-detail { font-size: 14px; color: var(--muted); }
 .strip-row { display: flex; align-items: center; gap: 12px; height: 36px; overflow: hidden; white-space: nowrap; }
 .tube-line { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: #000; border: 1px solid #444; padding: 3px 8px; border-radius: 4px; flex: none; }

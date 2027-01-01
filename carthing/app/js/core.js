@@ -134,9 +134,10 @@
     const src = { id, every, load, mock, value: null, error: null, updated: 0, timer: null, listeners: [] };
     src.refresh = async function () {
       try {
+        const before = src.value;
         src.value = CT.mock && mock ? await mock() : await load();
         src.error = null;
-        src.updated = Date.now();
+        if (src.value !== before) src.updated = Date.now(); // same object back = nothing new was fetched
       } catch (err) {
         src.error = String(err && err.message ? err.message : err);
         console.warn(`[${id}]`, src.error);

@@ -26,6 +26,8 @@ window.CT_CONFIG = {
   workDock: { id: "BikePoints_278", label: "Tooley St" },
   // Your end of the ride. Set in config.local.js (it says where you live).
   homeDock: null,
+  // Where you go when the work dock is full. Set in config.local.js.
+  backupDock: null,
 
   // Weather point: Tooley Street, the same one the rain-alerter uses.
   weatherPoint: { lat: 51.5045, lon: -0.0805, label: "Tooley St" },

@@ -98,7 +98,7 @@
   CT.defineSource("bikes", {
     every: cfg.refresh.bikes,
     async load() {
-      const docks = [cfg.homeDock, cfg.workDock].filter(Boolean);
+      const docks = [cfg.homeDock, cfg.workDock, cfg.backupDock].filter(Boolean);
       const out = {};
       await Promise.all(docks.map(async (d) => {
         out[d.id] = Object.assign({ label: d.label }, parseBikePoint(await CT.fetchJSON("https://api.tfl.gov.uk/BikePoint/" + d.id)));
@@ -107,6 +107,34 @@
     },
     mock: () => CT.mockData.bikes(),
   });
+
+  // The two dock cards: [{label, n, unit, note}, ...]. Pure, so it can be tested.
+  //   home dock set    -> where you start, then where you finish. If the work
+  //                       dock is no use (full / no bikes) the backup takes its place.
+  //   only a backup    -> the work dock and its backup, side by side.
+  CT.dockCards = function (c, bikes, morning, mock) {
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    const card = (dock, d, want) => {
+      if (!d) return { label: dock ? dock.label : "Home", n: null, unit: "", note: dock ? "" : "set homeDock in config.local.js" };
+      return want === "bikes"
+        ? { label: dock.label, n: d.standard ?? d.bikes, unit: "bikes", note: d.ebikes ? "+" + plural(d.ebikes, "e-bike") : "" }
+        : { label: dock.label, n: d.emptyDocks, unit: "docks free", note: d.totalDocks ? `of ${d.totalDocks}` : "" };
+    };
+    const workWant = morning ? "docks" : "bikes";
+    const work = card(c.workDock, bikes[c.workDock.id], workWant);
+    const backup = c.backupDock ? card(c.backupDock, bikes[c.backupDock.id], workWant) : null;
+    if (!c.homeDock && backup) return [work, backup];
+
+    let workCard = work;
+    if (backup && backup.n) {
+      workCard = work.n === 0
+        ? Object.assign({}, backup, { note: `${work.label} ${morning ? "is full" : "has none"}` })
+        : Object.assign({}, work, { note: `${backup.label}: ${backup.n}` });
+    }
+    const homeDock = c.homeDock || (mock ? { id: Object.keys(bikes)[0], label: "Home" } : null);
+    const home = card(homeDock, homeDock && bikes[homeDock.id], morning ? "bikes" : "docks");
+    return morning ? [home, workCard] : [workCard, home];
+  };
 
   // ------------------------------------------------------------------- tube
   // /Line/{id}/Status (severity 10 = Good Service) and
@@ -119,8 +147,16 @@
       const status = await CT.fetchJSON(`https://api.tfl.gov.uk/Line/${t.line}/Status`);
       const ls = (status[0] && status[0].lineStatuses) || [];
       const worst = ls.slice().sort((a, b) => a.statusSeverity - b.statusSeverity)[0] || {};
-      let departures = null;
-      if (t.stationId) {
+      let departures = null, stations = null;
+      if (t.stations) {
+        const qs = t.direction ? "?direction=" + encodeURIComponent(t.direction) : "";
+        // One station failing must not blank the other, or the line status.
+        const got = await Promise.allSettled(t.stations.map((s) => CT.fetchJSON(`https://api.tfl.gov.uk/Line/${t.line}/Arrivals/${s.id}${qs}`)));
+        stations = t.stations.map((s, i) => ({
+          label: s.label,
+          mins: got[i].status === "fulfilled" ? got[i].value.map((a) => Math.floor(a.timeToStation / 60)).sort((a, b) => a - b).slice(0, 3) : [],
+        }));
+      } else if (t.stationId) {
         const qs = t.direction ? "?direction=" + encodeURIComponent(t.direction) : "";
         const arr = await CT.fetchJSON(`https://api.tfl.gov.uk/Line/${t.line}/Arrivals/${t.stationId}${qs}`);
         departures = arr
@@ -132,7 +168,7 @@
         status: worst.statusSeverityDescription || "Unknown",
         good: worst.statusSeverity === 10 || worst.statusSeverityDescription === "Good Service",
         reason: worst.reason || "",
-        departures,
+        departures, stations,
       };
     },
     mock: () => CT.mockData.tube(),
@@ -251,26 +287,20 @@
   });
 
   // ---------------------------------------------------------------- spotify
-  // Phase 2 (see PLAN.md): needs a Spotify developer app and a one-off login
-  // to get a refresh token onto the device. Until then the screen shows how
-  // it will look (mock) or "not set up yet" (live). The shape below is what
-  // the live loader will return, built from GET /v1/me/player/currently-playing.
-
-  CT.parseSpotifyNowPlaying = function (now) {
-    if (!now || !now.item) return { setup: true, playing: false };
-    return {
-      setup: true,
-      playing: !!now.is_playing,
-      title: now.item.name,
-      artist: (now.item.artists || []).map((a) => a.name).join(", "),
-      art: now.item.album && now.item.album.images && now.item.album.images[0] && now.item.album.images[0].url,
-      progress: now.progress_ms, duration: now.item.duration_ms,
-    };
-  };
+  // The hub (hub/spotify.py) holds the login and hands over only the song:
+  //   {setup:false} | {setup:true, relogin:true} | {setup:true, waiting:true}
+  //   {setup:true, playing, title, artist, art, progress, duration}
 
   CT.defineSource("spotify", {
     every: 5,
-    async load() { return { setup: false }; },
+    async load() {
+      // Opened from disk with no hub: nothing to ask.
+      if (!cfg.hubUrl && location.protocol === "file:") return { setup: false };
+      // Only ask while the screen is showing: Spotify limits how often we may.
+      const src = CT.sources.spotify;
+      if (src.value && CT.current && CT.current() !== "spotify") return src.value;
+      return CT.fetchJSON(CT.hub("/spotify/now"), { timeout: 12000 });
+    },
     mock: () => CT.mockData.spotify(),
   });
 })();
