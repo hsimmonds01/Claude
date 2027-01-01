@@ -1671,5 +1671,342 @@
       }
     ],
     "capped_out": []
+  },
+  {
+    "timestamp": "2027-01-01T01:22:49.098442+00:00",
+    "shadow_mode": true,
+    "items_fetched": 60,
+    "candidates": 35,
+    "considered": [
+      {
+        "title": "Baldur's Gate 3 (Xbox Series X|S) sold by NeoKey w/ code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/baldurs-gate-3-xbox-series-xs-sold-by-neokey-w-code-5078865?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=baldurs-gate-3-xbox-series-xs-sold-by-neokey-w-code-5078865",
+        "heat": 107,
+        "velocity": 1070.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Mass Effect Legendary Edition (Xbox One / Xbox Series X|S) sold by Safe_purchase w/ code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/mass-effect-legendary-edition-xbox-one-xbox-series-xs-sold-by-safe-purchase-w-code-5078853?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=mass-effect-legendary-edition-xbox-one-xbox-series-xs-sold-by-safe-purchase-w-code-5078853",
+        "heat": 114,
+        "velocity": 709.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "11-Nts 2-Adults 4*All-Inclusive Citrus Plaza Resort Antalya Area | 16-27 Apr | £285//£25.91pppn Jet2 Gatwick Flights & 10kg + Backpack Each",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/11-nts-2-adults-4all-inclusive-citrus-plaza-resort-antalya-area-16-27-apr-ps285ps2591pppn-jet2-gatwick-flights-10kg-backpack-each-5078755?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=11-nts-2-adults-4all-inclusive-citrus-plaza-resort-antalya-area-16-27-apr-ps285ps2591pppn-jet2-gatwick-flights-10kg-backpack-each-5078755",
+        "heat": 117,
+        "velocity": 524.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "7-Nts 2-Adults | All-Inclusive | 5-Star Alaiye Resort & Spa Türkiye | 12-20 April | £235pp/£33.57pppn | London Gatwick Flights",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/7-nts-2-adults-all-inclusive-5-star-alaiye-resort-spa-turkiye-12-20-april-ps235ppps3357pppn-london-gatwick-flights-5078707?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=7-nts-2-adults-all-inclusive-5-star-alaiye-resort-spa-turkiye-12-20-april-ps235ppps3357pppn-london-gatwick-flights-5078707",
+        "heat": 118,
+        "velocity": 293.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Dune by Frank Herbert (eBook)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/dune-by-frank-herbert-ebook-5078593?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=dune-by-frank-herbert-ebook-5078593",
+        "heat": 109,
+        "velocity": 242.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Buy 3 Get Cheapest Free on Frozen Fruit / Veg - E.g. Sainsbury's Garden Peas 1.81kg x 3 - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/buy-3-get-cheapest-free-on-frozen-fruit-veg-with-nectar-5078318?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=buy-3-get-cheapest-free-on-frozen-fruit-veg-with-nectar-5078318",
+        "heat": 123,
+        "velocity": 264.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Great British Rail Sale - 4 million 50% off selected Advance and Off-Peak tickets for travel between 12 January and 24 March 2027",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/great-british-rail-sale-4-million-50-off-selected-advance-and-off-peak-tickets-for-travel-between-12-january-and-24-march-2027-5078975?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=great-british-rail-sale-4-million-50-off-selected-advance-and-off-peak-tickets-for-travel-between-12-january-and-24-march-2027-5078975",
+        "heat": 272,
+        "velocity": 305.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "eFootball Kick-Off! - Nintendo Switch 2 Game",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/efootball-kick-off-nintendo-switch-2-5078947?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=efootball-kick-off-nintendo-switch-2-5078947",
+        "heat": 148,
+        "velocity": 163.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Medal of Honor: Allied Assault Warchest PC",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/medal-of-honor-allied-assault-warchest-5078657?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=medal-of-honor-allied-assault-warchest-5078657",
+        "heat": 121,
+        "velocity": 131.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "XXXL Pork Loin Medallions 1.35kg",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/xxxpork-loin-medallions-5078195?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=xxxpork-loin-medallions-5078195",
+        "heat": 119,
+        "velocity": 117.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LEGO Harry Potter Collection - Nintendo Switch Game",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lego-harry-potter-collection-nintendo-switch-game-5078676?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lego-harry-potter-collection-nintendo-switch-game-5078676",
+        "heat": 131,
+        "velocity": 110.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Ben & Jerry's Sundae 427ml - 5 Varieties - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/ben-jerrys-sundae-5-varieties-nectar-price-5073763?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ben-jerrys-sundae-5-varieties-nectar-price-5073763",
+        "heat": 651,
+        "velocity": 536.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Free Coke when you purchase any Avengers: Doomsday or Dune: Part Three Merch Combo",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/vouchers/free-coke-with-dune-part-3-or-avengers-doomsday-in-odeon-5059485?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=free-coke-with-dune-part-3-or-avengers-doomsday-in-odeon-5059485",
+        "heat": 213,
+        "velocity": 175.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Del Monte Raspberry & Vanilla or Mango & Coconut Swirl 3x90ml - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/del-monte-raspberry-vanilla-or-mango-coconut-swirl-3x90ml-nectar-price-5073764?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=del-monte-raspberry-vanilla-or-mango-coconut-swirl-3x90ml-nectar-price-5073764",
+        "heat": 228,
+        "velocity": 188.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Sainsbury's Fresh Stonebaked Pizzas (9 Varieties) 265g - 315g - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/sainsburys-fresh-stonebaked-pizzas-9-varieties-265g-315g-nectar-price-5073762?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=sainsburys-fresh-stonebaked-pizzas-9-varieties-265g-315g-nectar-price-5073762",
+        "heat": 344,
+        "velocity": 283.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Single bus fare to be capped at £2 (England)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/single-bus-fare-to-be-capped-at-ps2-from-1-of-jan-4940790?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=single-bus-fare-to-be-capped-at-ps2-from-1-of-jan-4940790",
+        "heat": 4752,
+        "velocity": 3917.3,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "HONOR Watch 6 Smartwatch Fitness Tracker Dual Band GPS with code - SamsEuro A Store",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/honor-watch-6-smartwatch-fitness-tracker-dual-band-gps-with-code-samseuro-a-store-5078799?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=honor-watch-6-smartwatch-fitness-tracker-dual-band-gps-with-code-samseuro-a-store-5078799",
+        "heat": 115,
+        "velocity": 87.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Stage Tour Game + Kramer Guitar Controller Bundle - Nintendo Switch 2",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/stage-tour-game-kramer-guitar-controller-bundle-switch-2-5077258?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=stage-tour-game-kramer-guitar-controller-bundle-switch-2-5077258",
+        "heat": 103,
+        "velocity": 75.9,
+        "code": "PLAYTIME",
+        "picked": false
+      },
+      {
+        "title": "Lacoste UK Sale Further Reductions – up to 50% off, items from £7 - Delivery free over £89",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lacoste-uk-sale-further-reductions-up-to-50-off-items-from-ps7-ps495-delivery-free-over-ps89-5078641?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lacoste-uk-sale-further-reductions-up-to-50-off-items-from-ps7-ps495-delivery-free-over-ps89-5078641",
+        "heat": 128,
+        "velocity": 87.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "27\" LG UltraGear OLED GX7 Gaming Monitor, 240Hz, 0.03ms (GtG), Glare Panel, Black - Via BLC",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/27-lg-ultragear-oled-gx7-gaming-monitor-240hz-003ms-gtg-glare-panel-black-5078916?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=27-lg-ultragear-oled-gx7-gaming-monitor-240hz-003ms-gtg-glare-panel-black-5078916",
+        "heat": 147,
+        "velocity": 97.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LG OLED55G64LW 55\" 4K OLED Evo AI Wall Mount Version Smart TV",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lg-55g64lw-4k-oled-tv-5078925?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lg-55g64lw-4k-oled-tv-5078925",
+        "heat": 158,
+        "velocity": 103.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "1ABOVE Strong Brown Wooden Coat Hangers - Pack of 20",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/1above-strong-brown-wooden-made-by-natural-wood-and-non-slip-trouser-bar-coat-hangers-strong-shoulder-notches-20-5078361?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=1above-strong-brown-wooden-made-by-natural-wood-and-non-slip-trouser-bar-coat-hangers-strong-shoulder-notches-20-5078361",
+        "heat": 160,
+        "velocity": 101.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "EcoFlow micro inverter WiFi APP 800W Grid Tied Balcony Solar System - With Code - Sold by EcoFlow Online (UK Mainland)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/ecoflow-micro-inverter-wifi-app-800w-grid-tied-balcony-solar-system-with-code-sold-by-ecoflow-online-5078653?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=ecoflow-micro-inverter-wifi-app-800w-grid-tied-balcony-solar-system-with-code-sold-by-ecoflow-online-5078653",
+        "heat": 112,
+        "velocity": 67.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Free Chocomel Chocolate Milk Drink 300ml / 750ml",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/free-chocomel-chocolate-milk-drink-300ml-750ml-5078858?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=free-chocomel-chocolate-milk-drink-300ml-750ml-5078858",
+        "heat": 162,
+        "velocity": 90.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Victorinox Iota Vegetable Peeler, 16.5 cm Straight Double-Edged Blade",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/victorinox-iota-vegetable-peeler-165-cm-straight-double-edged-blade-5078720?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=victorinox-iota-vegetable-peeler-165-cm-straight-double-edged-blade-5078720",
+        "heat": 134,
+        "velocity": 72.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Diet Coke Zero Sugar Cherry 24x330ml with Nectar",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/diet-coke-coca-cola-zero-sugar-zero-sugar-cherry-24x330ml-ps750-with-nectar-at-sainsburys-5078890?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=diet-coke-coca-cola-zero-sugar-zero-sugar-cherry-24x330ml-ps750-with-nectar-at-sainsburys-5078890",
+        "heat": 143,
+        "velocity": 72.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pip & Nut Crunchy Peanut Butter 300G Queens Rd, Ashton-Under-Lyne",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pip-nut-crunchy-peanut-butter-300g-at-asda-queens-rd-ashton-under-lyne-5078908?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pip-nut-crunchy-peanut-butter-300g-at-asda-queens-rd-ashton-under-lyne-5078908",
+        "heat": 170,
+        "velocity": 85.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "George Active Orange 12kg Kettlebell - free C&C",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/george-active-orange-12kg-kettlebell-5078818?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=george-active-orange-12kg-kettlebell-5078818",
+        "heat": 144,
+        "velocity": 71.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "UniBond AERO 360° Moisture Absorber Neutral Refill Tab, 450g, Pack of 4",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/unibond-aero-360-moisture-absorber-neutral-refill-tab-450-g-pack-of-4-5078797?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=unibond-aero-360-moisture-absorber-neutral-refill-tab-450-g-pack-of-4-5078797",
+        "heat": 139,
+        "velocity": 67.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Apple Watch Ultra 3 49mm Black Titanium Ocean Band (Refurbished Excellent) - With Codes - Sold by musicMagpie Shop (UK Mainland)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/apple-watch-ultra-3-49mm-black-titanium-ocean-band-refurbished-excellent-ps39099-with-codes-at-ebay-musicmagpie-5078929?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=apple-watch-ultra-3-49mm-black-titanium-ocean-band-refurbished-excellent-ps39099-with-codes-at-ebay-musicmagpie-5078929",
+        "heat": 142,
+        "velocity": 66.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "save 20 percent on selected fragrance w/code - online only",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/vouchers/save-20-percent-on-selected-fragrance-wcode-online-only-5079002?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=save-20-percent-on-selected-fragrance-wcode-online-only-5079002",
+        "heat": null,
+        "velocity": null,
+        "code": "FRAG20",
+        "picked": false
+      },
+      {
+        "title": "Braun ExactFit 2 Upper arm Blood Pressure Monitor w/voucher",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/braun-exactfit-2-upper-arm-blood-pressure-monitor-wvoucher-5078999?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=braun-exactfit-2-upper-arm-blood-pressure-monitor-wvoucher-5078999",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "ANENJI 4200W 24V Hybrid Solar Inverter",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/anenji-4200w-24v-hybrid-solar-inverter-5078988?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=anenji-4200w-24v-hybrid-solar-inverter-5078988",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Free Taste the Difference Ice Cream at Sainsbury's via MySky VIP App with Coupon",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/free-taste-the-difference-ice-cream-at-sainsburys-via-mysky-vip-app-with-coupon-5078983?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=free-taste-the-difference-ice-cream-at-sainsburys-via-mysky-vip-app-with-coupon-5078983",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Brand New soundcore by Anker P20i True Wireless Earbuds 10mm Drivers with Big Bass IPX5 AI - W/code - Sold By Anker Official Shop",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/brand-new-soundcore-by-anker-p20i-true-wireless-earbuds-10mm-drivers-with-big-bass-ipx5-ai-wcode-sold-by-anker-official-shop-5078982?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=brand-new-soundcore-by-anker-p20i-true-wireless-earbuds-10mm-drivers-with-big-bass-ipx5-ai-wcode-sold-by-anker-official-shop-5078982",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      }
+    ],
+    "model_used": "gemini-flash-lite-latest",
+    "sent": [
+      {
+        "title": "Single bus fare to be capped at £2 (England)",
+        "source": "hotukdeals",
+        "category": "Travel",
+        "merchant": "GOV.UK",
+        "price": "£2",
+        "code": null,
+        "reason": "A massive national transit discount capping single bus fares at £2 with exceptional heat velocity and widespread practical impact.",
+        "pushed": false
+      }
+    ],
+    "capped_out": []
   }
 ]
