@@ -1,15 +1,15 @@
 {
   "afternoon": {
-    "date": "2026-12-17",
+    "date": "2026-12-31",
     "evening": {
       "mm": 0.0,
-      "prob": 0,
+      "prob": 14,
       "wet": false
     },
     "sent": false
   },
   "morning": {
-    "date": "2026-12-17",
+    "date": "2026-12-31",
     "evening": {
       "mm": 0.0,
       "prob": 6,
@@ -17,7 +17,7 @@
     },
     "morning": {
       "mm": 0.0,
-      "prob": 8,
+      "prob": 2,
       "wet": false
     },
     "sent": false

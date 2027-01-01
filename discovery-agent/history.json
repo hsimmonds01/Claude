@@ -8369,6 +8369,383 @@
           "link_status": "verified"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "LEGO 'Building Worlds' Exhibition at the Design Museum",
+          "category": "event",
+          "summary": "LEGO is bringing 90 years of design history to London's Design Museum for a major new exhibition exploring how the iconic brick shaped modern culture and architecture.",
+          "url": "https://hypebeast.com/2026/12/the-lego-exhibition-building-worlds-design-museum-london-info",
+          "date_info": "Opening soon in London",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "BURTON and UPPERVOID Après-Ski Collab",
+          "category": "drop",
+          "summary": "Snowboard heavyweight Burton has teamed up with Uppervoid for a sharp new limited-edition après-ski technical apparel collection.",
+          "url": "https://hypebeast.com/2026/12/burton-uppervoid-apres-ski-collection-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "CAN's London Terraced Home Redesign",
+          "category": "product",
+          "summary": "Architecture studio CAN has radically reimagined a London terraced house using a striking mix of Brazilian modernism and industrial metalwork.",
+          "url": "https://www.designboom.com/architecture/can-london-terraced-home-brazilian-modernism-industrial-metalwork-house-tropicalia/",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "model": "gemini-3.5-flash-lite",
+      "items": [
+        {
+          "title": "Palace x Oakley Snowboarding Collection",
+          "category": "drop",
+          "summary": "Palace is teaming up with Oakley for a technical outerwear and accessories winter drop just in time for the post-Christmas freeze.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMWdvVVVjaXAzcTNqaFhNei1vRy1FbmN3SmRielE5aElxel9PbmdkZGljZy1qaDJHZUFyd0ZHcVpVS0RUd2g0c09OcE8zMzlGdXhydzJ6VEEwN3NCckNPMGxQMVN2R1F6czloNUx1WGRYeVdiRkVwN0ZkZ1RRZW1qMUlJc1N6d3ZD?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Drops December 26",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "AGNI ‘Kill Bill’ and ‘Perfect Blue’ VHS-Style Incense",
+          "category": "drop",
+          "summary": "Clever pop culture crossover packaging: AGNI is releasing cinematic incense packs styled inside iconic VHS tape boxes, launching out of Shibuya Parco.",
+          "url": "https://hypebeast.com/2026/12/agni-kill-bill-perfect-blue-movie-incense-shibuya-parco-pop-up",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "LEGO Ideas Winamp 2.0 Build",
+          "category": "product",
+          "summary": "An absurdly nostalgic, beautifully detailed 1,856-brick recreation of the legendary Winamp 2.0 audio player interface hitting the LEGO Ideas platform.",
+          "url": "https://hypebeast.com/2026/12/a-1856-piece-lego-winamp-2-0-build-hits-lego-ideas",
+          "date_info": "Crowdsourcing phase open now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Ressence Type 10 Monochromatic Oil Chamber Watch",
+          "category": "product",
+          "summary": "An avant-garde timepiece design featuring a watch mechanism completely sealed and floating inside a monochromatic oil chamber.",
+          "url": "https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/",
+          "date_info": "Just unveiled",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "model": "gemini-flash-latest",
+      "items": [
+        {
+          "title": "IMAX Tickets Live: 'The Further Mis-Adventures of Cliff Booth'",
+          "category": "film",
+          "summary": "Tarantino's beloved stuntman returns to the big screen, with IMAX tickets officially opened and a fresh poster reveal. A must-book for premium large-format cinema fans before prime seats vanish.",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNM2hacWpxNUtaX1hYd3FsTzdxOWE3TmxUZXZVWEpDeUI2dE5KNk5sNXA0TE5LWERHVkFEZDVqZXlmVWd0a3lQcEhCa2tNQ2RmQ1RjLVNlWUVEdnY5T3VXZl9xZEpSVnpuU2w4VjhKTUVvMmNyMHdNTDMybnZCRDEyaDk4MTBTTTRhaXMw0gGQAUFVX3lxTE00TUlhOUh0c2hSWXBCTVdqWjZENzk5bFlsa0NlT01RWkw1LVgwdEZhQ2pncmQ3WDBZcHU5UmNIRFUzUHlnZURiSjRFNldzZ25GOHFJRTNMcFNJNDlrd0I2NHowXzlGcWlyeFoyUHRNUkc1YzNHZC1aeUZQUlBSSnBKcFFMOG5sd0hHNHZMb3pjdw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Nariaki Obukuro x SSZ x BEAMS T Triple Collab",
+          "category": "drop",
+          "summary": "London-based musician and producer Nariaki Obukuro links up with BEAMS' skate-and-surf division SSZ and BEAMS T for an exclusive capsule fusing streetwear staples with sound-system culture.",
+          "url": "https://hypebeast.com/2026/12/obukuro-nariaki-ssz-beams-t-collabo-release-info",
+          "date_info": "Releasing this week",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Lee Reissues Ultra-Rare 1942 'COWBOY S101' Archive Denim",
+          "category": "drop",
+          "summary": "A meticulous, stitch-for-stitch reproduction of Lee's wartime 1942 WWII-era S101 denim jacket and jeans, capturing historic transition details that vintage collectors obsess over.",
+          "url": "https://hypebeast.com/2026/12/lee-1942-cowboy-s101-reissue-denim-jacket-jeans-rekease-info",
+          "date_info": "Releasing late December 2026",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Brooks Brothers x EASTLOGUE Military-Ivy Capsule",
+          "category": "drop",
+          "summary": "Cult Korean outerwear label EASTLOGUE reinterprets classic Brooks Brothers tailoring through a sharp tactical-military lens, complete with heavy utilitarian hardware and modular layering.",
+          "url": "https://hypebeast.com/2026/12/brooks-brothers-eastlogue",
+          "date_info": "Available now online",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Miyoshi Rug x Pokémon 30th Anniversary Hand-Tufted Rugs",
+          "category": "product",
+          "summary": "Tokushima's premier heritage tufting studio Miyoshi Rug crafted massive, collector-grade Pikachu and Snorlax floor tapestries to celebrate 30 years of Pokémon.",
+          "url": "https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/",
+          "date_info": "Limited edition pre-orders live now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Stüssy x Black Wanamaker Leather Boots",
+          "category": "drop",
+          "summary": "Stüssy has teamed up on a serious winter boot built from rugged black Wanamaker leather that packs major street cred without being a trainer. A solid cold-weather cop.",
+          "url": "https://www.highsnobiety.com/p/stussy-black-wanama-leather-boots/",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Eve Smart Thermostat for Apple Home",
+          "category": "product",
+          "summary": "Eve's new smart thermostat is dropping soon with zero subscription fees and native Apple integration, making it a genuinely clever home tech addition worth looking into.",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZ2tnMzY5aDhTOURxYTE5MGZsU09lYW1RNDNValZLcWphcFdGMnFEMF9XNXJMYVphWTRCZmkxb0ZKdXBrc1cyZW1jOERqRWx0TTlWbXppd2hUbTJOYTJUUVpzMlRxaC1rT0Z1MUY3WkUtb0ZfTTk3QV9kcUwweF91d3FIR0g4c0l1cjd0X2NrcDU1QVI1M3phbVNtTllYV1J3ZGphZm90MWVEX3RVcnJWMExMb3d5bWRfTUtzbHpyR1I0U2ZwZXpVUkhpT3BuTFB6Um56NEZXRFNmLVdGT0haV3o3VE92QQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Arriving soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Casio WS-1900H Digital Watch Drop",
+          "category": "product",
+          "summary": "Casio just launched the WS-1900H featuring a diver-inspired digital aesthetic, a bulletproof 10-year battery life, and an extremely affordable price point for everyday utility.",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZi1MN1lYUXh5QndrWHNhb3lmMW1qV2FHYXJZa2pYeHphT2FvMzNxSk85VmVQalNXTldCWWR5UmdxdG5FMWstMzhEd3dPMGw1VVltc1JMWWpsc09jRHNJVWxQSzBBX3RzNC15a1d2c0xYV1ZCSDUweDRUSEVLemlkTTY3T2szUFdhOUl1bkJyOFYyeUtjajlz?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Diljit Dosanjh at Wembley Stadium",
+          "category": "event",
+          "summary": "Massive live concert tickets are officially on sale for Diljit Dosanjh at Wembley Stadium, making it a top-tier London music event to lock down early.",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNb3BjYjNHaE1qSUNlNy1HWnNpWEhCbzlmRE5sajVxNC1UQXNkU3E2WDFrMHREQVUxSnJVanNxZ1QtYXgwQk50aEI4cFFUcDlwS0xXTUxSZ1NWNW5HbzhyMlRoMGg4OVp2NC14VExHdUtCT3laZHhoTUYzbGpGTTh2ZzlHdF9XSEpLcFo1aGFOOXZYTk9SRmVOV29MZw?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Tickets on sale now",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Kith & Columbia 40 Years of the Bugaboo Jacket",
+          "category": "drop",
+          "summary": "Kith and Columbia mark four decades of the iconic Bugaboo jacket with a heavyweight collaborative release, hitting that exact sweet spot for heritage outdoor design collabs.",
+          "url": "https://hypebeast.com/2026/12/kith-columbia-sportswear-celebrate-40-years-bugaboo-jacket-collaboration-release-info",
+          "date_info": "December release",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "LEGO Art Van Gogh 'Almond Blossom' Triptych",
+          "category": "product",
+          "summary": "A massive, beautifully intricate 2,903-piece LEGO Art brick triptych reimagining Van Gogh's classic 'Almond Blossom'—a genuinely stunning design object for the home.",
+          "url": "https://hypebeast.com/2026/12/lego-van-gogh-almond-blossom-2903-piece-triptych-set-release-info",
+          "date_info": "Available now",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "model": "gemini-flash-lite-latest",
+      "items": []
+    },
+    {
+      "date": "2026-12-27",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Vertical Aluminum Turntable by Ruka Studio",
+          "category": "product",
+          "summary": "Ruka Studio's new vertical aluminum turntable transforms spinning records into kinetic wall art, marrying clever hi-fi design with striking minimalist aesthetics.",
+          "url": "https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Game Boy Cartridge Rhythm Game by Nanu Anyway",
+          "category": "product",
+          "summary": "A brilliant Kickstarter project that turns your own personal songs into a playable retro rhythm game using an actual Nintendo Game Boy cartridge.",
+          "url": "https://hypebeast.com/2026/12/nanu-anyway-nintendo-game-boy-music-cartridge-rhythm-game-kickstarter",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Nothing Phone (4c) Launch",
+          "category": "product",
+          "summary": "Nothing has officially teased its upcoming budget Phone (4c) ahead of its launch today, making it a great pick for checking out genuinely clever and affordable tech.",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQVDZBTVRmSzVUZmZZaHNmRXdyLXNHSUIwNHl6ei1VTkNIYWJQdkMzMHJWTFFJWDItSHVlNUdpekgxcTJ4X2FiNjVoMDNCSmM5eEVxZVR2c0ZIN0lyYjU5SXNQYklEMk1pSk5MUnhNdW5Yb1dYNGF4SnE0QnljYl9EVlZpT0lzUlNqRFN1dGZ2VGtXUHpnZDFhc1VZWHdyTi1NWVpxTG5uQ2k5eWN0VVJjTEF0RXBXVXhrWE9tWENUWTRiNmo5a0U1bUg4ZnZ4eXlmMXNkSFJKRzQ3cGtGSnc?oc=5&hl=en-US&gl=US&ceid=US:en",
+          "date_info": "Launching 28 December",
+          "urgency": "act-fast",
+          "link_status": "verified"
+        },
+        {
+          "title": "Ruka Studio Vertical Aluminum Turntable",
+          "category": "product",
+          "summary": "A striking kinetic design object that transforms spinning vinyl records into vertical, wall-mounted art. A brilliant intersection of clever design and audiophile gear.",
+          "url": "https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/",
+          "date_info": "",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Hackney Brewery to Transform into Lowlu Sauna",
+          "category": "event",
+          "summary": "An old East London brewery in Hackney is set to be transformed into a railway-arch sauna, offering a cool new local spot to check out.",
+          "url": "https://www.timeout.com/london/news/lowlu-sauna-hackney-five-points-brewery-railway-arches-122926",
+          "date_info": "Announced December 29",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Tiffany & Co. 'Time for Speed' Diamond-Set Desk Clock",
+          "category": "product",
+          "summary": "A remarkably engineered toy-car-style desk clock completely iced out with diamonds by Tiffany & Co.—pure high-design novelty.",
+          "url": "https://hypebeast.com/2026/12/tiffany-cotime-for-speed-rare-diamond-set-desk-clock-auction-info",
+          "date_info": "Auction info live",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "model": "gemini-3.5-flash-lite",
+      "items": [
+        {
+          "title": "E5 Bakehouse Opening Reopening Timeline",
+          "category": "other",
+          "summary": "East London's beloved London Fields bakery E5 Bakehouse has officially set its sights on an early 2027 reopening, perfect for sorting your local artisan bread and pastry fix near SE London.",
+          "url": "https://www.timeout.com/london/news/e5-bakehouse-bakery-london-fields-reopening-early-2027-123026",
+          "date_info": "Early 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "Lowlu Sauna at Hackney's Five Points Brewery Arches",
+          "category": "event",
+          "summary": "An old east London railway arch brewery is getting transformed into a proper Scandinavian-style sauna setup called Lowlu Sauna, ideal for shaking off the winter chill.",
+          "url": "https://www.timeout.com/london/news/lowlu-sauna-hackney-five-points-brewery-railway-arches-122926",
+          "date_info": "Opening soon",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "West End Theatre Closures: Final Weeks",
+          "category": "event",
+          "summary": "Seven major West End shows—including My Neighbour Totoro and Beetlejuice—are entering their final weeks before closing for good in January.",
+          "url": "https://www.timeout.com/london/news/seven-west-end-theatre-shows-closing-january-totoro-beetlejuice-titanique-123026",
+          "date_info": "Closing January 2027",
+          "urgency": "this-week",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "Gregory x BEAMS 50th Anniversary 'Day Pack 1977'",
+          "category": "drop",
+          "summary": "Gregory and BEAMS have teamed up to reissue their quilted Day Pack 1977 for a milestone dual anniversary drop, perfect if you appreciate heritage outdoor gear with a clean design edge.",
+          "url": "https://hypebeast.com/2026/12/gregory-x-beams-reissue-day-pack-1977-collab-release-info",
+          "date_info": "Out now / upcoming winter release",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "V.A. x ACRONYM x ALIVEFORM Modular 'J121VA-KI' Jacket",
+          "category": "drop",
+          "summary": "A heavyweight technical outerwear collaboration bringing together ACRONYM, V.A., and ALIVEFORM for a modular jacket with serious futuristic design credentials.",
+          "url": "https://hypebeast.com/2026/12/va-acronym-aliveform-j121va-ki-jacket-collab-release-info",
+          "date_info": "Dropping this winter season",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "Xbox Gilded Lunar New Year Controller",
+          "category": "product",
+          "summary": "Microsoft closes out its Breaker series with a striking gilded Lunar New Year controller that stands out from standard peripheral refreshes.",
+          "url": "https://hypebeast.com/2026/12/xbox-controller-lunar-new-year-edition-release-info",
+          "date_info": "Releasing ahead of Lunar New Year",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "model": "gemini-flash-lite-latest",
+      "items": [
+        {
+          "title": "ANCELLM and WISM's Aging Flight Jacket",
+          "category": "drop",
+          "summary": "Japanese label ANCELLM has teamed up with WISM for a heavily distressed, faded flight jacket drop in beige and black that nails that worn-in utility aesthetic.",
+          "url": "https://hypebeast.com/2026/12/ancellm-wism-aging-flight-jacket-collaboration-release-info",
+          "date_info": "Available now",
+          "urgency": "this-week",
+          "link_status": "verified"
+        },
+        {
+          "title": "East London Bakery E5 Bakehouse Reopening",
+          "category": "event",
+          "summary": "A massive staple for East London foodies, the beloved E5 Bakehouse in London Fields is gearing up to officially reopen its doors early this year.",
+          "url": "https://www.timeout.com/london/news/e5-bakehouse-bakery-london-fields-reopening-early-2027-123026",
+          "date_info": "Reopening early 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "A24 Acquires Historic Los Feliz Theatre",
+          "category": "film",
+          "summary": "Indie powerhouse A24 has bought the historic Los Feliz Theatre in Los Angeles, signaling more cool physical cinema and repertory programming spaces to watch from the studio.",
+          "url": "https://hypebeast.com/2026/12/a24-buys-los-feliz-theatre-los-angeles-american-cinematheque",
+          "date_info": "",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        },
+        {
+          "title": "London Transport and Tube Network Upgrades for 2027",
+          "category": "event",
+          "summary": "Worth scanning before your next cross-town journey: TfL has outlined major service changes, new transport links, and network upgrades rolling out across London this year.",
+          "url": "https://www.timeout.com/london/news/london-transport-tfl-2027-new-upgrades-services-changes-123026",
+          "date_info": "Active through 2027",
+          "urgency": "heads-up",
+          "link_status": "verified"
+        }
+      ]
     }
   ]
 }
