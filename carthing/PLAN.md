@@ -33,7 +33,7 @@ employer allows; revisit later.
 | **The device fetches its own data** (TfL, Open-Meteo, ESPN) | So it runs standalone. The kiosk browser runs with web security off for our local page only. The PC hub's `/proxy` exists only for the browser preview |
 | **PC hub** (`hub/hub.py`, Python stdlib) for Claude | Claude Code hooks can only talk to something on the PC. The buddy screen polls the hub over the USB network link |
 | **Private settings in `config.local.js`** (git-ignored) | Public repo. Home dock, station and phone MAC say where the user lives |
-| The buddy art is **pre-rendered into PNG sprite sheets** (`app/buddy/`) | Drawing a frame live in `studio.js` costs 20-45 ms on a fast PC and the Car Thing is much weaker. Sheets (16 frames each, 267x2560) turn every tick into one image copy, need no art code on the device, and are about 1 MB in total. Cost: re-run `tools/render-buddy.js` after any art change. At most 3 sheets stay decoded (about 2.7 MB each) to respect the ~512 MB RAM |
+| The buddy art is **pre-rendered into PNG sprite sheets** (`app/buddy/`) | Drawing a frame live in `studio.js` costs 20-45 ms on a fast PC and the Car Thing is much weaker. Sheets (16 frames each, 267x2560) turn every tick into one image copy, need no art code on the device, and are about 1.6 MB in total. Cost: re-run `tools/render-buddy.js` after any art change. At most 3 sheets stay decoded (about 2.7 MB each) to respect the ~512 MB RAM |
 | Same app, two **profiles** (`home`, `desk`) | One codebase. Each device just has a different `config.local.js` |
 | iPhone Bluetooth first, **Pi Zero 2 W fallback** | The user's preference: free, no new hardware. The Pi is the proven route if Bluetooth is flaky |
 

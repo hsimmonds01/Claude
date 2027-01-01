@@ -182,6 +182,65 @@
     mock: () => CT.mockData.chelsea(),
   });
 
+  // ---- Chelsea: goal detection + live-aware refresh ---------------------------
+
+  // True only when it is the SAME match in both snapshots and Chelsea's own
+  // score went up. First load (no prev), opponent goals and VAR score drops
+  // are all false. Scores arrive as strings or null.
+  CT.chelseaScored = function (prevLive, nextLive, teamId) {
+    if (!prevLive || !nextLive) return false;
+    const id = String(teamId !== undefined && teamId !== null ? teamId : (cfg.chelsea && cfg.chelsea.espnTeamId));
+    const same = (a, b) => a && b && String(a.id) === String(b.id);
+    const t = (d) => new Date(d).getTime();
+    if (!(t(prevLive.date) === t(nextLive.date)) || isNaN(t(nextLive.date))) return false;
+    if (!same(prevLive.home, nextLive.home) || !same(prevLive.away, nextLive.away)) return false;
+    const side = String(nextLive.home.id) === id ? "home" : String(nextLive.away.id) === id ? "away" : null;
+    if (!side) return false;
+    const num = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
+    const before = num(prevLive[side].score), after = num(nextLive[side].score);
+    return Number.isFinite(before) && Number.isFinite(after) && after > before;
+  };
+
+  const GOAL_MS = 8000;
+  CT.goalUntil = 0; // real Date.now() value; screens show GOAL! until then
+  (function hookGoals() {
+    const src = CT.sources.chelsea;
+    let prevLive = null;
+    src.on((s) => {
+      const live = (s.value && s.value.live) || null;
+      let scored = false;
+      try { scored = CT.chelseaScored(prevLive, live, cfg.chelsea && cfg.chelsea.espnTeamId); } catch (e) { /* never break data */ }
+      prevLive = live;
+      if (!scored) return;
+      CT.goalUntil = Date.now() + GOAL_MS;
+      try { CT.fx && CT.fx.play("streamers", GOAL_MS); } catch (e) { /* art is optional */ }
+      CT.refreshScene && CT.refreshScene(); // defined in main.js, which loads later
+    });
+
+    // Refresh every chelseaLive seconds while a match is live, otherwise the
+    // normal rate. A self-rescheduling timeout (not setInterval) so the rate
+    // can change; `gen` makes a stop()/start() during a fetch harmless.
+    let gen = 0;
+    const secs = () => {
+      const r = cfg.refresh || {};
+      const live = src.value && src.value.live;
+      if (CT.mock && CT.mockData.chelseaDelay) { const d = CT.mockData.chelseaDelay(); if (d) return d; }
+      return live ? (r.chelseaLive || 30) : (r.chelsea || 120);
+    };
+    function cycle(my) {
+      Promise.resolve(src.refresh()).then(() => {
+        if (my !== gen || !src.timer) return;
+        src.timer = setTimeout(() => cycle(my), Math.max(1, secs()) * 1000);
+      });
+    }
+    src.start = function () {
+      if (src.timer) return;
+      src.timer = setTimeout(() => {}, 0); // placeholder so "running" is true during the first fetch
+      cycle(++gen);
+    };
+    src.stop = function () { gen++; clearTimeout(src.timer); src.timer = null; };
+  })();
+
   // ----------------------------------------------------------------- claude
   // From the PC hub (hub/hub.py), which hears from Claude Code hooks.
 

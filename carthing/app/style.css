@@ -157,4 +157,13 @@ body { font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans
 .keys-row { display: flex; justify-content: space-between; background: var(--card); padding: 4px 10px; border-radius: 6px; }
 .keys-row.unmapped b { color: var(--bad); }
 
+/* ---- easter eggs ---- */
+.egg-note { position: absolute; left: 0; top: 304px; width: 360px; font-size: 22px; font-weight: 700; line-height: 30px; color: var(--warn); }
+.egg-note:empty { display: none; }
+
 @keyframes pulse { 50% { opacity: .45; } }
+
+/* ---- effects ---- */
+.fx { position: absolute; left: 0; top: 0; width: 801px; height: 480px; z-index: 1; image-rendering: crisp-edges; image-rendering: pixelated; pointer-events: none; }
+.fixture .label.goal { color: var(--blue); font-weight: 900; font-size: 38px; letter-spacing: .04em; height: 21px; line-height: 21px; overflow: visible; white-space: nowrap; text-shadow: 0 0 12px rgba(76, 141, 255, .55), 2px 2px 0 #0c0e13; animation: goalpop .5s ease-out; transform-origin: 0 50%; margin-bottom: 6px; }
+@keyframes goalpop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.12) } 100% { transform: scale(1); opacity: 1 } }

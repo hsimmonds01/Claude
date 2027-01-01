@@ -8,6 +8,9 @@ window.CT_LOCAL = {
   // "home" for the dashboard device, "desk" for the Claude buddy.
   // profile: "desk",
 
+  // Your birthday as "MM-DD" (e.g. "03-14"): party hats and confetti that day.
+  // birthday: "MM-DD",
+
   // Your home-end bike dock (TfL id + a short label). Find the id on
   // https://api.tfl.gov.uk/BikePoint?query=<street name>
   // homeDock: { id: "BikePoints_XXX", label: "Home" },

@@ -62,6 +62,11 @@ window.CT_CONFIG = {
   // device only copies pictures. enabled:false = plain data screens, no art.
   buddy: { enabled: true, frameMs: 130 },
 
+  // Small surprises (party hats, Santa, boops, quips). enabled:false = none.
+  // `birthday: "MM-DD"` goes in config.local.js, not here (public file).
+  fun: { enabled: true },
+  birthday: null,
+
   // Turn the screen dim at night (24h clock, London time).
   night: { from: "23:00", to: "06:30", dim: 0.25 },
 

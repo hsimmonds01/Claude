@@ -49,12 +49,17 @@
   // "calm" = the same scene without the live-event props (umbrella and rain, scarf, headphones, raised arms).
   // Set once per frame() call so the small helpers below need no extra argument.
   let CALM = false;
+  // "extra" = a small variation on a scene: goal (Chelsea scored), santa / party (hats), boop (nose booped), peek (one eye open at night).
+  // Set once per frame() call like CALM; "" means the normal scene, so existing sheets are unchanged.
+  let EXTRA = "";
+  const HATS = new Set(["santa", "party"]);
   const FOX = { fur: "#f07d35", deep: "#c9551f", pale: "#fff2df", paw: "#33283b", nose: "#1b1620", accent: "#f07d35" };
   const CUP = { body: "#2aa198", deep: "#1c746e", rim: WHITE, hand: WHITE, shoe: "#f2c14b", mouth: "#0c0e13", accent: "#2aa198" };
   const bob = (t, a = 1) => Math.round(Math.sin((t / 16) * Math.PI * 2) * a), beat = (t) => (t % 4 < 2 ? 0 : 1);
 
   // two big eyes that nearly touch; everything the buddy feels is in here
-  function eyes(L, y, gap, scene, t, lid, happy) {
+  function eyes(L, y, gap, scene, t, lid, happy, peek) {
+    if (peek) return peekEyes(L, y, gap, t, lid);
     const shut = scene === "sleep" || (t === 9 && scene !== "needs");
     if (shut || happy) {
       for (const s of [-1, 1]) L.line(shut ? `M${s * gap - 7} ${y + 1}q7 6 14 0` : `M${s * gap - 7} ${y + 4}q7 -11 14 0`, lid, 3);
@@ -65,6 +70,15 @@
       const x = s * gap;
       L.oval(x, y, 10, 13, WHITE).oval(x + look[0], y + look[1], 4.6, scene === "needs" ? 6 : 5.6, "#101218").box(x + look[0] - 3, y + look[1] - 4, 3, 3, WHITE);
     }
+  }
+  // night peek: left eye shut, right eye half open and looking straight at the viewer; a short slow blink at the end of the loop
+  function peekEyes(L, y, gap, t, lid) {
+    L.line(`M${-gap - 7} ${y + 1}q7 6 14 0`, lid, 3);
+    const x = gap;
+    if (t === 13 || t === 14) return L.line(`M${x - 7} ${y + 1}q7 6 14 0`, lid, 3);
+    const gl = t < 3 ? -3 : 0, sq = t === 12 || t === 15 ? 5 : 0;
+    L.oval(x, y, 10, 13, WHITE).oval(x + gl, y + 3, 4.6, 5.6, "#101218").box(x + gl - 3, y - 1, 3, 3, WHITE);
+    L.box(x - 11, y - 14, 22, 10 + sq, FOX.fur).line(`M${x - 9.5} ${y - 4 + sq}h19`, lid, 2.5);
   }
   const armsFor = (scene) => ({ needs: "sign", done: "up", match: CALM ? "desk" : "up" }[scene] || "desk");
 
@@ -84,11 +98,12 @@
     L.path("M0 6C10 6 14 14 24 10C32 7 40 5 50 7L42 9L45 16C34 24 16 30 0 30C-16 30 -34 24 -45 16L-42 9L-50 7C-40 5 -32 7 -24 10C-14 14 -10 6 0 6Z", c.pale);
     L.edge(WHITE);
     L.path("M24 -23L32 -37L34 -17Z", c.deep, { both: 1 });
-    const happy = scene === "done";
-    eyes(L, -3, 11.5, scene, t, "#1b1620", happy);
+    const big = scene === "done", happy = big || EXTRA === "goal" || EXTRA === "boop";
+    eyes(L, -3, 11.5, scene, t, "#1b1620", happy, EXTRA === "peek");
     L.path("M-5 13h10q0 6 -5 6t-5 -6z", c.nose);
     const m = "#1b1620";
-    if (scene === "needs") L.oval(0, 24, 2.5, 2.5, m); else if (happy || (scene === "match" && !CALM)) L.path("M-5 21h10q-1 6 -5 6t-5 -6z", m); else L.line("M0 18v3M-4 21q4 4 8 0", m, 2);
+    if (scene === "needs") L.oval(0, 24, 2.5, 2.5, m); else if (big || EXTRA === "goal" || (scene === "match" && !CALM)) L.path("M-5 21h10q-1 6 -5 6t-5 -6z", m); else L.line("M0 18v3M-4 21q4 4 8 0", m, 2);
+    if (EXTRA === "boop") for (const q of [-1, 1]) L.oval(q * 28, 11, 6, 3.5, "#f59fae", { inside: 1 });
     if (scene === "match" && !CALM) scarf(L, 32, 23);
     S.add(L);
     return { fill: c.fur, hand: c.paw, sho: [20, 40], top: -24, side: 41, headY: -4, accent: c.accent };
@@ -104,18 +119,20 @@
     L.oval(0, -30, 28, 5, "#5d3420");
     L.oval(-6, -30, 14, 2, "#a8693f");
     L.path("M25 -20h7v42q0 16 -16 16h-6q15 -2 15 -18z", c.deep, { inside: 1 });
-    const happy = scene === "done" || scene === "break";
+    const happy = scene === "done" || scene === "break" || EXTRA === "goal" || EXTRA === "boop";
     eyes(L, -4, 11.5, scene, t, "#0c0e13", happy);
-    if (scene === "needs") L.oval(0, 20, 3, 3.5, c.mouth); else if (happy || (scene === "match" && !CALM)) L.path("M-6 16h12q-1 8 -6 8t-6 -8z", c.mouth); else L.line("M-4 18q4 4 8 0", c.mouth, 2);
+    if (scene === "needs") L.oval(0, 20, 3, 3.5, c.mouth); else if (scene === "done" || scene === "break" || EXTRA === "goal" || (scene === "match" && !CALM)) L.path("M-6 16h12q-1 8 -6 8t-6 -8z", c.mouth); else L.line("M-4 18q4 4 8 0", c.mouth, 2);
+    if (EXTRA === "boop") for (const q of [-1, 1]) L.oval(q * 22, 9, 6, 3.5, "#f59fae");
     if (scene === "match" && !CALM) scarf(L, 29, 33);
     S.add(L);
     // steam carries the mood
     const st = new Layer(x, y, s), up = (t % 8);
     if (scene === "needs") for (const q of [-1, 1]) st.oval(q * (24 + up * 1.5), -44 - up, 3 + up / 3, 3 + up / 4, WHITE);
-    else if (scene === "done") st.path("M0 -40C-14 -50 -8 -60 0 -54C8 -60 14 -50 0 -40Z", "#ff7d92");
+    else if (scene === "done" || EXTRA === "boop") st.path("M0 -40C-14 -50 -8 -60 0 -54C8 -60 14 -50 0 -40Z", "#ff7d92");
+    else if (EXTRA === "goal") st.path("M0 -40C-14 -50 -8 -60 0 -54C8 -60 14 -50 0 -40Z", "#5d8ee8");
     else if (!["sleep", "music", "commute", "break"].includes(scene)) for (const q of [-9, 5]) st.line(`M${q} -42q${3 + bob(t)} -4 0 -8t0 -8`, "#cfd6de", 2.4);
     S.add(st);
-    return { fill: c.body, hand: c.hand, sho: [32, 12], top: -36, side: 33, headY: -4, accent: c.accent };
+    return { mug: true, fill: c.body, hand: c.hand, sho: [32, 12], top: -36, side: 33, headY: -4, accent: c.accent };
   }
   function scarf(L, y, w) { L.box(-w, y - 4, w * 2, 9, "#2a5cc7", 3); for (let i = -w + 7; i < w - 4; i += 13) L.box(i, y - 4, 5, 9, WHITE); L.box(-w + 4, y + 4, 9, 18, "#2a5cc7").box(-w + 4, y + 14, 9, 4, WHITE); }
 
@@ -169,7 +186,7 @@
       const sg = new Layer(x, y, s); sg.line(`M${62 + w} 14V-30`, "#a87449", 4, { cap: "butt" }).box(46 + w, -58, 32, 34, WHITE, 3).box(59 + w, -52, 6, 14, "#c42b45").box(59 + w, -35, 6, 6, "#c42b45"); S.add(sg);
       arm(1, sx + 28, sy + 8, 62 + w, 12); hand(62 + w, 10); rest(-1);
     } else if (pose === "up") {
-      const w = bob(t * 2, 2), r = scene === "match" ? 52 : 62; for (const q of [-1, 1]) { arm(q, q * (r - 4), sy + 6, q * r, -14 + w * q); hand(q * r, -18 + w * q); }
+      const g = EXTRA === "goal", w = bob(t * 2, g ? 3 : 2), r = scene === "match" ? 52 : 62, hy = g ? -34 : -14; for (const q of [-1, 1]) { arm(q, q * (r - 4), sy + 6, q * r, hy + w * q); hand(q * r, hy - 4 + w * q); }
     } else if (CALM && (scene === "commute" || scene === "match")) {
       rest(-1); rest(1);
     } else if (scene === "commute") {
@@ -191,18 +208,34 @@
     if (scene === "break" && a.kind === "fox") { const m = new Layer(x, y, s); const mc = a.solo ? "#2aa198" : "#e9edf2"; m.line("M-52 16C-62 14 -62 28 -52 27", mc, 4).box(-53, 10, 19, 21, mc, 3).box(-53, 10, 19, 4, "#5d3420").edge(BG, 1); for (const q of [-48, -40]) m.line(`M${q} 4q${2 + bob(t)} -3 0 -6t0 -6`, "#cfd6de", 1.6); S.add(m); const h = new Layer(x, y, s); h.oval(-37, 25, 6, 5, a.hand).edge(WHITE, n); S.add(h); }
     if (scene === "focus") { const p = new Layer(x, y, s), i = t % 8; p.line(`M${11 + i} ${dy - 4}L${20 + i} ${dy - 18}`, "#f2c14b", 3); S.add(p); }
   }
+  // Hats are drawn on a layer whose origin/scale map the fox-head design onto either head: (px, py) is where the
+  // crown centre lands in the buddy's own coordinates, sc shrinks it for the mug. Flat, two tones, dark edge.
+  function hat(S, x, y, s, a, kind) {
+    const mug = !!a.mug, sc = mug ? .8 : 1, px = mug ? -4 : 0, py = mug ? -35 : -25;
+    const L = new Layer(x + s * px, y + s * (py + 25 * sc), s * sc);
+    if (kind === "santa") {
+      L.path("M-15 -28C-16 -48 2 -60 20 -53Q32 -47 31 -33L17 -28Z", "#d93a3a");
+      L.path("M12 -62H40V-24H17C14 -36 12 -44 4 -50Z", "#a82a2a", { inside: 1 });
+      L.box(-18, -31, 36, 9, WHITE, 4).oval(30, -31, 5.5, 5.5, WHITE);
+    } else {
+      const teal = mug ? "#f07d35" : "#2aa198", band = mug ? "#c9551f" : "#1c746e";
+      L.path("M-13 -25L3 -59L14 -25Z", teal).line("M-14 -35L10 -43M-10 -45L7 -50", "#f2c14b", 3, { inside: 1 }).box(-14, -29, 29, 7, band, 2).oval(3, -60, 4.5, 4.5, "#f2c14b");
+    }
+    S.add(L.edge(BG, mug ? 1 : 1));
+  }
   function headgear(S, x, y, s, a, scene, t) {
     const L = new Layer(x, y, s), w = a.side, h = a.top;
+    if (HATS.has(EXTRA)) hat(S, x, y, s, a, EXTRA);
     if (scene === "music" && !CALM) { L.line(`M${-w} ${a.headY}C${-w} ${h - 16} ${w} ${h - 16} ${w} ${a.headY}`, "#e9edf2", 4).box(-w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4).box(w - 5, a.headY - 8, 10, 20, a.accent === "#f07d35" ? "#2aa198" : "#f2c14b", 4); S.add(L.edge(BG, 1)); }
     if (scene === "sleep") { L.path(`M${-w + 12} ${h + 5}C-10 ${h - 26} 22 ${h - 20} ${w + 8} ${h + 8}L${w - 10} ${h + 5}Z`, "#5870c8").box(-w + 8, h + 1, w * 2 - 16, 7, WHITE, 3).oval(w + 8, h + 9, 4, 4, WHITE); S.add(L.edge(BG, 1)); }
   }
 
   const memo = new Map();
-  function frame({ who = "fox", scene = "work", t = 0, calm = false }) {
-    t = ((t % 16) + 16) % 16; const key = who + scene + t + (calm ? "c" : ""); if (memo.has(key)) return memo.get(key);
-    CALM = !!calm;
+  function frame({ who = "fox", scene = "work", t = 0, calm = false, extra = "" }) {
+    t = ((t % 16) + 16) % 16; const key = who + scene + t + (calm ? "c" : "") + (extra ? "|" + extra : ""); if (memo.has(key)) return memo.get(key);
+    CALM = !!calm; EXTRA = extra || "";
     const main = who === "coffee" ? "coffee" : "fox", split = SPLIT.has(scene), S = new Layer(), x = split ? 64 : main === "fox" ? 126 : 133;
-    const hop = scene === "done" ? -Math.abs(bob(t, 4)) : scene === "sleep" ? 3 : 0, accent = (main === "fox" ? FOX : CUP).accent;
+    const hop = scene === "done" ? -Math.abs(bob(t, 4)) : EXTRA === "goal" ? -Math.abs(bob(t * 2, 4)) : scene === "sleep" ? 3 : 0, accent = (main === "fox" ? FOX : CUP).accent;
     const s = 1, y = (main === "fox" ? DESK - 48 * s : DESK - 38 * s) + hop + (scene === "sleep" && main === "coffee" ? -3 : 0);
     room(S, scene, t, split, accent);
     let a; const desk = () => { const d = new Layer(); d.box(split ? 8 : 24, DESK, split ? 126 : 219, 6, "#c08a58").box(split ? 8 : 24, DESK, split ? 126 : 219, 2, "#dcaa76"); S.add(d); };
@@ -212,7 +245,7 @@
     hands(S, x, y, s, a, scene, t, 2);
     if (who === "both") {
       const buddy = !split || ["match", "music", "break", "hello"].includes(scene), mx = split ? x + 53 : 48, k = split ? .42 : .46;
-      if (buddy) { const my = DESK - 38 * k - (scene === "done" ? Math.abs(bob(t + 4, 4)) : 0), b = coffee(S, mx, my, k, scene, t); headgear(S, mx, my, k, b, scene, t); }
+      if (buddy) { const my = DESK - 38 * k - (scene === "done" ? Math.abs(bob(t + 4, 4)) : EXTRA === "goal" ? Math.abs(bob(t * 2 + 4, 4)) : 0), b = coffee(S, mx, my, k, scene, t); headgear(S, mx, my, k, b, scene, t); }
     }
     if (scene === "done") { const c = ["#f2c14b", "#ff7d92", "#2aa198", WHITE]; for (let i = 0; i < 18; i++) S.at(0, 0).box((i * 53 + 11) % W, (i * 31 + t * 6) % 96, 3, 3, c[i % 4]); }
     const img = new ImageData(new Uint8ClampedArray(S.p.buffer), W, H); memo.set(key, img); if (memo.size > 200) memo.delete(memo.keys().next().value);
@@ -224,6 +257,9 @@
       ["commute-rain", { scene: "commute" }], ["commute-dry", { scene: "commute", calm: true }],
       ["match-live", { scene: "match" }], ["match-calm", { scene: "match", calm: true }],
       ["music-on", { scene: "music" }], ["music-off", { scene: "music", calm: true }],
-      ["focus", { scene: "focus" }], ["break", { scene: "break" }], ["hello", { scene: "hello" }]],
+      ["focus", { scene: "focus" }], ["break", { scene: "break" }], ["hello", { scene: "hello" }],
+      ["match-goal", { scene: "match", extra: "goal" }], ["hello-santa", { scene: "hello", extra: "santa" }], ["idle-santa", { scene: "idle", extra: "santa" }],
+      ["hello-party", { scene: "hello", extra: "party" }], ["idle-party", { scene: "idle", extra: "party" }],
+      ["hello-boop", { scene: "hello", extra: "boop" }], ["idle-boop", { scene: "idle", extra: "boop" }], ["sleep-peek", { scene: "sleep", extra: "peek" }]],
     scenes: [["work", "Working"], ["needs", "Needs you"], ["done", "Finished"], ["commute", "Commute"], ["match", "Chelsea"], ["music", "Spotify"], ["focus", "Focus"], ["break", "Coffee break"], ["sleep", "Night"]] };
 })();

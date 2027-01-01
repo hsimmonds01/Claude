@@ -44,6 +44,23 @@ technical plug-in-day steps are in `device/BRINGUP.md`.
 
 (Previews use made-up data. More in `docs/screens/`.)
 
+## Fun extras
+
+- **Chelsea score:** blue and white streamers, a big GOAL! and a very happy fox.
+  Only for Chelsea's own goals. During a match the score is checked every 30s.
+- **Boop:** press the dial (or tap) on the clock, or on the Claude screen when
+  all is quiet. At night the fox just opens one eye.
+- **Hats:** Santa hats and snow 1-26 December; party hats from 6pm on New Year's
+  Eve, with fireworks at midnight. For your birthday, add `birthday: "MM-DD"` to
+  `config.local.js` (never uploaded).
+- **Also:** a hello to Friday at 5pm, a secret button code (1, 2, 3, 4 quickly),
+  and dry remarks when Claude is quiet.
+
+They never cover your information or interrupt "needs you". To switch the hats,
+boops, code and remarks off, put `fun: { enabled: false }` in `config.local.js`.
+
+![goal](docs/screens/chelsea-goal.png)
+
 ## Try it on your PC today (no Car Thing needed)
 
 1. Install **Python 3** from the Microsoft Store (search "Python 3.12" or newer).

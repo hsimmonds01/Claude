@@ -64,7 +64,9 @@
         top = lead ? lead.eff : "idle";
         setText(word, WORDS[top]);
         if (top === "idle") {
-          setText(project, CT.fmtTime(CT.now()));
+          // A short quip (changes hourly); the time is already in the top bar.
+          const quip = CT.eggs && CT.eggs.quipFor ? CT.eggs.quipFor(CT.now()) : null;
+          setText(project, quip || CT.fmtTime(CT.now()));
           setText(since, "");
           setText(more, "");
           setText(msg, "");

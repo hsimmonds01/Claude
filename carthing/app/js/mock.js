@@ -19,7 +19,17 @@
     return { time, precipitation, precipitation_probability, temperature_2m, weather_code };
   }
 
+  // ?goal=1 (with live=1): the match starts 1-1 and Chelsea score on the 2nd
+  // refresh, which is scheduled ~1.5 s after start so the real detection path
+  // can be previewed.
+  let chelseaCalls = 0;
+  const matchStart = new Date(Date.now() - 67 * 6e4);
+
   CT.mockData = {
+    chelseaDelay() {
+      const on = CT.params.get("goal") === "1" && CT.params.get("live") === "1";
+      return on && chelseaCalls === 1 ? 1.5 : null;
+    },
     weather() {
       const ymd = CT.london().ymd;
       const tomorrow = CT.london(new Date(CT.now().getTime() + 864e5)).ymd;
@@ -55,11 +65,13 @@
     chelsea() {
       const now = CT.now();
       const live = CT.params.get("live") === "1";
+      const goal = CT.params.get("goal") === "1";
+      const chelseaScore = goal && chelseaCalls++ === 0 ? "1" : "2";
       const t = (id, name, abbr, side, score) => ({ id, name, abbr, side, score });
       // ?names=long: the longest realistic team name, to test layout
       const far = CT.params.get("names") === "long" ? "Wolverhampton Wanderers" : null;
       return {
-        live: live ? { date: now, comp: "PL", state: "in", clock: "67'", home: t("363", "Chelsea", "CHE", "home", "2"), away: t("1", far || "Visitors FC", "VIS", "away", "1") } : null,
+        live: live ? { date: goal ? matchStart : now, comp: "PL", state: "in", clock: "67'", home: t("363", "Chelsea", "CHE", "home", chelseaScore), away: t("1", far || "Visitors FC", "VIS", "away", "1") } : null,
         last: { date: new Date(now - 4 * 864e5), comp: "PL", state: "post", clock: "FT", home: t("2", far || "Rivals", "RIV", "home", "0"), away: t("363", "Chelsea", "CHE", "away", "3") },
         next: { date: new Date(now.getTime() + 3 * 864e5 + 3 * 36e5), comp: "PL", state: "pre", clock: "", home: t("363", "Chelsea", "CHE", "home", null), away: t("3", far || "Someone United", "SOM", "away", null) },
       };

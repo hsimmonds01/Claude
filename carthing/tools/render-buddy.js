@@ -33,7 +33,7 @@ const FRAMES = 16;
       sheet.width = Studio.W; sheet.height = Studio.H * FRAMES;
       const one = document.createElement("canvas");
       for (let t = 0; t < FRAMES; t++) {
-        Studio.draw(one, { who: "both", scene: opts.scene, calm: !!opts.calm, t });
+        Studio.draw(one, { who: "both", scene: opts.scene, calm: !!opts.calm, extra: opts.extra || "", t });
         sheet.getContext("2d").drawImage(one, 0, Studio.H * t);
       }
       return sheet.toDataURL("image/png");

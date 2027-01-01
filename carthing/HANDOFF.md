@@ -17,7 +17,7 @@
 
 **Done (on a PC, in Chrome):** the buddy is built into every screen.
 - `avatar-lab/studio.js` has a `calm` option plus `idle` and `hello` scenes;
-  `Studio.sheets` lists the 14 sheets. `tools/render-buddy.js` writes them to
+  `Studio.sheets` lists the 22 sheets. `tools/render-buddy.js` writes them to
   `app/buddy/`.
 - `app/js/buddy.js` (`CT.buddy`) plays them on one canvas behind the screens.
   Each screen has `scene()`; `main.js` applies it. Umbrella rule is
@@ -62,3 +62,9 @@ sessions (phase 3) are not started. The hooks snippet in
 - Original art only: do not copy itsrillo's character, layout or assets.
 - Work on branch `claude/hopeful-sagan-xv2er2`. No pull request unless asked.
 - The user is not a developer: plain language, numbered steps.
+
+## Fun extras (29 Dec 2026)
+- `app/js/fx.js`: effects drawn over the fox, under the text (streamers, confetti,
+  snow, hearts, fireworks). `app/js/eggs.js`: when they happen, hats, boops, quips.
+- Goal detection is `CT.chelseaScored` in `sources.js`. Tested with made-up matches
+  only: it has not yet been seen working on a real goal.

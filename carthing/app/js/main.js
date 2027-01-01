@@ -60,6 +60,7 @@
   }
   CT.show = show;
   CT.current = () => current;
+  CT.refreshScene = () => applyScene();
 
   // ---- buddy scene ---------------------------------------------------------
   // Each screen instance may have scene() returning null (no buddy), a scene
@@ -70,7 +71,10 @@
     const b = built[current];
     let sc = b && b.inst.scene ? b.inst.scene() : null;
     if (typeof sc === "string") sc = { name: sc };
-    const name = (sc && sc.name) || null;
+    let name = (sc && sc.name) || null;
+    // Fun extras may swap the picture (Santa hat, a boop) but never the data.
+    // They return the same name when they have nothing to add.
+    if (name && CT.eggs) name = CT.eggs.dress(name, current) || name;
     app.dataset.scene = name || "";
     CT.buddy && CT.buddy.show(name, { frozen: !!(sc && sc.frozen) });
   }
@@ -86,6 +90,7 @@
       return;
     }
     lastInput = Date.now();
+    if (CT.eggs) CT.eggs.onAction(action, current); // watches only; never swallows input
     const b = built[current];
     if (b && b.inst.action && b.inst.action(action, raw)) { applyScene(); return; } // screen used it
     if (action === "next") step(1);
@@ -150,7 +155,9 @@
   function tick() {
     const now = CT.now();
     CT.setText(clockEl, CT.fmtTime(now));
-    dimmer.style.opacity = CT.isNight(now) ? String(1 - cfg.night.dim) : "0";
+    // The midnight fireworks (30 s, once a year) are worth full brightness.
+    const show = CT.fx && CT.fx.playing() === "fireworks";
+    dimmer.style.opacity = CT.isNight(now) && !show ? String(1 - cfg.night.dim) : "0";
 
     // Data status dot: red if any running source has failed, amber if stale.
     const running = Object.values(CT.sources).filter((s) => s.timer);
@@ -161,6 +168,7 @@
 
     const b = built[current];
     b && b.inst.tick && b.inst.tick(now);
+    if (CT.eggs) CT.eggs.tick(now, current);
     applyScene();
   }
 

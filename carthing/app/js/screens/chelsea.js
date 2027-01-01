@@ -12,6 +12,9 @@
   // ellipsis as the safety net.
   const teamEl = (name) => h("div", { class: "team ell" + (name.length > 16 ? " long" : "") }, name);
 
+  // A goal was just scored (set by sources.js; real clock, lasts ~8 s).
+  const goalOn = () => (CT.goalUntil || 0) > Date.now();
+
   CT.defineScreen({
     id: "chelsea",
     title: "Chelsea",
@@ -21,15 +24,19 @@
       const strip = h("div", { class: "strip" });
       root.append(col, strip);
 
+      let shownGoal = false;
       function render() {
         const c = CT.sources.chelsea.value;
         const err = CT.sources.chelsea.error;
         strip.replaceChildren();
+        shownGoal = goalOn();
         if (!c) return col.replaceChildren(h("div", { class: "muted", style: { fontSize: "20px", marginTop: "120px" } }, err ? "Couldn't load fixtures" : "Loading…"));
         const m = c.live || c.last;
         if (m) {
           col.replaceChildren(h("div", { class: "fixture" + (c.live ? "" : " calm") },
-            c.live
+            c.live && shownGoal
+              ? h("div", { class: "label goal" }, "GOAL!")
+              : c.live
               ? h("div", { class: "label live ell" }, h("span", { class: "live-dot" }), ` LIVE · ${m.comp} · ${m.clock}`)
               : h("div", { class: "label ell" }, `Last result · ${CT.fmtDay(m.date)} · ${m.comp}`),
             teamEl(m.home.name),
@@ -52,8 +59,11 @@
 
       return {
         render,
+        // The 1s tick brings the normal label back when the GOAL! time is up.
+        tick: () => { if (goalOn() !== shownGoal) render(); },
         scene: () => {
           const c = CT.sources.chelsea.value;
+          if (c && c.live && goalOn()) return "match-goal";
           return c && c.live ? "match-live" : "match-calm";
         },
       };

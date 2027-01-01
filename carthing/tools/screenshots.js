@@ -17,10 +17,10 @@ const EDGE = process.env.EDGE_OUT || path.join(os.tmpdir(), "carthing-edge");
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(EDGE, { recursive: true });
 
-const MORNING = "now=2026-12-21T08:10:00";       // a Monday in commute hours
-const EVENING = "now=2026-12-21T17:20:00";
-const NOON = "now=2026-12-21T12:00:00";          // no auto-focus rules apply
-const NIGHT = "now=2026-12-21T23:30:00";
+const MORNING = "now=2026-11-23T08:10:00";       // a Monday in commute hours
+const EVENING = "now=2026-11-23T17:20:00";
+const NOON = "now=2026-11-23T12:00:00";          // no auto-focus rules apply
+const NIGHT = "now=2026-11-23T23:30:00";
 
 // [file name, query, expected buddy scene (null = hidden), keys to press, edge-only?]
 const FOCUS = "&focusSeconds=1&breakSeconds=1";
@@ -28,10 +28,14 @@ const shots = [
   ["commute", `screen=commute&${MORNING}`, "commute-rain"],
   ["commute-dry", `screen=commute&${MORNING}&rain=0`, "commute-dry"],
   ["commute-evening", `screen=commute&${EVENING}`, "commute-rain"],
-  ["clock", "screen=clock&now=2026-12-21T19:42:00", "hello"],
+  ["clock", "screen=clock&now=2026-11-23T19:42:00", "hello"],
   ["clock-night", `screen=clock&${NIGHT}`, "sleep"],
   ["chelsea", "screen=chelsea", "match-calm"],
   ["chelsea-live", "screen=chelsea&live=1", "match-live"],
+  ["chelsea-goal", `screen=chelsea&live=1&goal=1&${NOON}`, "match-goal", [3600]],
+  ["fun-boop", "screen=clock&now=2026-11-10T12:00:00", "hello-boop", [600, "Enter", 700]],
+  ["fun-santa", "screen=clock&now=2026-12-20T12:00:00", "hello-santa", [1500]],
+  ["fun-new-year", "screen=clock&now=2027-01-01T00:01:00", "idle-party", [4500]],
   ["spotify", "screen=spotify", "music-on"],
   ["spotify-paused", "screen=spotify&playing=0", "music-off"],
   ["focus", "screen=focus", "focus"],
@@ -95,7 +99,9 @@ function layoutProblems() {
     if (expectedAborts && /Failed to load resource|ERR_FAILED/.test(m.text())) return;
     errors.push("console: " + m.text());
   });
-  const url = (qs) => `${BASE}/app/index.html?mock=1&proxy=1&${qs}`;
+  // Always an ordinary date unless a test sets one: on a real 1 January or in
+  // December the fox wears a hat, and these checks would fail for no reason.
+  const url = (qs) => `${BASE}/app/index.html?mock=1&proxy=1&${qs}${qs.includes("now=") ? "" : "&" + NOON}`;
   const cur = () => page.evaluate(() => window.CT.current());
   const scene = () => page.evaluate(() => window.CT.buddy.current());
   const check = (cond, msg) => { if (!cond) errors.push(msg); };
@@ -121,6 +127,33 @@ function layoutProblems() {
     console.log("ok", name);
   }
 
+  // ---- goals and fun extras ---------------------------------------------------
+  await page.goto(url("screen=clock&now=2026-11-10T12:00:00"));
+  await page.waitForTimeout(400);
+  const fun = await page.evaluate(() => {
+    const bad = [], CT = window.CT;
+    const ok = (c, m) => { if (!c) bad.push(m); };
+    const m = (h, a, date = 1, away = "9") => ({ date: new Date(date), home: { id: "363", score: h }, away: { id: away, score: a } });
+    const flip = (x) => ({ date: x.date, home: x.away, away: x.home });
+    const goal = (p, n) => CT.chelseaScored(p, n, "363");
+    ok(goal(m("0", "0"), m("1", "0")), "home goal");
+    ok(goal(flip(m("0", "0")), flip(m("1", "0"))), "away goal");
+    ok(!goal(m("0", "0"), m("0", "1")), "opponent goal must not celebrate");
+    ok(!goal(m("2", "0"), m("1", "0")), "VAR drop must not celebrate");
+    ok(!goal(null, m("1", "0")), "first load must not celebrate");
+    ok(!goal(m("0", "0"), m("1", "0", 2)), "different match must not celebrate");
+    ok(!goal(m(null, null), m("1", "0")), "missing score must not celebrate");
+    const hat = (d) => CT.eggs.costumeFor(new Date(d));
+    ok(hat("2026-11-30T12:00Z") === null && hat("2026-12-01T12:00Z") === "santa", "santa starts 1 Dec");
+    ok(hat("2026-12-26T12:00Z") === "santa" && hat("2026-12-27T12:00Z") === null, "santa ends 26 Dec");
+    ok(hat("2026-12-31T17:59Z") === null && hat("2026-12-31T18:00Z") === "party", "party from 18:00 on 31 Dec");
+    ok(hat("2027-01-01T23:59Z") === "party" && hat("2027-01-02T00:00Z") === null, "party ends with 1 Jan");
+    ok(CT.eggs.parseBirthday("02-30") === null && CT.eggs.parseBirthday("09-10"), "birthday validation");
+    for (const s of ["needs", "work", "done"]) ok(CT.eggs.dress(s, "claude") === s, "eggs must not dress " + s);
+    return bad;
+  });
+  fun.forEach((x) => errors.push("fun: " + x));
+
   // ---- dial, presets, focus editing ---------------------------------------------
   await page.goto(url("screen=clock&" + NOON));
   await page.waitForTimeout(200);
@@ -145,14 +178,14 @@ function layoutProblems() {
     const hourly = (wet, prob = 80, mm = 1) => {
       const time = [], precipitation = [], precipitation_probability = [];
       for (let h = 0; h < 24; h++) {
-        time.push(`2026-12-21T${String(h).padStart(2, "0")}:00`);
+        time.push(`2026-11-23T${String(h).padStart(2, "0")}:00`);
         const on = wet.includes(h);
         precipitation.push(on ? mm : 0);
         precipitation_probability.push(on ? prob : 5);
       }
       return { time, precipitation, precipitation_probability };
     };
-    const at = (hhmm) => new Date(`2026-12-21T${hhmm}:00`);
+    const at = (hhmm) => new Date(`2026-11-23T${hhmm}:00`);
     const am = hourly([7, 8]), pm = hourly([17, 18]), maybe = hourly([17, 18], 30, 0);
     const u = CT.umbrellaDue;
     return {

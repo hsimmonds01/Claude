@@ -33,8 +33,9 @@
       const now = h("div", { class: "clock-wx" });
       const meta = h("div", { class: "clock-meta" });
       const strip = h("div", { class: "hours" });
+      const note = h("div", { class: "egg-note ell" }); // "Friday!", "Happy birthday!" ...
       const day = h("div", {},
-        h("div", { class: "col" }, h("div", { class: "ell" }, time, secs), date, now, meta),
+        h("div", { class: "col" }, h("div", { class: "ell" }, time, secs), date, now, meta, note),
         h("div", { class: "strip" }, strip));
 
       // ---- night layout (under the desk, like the Claude screen) ----
@@ -42,7 +43,10 @@
       const nTime = h("div", { class: "word" });
       const nWhen = h("div", { class: "k" });
       const nRain = h("div", { class: "v" });
-      const night = h("div", {}, h("div", { class: "bl" }, nWeekday, nTime), h("div", { class: "br" }, nWhen, nRain));
+      const nNote = h("span", { class: "msg" });
+      const night = h("div", {}, h("div", { class: "bl" }, nWeekday, nTime), h("div", { class: "br" }, nWhen, nRain),
+        h("div", { class: "line" }, nNote));
+      const eggNote = (d) => (CT.eggs && CT.eggs.clockNote ? CT.eggs.clockNote(d) : "");
       root.append(day, night);
 
       let isNight = null;
@@ -92,6 +96,7 @@
         setText(nWhen, t.hour >= 12 ? "Tomorrow" : "Today");
         const r = rainSummary(CT.sources.weather.value, coming);
         setText(nRain, r || "");
+        setText(nNote, eggNote(d));
       }
 
       function paintClock(d) {
@@ -99,6 +104,7 @@
         setText(time, CT.fmtTime(d));
         setText(secs, String(CT.london(d).second).padStart(2, "0"));
         setText(date, CT.fmtDay(d, { weekday: "long", month: "long" }));
+        setText(note, eggNote(d));
       }
 
       function render() {
