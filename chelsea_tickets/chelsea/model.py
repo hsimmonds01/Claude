@@ -185,8 +185,8 @@ def parse_label_date(label: str) -> date | None:
 def parse_opening_time(text: str, now: datetime, year_hint: int | None = None) -> datetime | None:
     """A details-text datetime like "Monday 23 November 12:00pm", in London time.
 
-    Chelsea omits the year, so it comes from the text, else `year_hint`, else the
-    current year -- rolled forward one year if that would put it long in the past.
+    Chelsea omits the year, so it comes from the text, else `year_hint`, else
+    whichever year puts the date closest to `now`.
     """
     match = _DETAILS_DATETIME_RE.search(text or "")
     if not match:
@@ -197,13 +197,22 @@ def parse_opening_time(text: str, now: datetime, year_hint: int | None = None) -
         return None
     hour_24 = int(hour) % 12 + (12 if meridiem.lower() == "p" else 0)
     explicit = int(year) if year else year_hint
-    try:
-        result = datetime(explicit or now.year, month, int(day), hour_24, int(minute or 0), tzinfo=LONDON)
-        if explicit is None and (now - result).days > 180:
-            result = result.replace(year=result.year + 1)
-    except ValueError:
+    years = [explicit] if explicit else [now.year - 1, now.year, now.year + 1]
+    candidates = []
+    for candidate_year in years:
+        try:
+            candidates.append(
+                datetime(candidate_year, month, int(day), hour_24, int(minute or 0), tzinfo=LONDON)
+            )
+        except ValueError:  # e.g. 29 Feb in a non-leap year
+            continue
+    if not candidates:
         return None
-    return result
+    # No year given: take the year that puts the date *closest to now*. Guessing
+    # "this calendar year" flipped on 1 Jan, so a stale "Friday 21 August" read as
+    # next August's opening (and a December date seen in January as next
+    # December's) -- a future window that did not exist.
+    return min(candidates, key=lambda when: abs(when - now))
 
 
 def _is_ballot_title(title: str) -> bool:
