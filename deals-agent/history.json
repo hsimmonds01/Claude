@@ -2352,5 +2352,334 @@
     "model_used": "gemini-flash-lite-latest",
     "sent": [],
     "capped_out": []
+  },
+  {
+    "timestamp": "2027-01-02T01:12:46.650809+00:00",
+    "shadow_mode": true,
+    "items_fetched": 60,
+    "candidates": 33,
+    "considered": [
+      {
+        "title": "BadRhino 100% Leather Brown Belt (Waist 32-38)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/badrhino-100-leather-brown-belt-waist-32-38-5079737?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=badrhino-100-leather-brown-belt-waist-32-38-5079737",
+        "heat": 111,
+        "velocity": 669.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Habitat Matte Nibble Bowl - Mustard colour",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/habitat-matte-nibble-bowl-mustard-colour-5078419?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=habitat-matte-nibble-bowl-mustard-colour-5078419",
+        "heat": 103,
+        "velocity": 399.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "WD 16TB Elements External Hard Drive, Desktop HDD storage, USB 3.0 compatible, Fast Transfer rates",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/wd-16tb-elements-external-hard-drive-desktop-hdd-storage-usb-30-compatible-fast-transfer-rates-5079722?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=wd-16tb-elements-external-hard-drive-desktop-hdd-storage-usb-30-compatible-fast-transfer-rates-5079722",
+        "heat": 128,
+        "velocity": 328.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Cadbury Chocolate Tree Bauble Decorations Bag (72g) with More Card - Online Exclusive",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/cadbury-chocolate-tree-bauble-decorations-bag-72g-with-more-card-online-exclusive-5078149?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=cadbury-chocolate-tree-bauble-decorations-bag-72g-with-more-card-online-exclusive-5078149",
+        "heat": 110,
+        "velocity": 167.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "HP Honey BBQ Sauce 465g - Discount at Checkout (S&S £1.87)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/hp-honey-bbq-sauce-465g-discount-at-checkout-ss-ps187-5079652?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=hp-honey-bbq-sauce-465g-discount-at-checkout-ss-ps187-5079652",
+        "heat": 115,
+        "velocity": 154.6,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pyle Amplifier Hifi - Bluetooth AV Receiver, for Echo Studio/Home/Theater",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pyle-amplifier-hifi-bluetooth-av-receiver-for-echo-studiohometheater-hi-fi-mini-amplifiers-5079355?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pyle-amplifier-hifi-bluetooth-av-receiver-for-echo-studiohometheater-hi-fi-mini-amplifiers-5079355",
+        "heat": 126,
+        "velocity": 129.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "soundcore by Anker P20i True Wireless Earbuds 10mm Drivers with Big Bass IPX5 AI - W/code - Sold By Anker Official Shop",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/brand-new-soundcore-by-anker-p20i-true-wireless-earbuds-10mm-drivers-with-big-bass-ipx5-ai-wcode-sold-by-anker-official-shop-5078982?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=brand-new-soundcore-by-anker-p20i-true-wireless-earbuds-10mm-drivers-with-big-bass-ipx5-ai-wcode-sold-by-anker-official-shop-5078982",
+        "heat": 136,
+        "velocity": 135.1,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "Barbarian 4k + Blu-ray",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/barbarian-4k-blu-ray-5079314?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=barbarian-4k-blu-ray-5079314",
+        "heat": 129,
+        "velocity": 123.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Salad Trio 99p, Baby Potatoes 69p, Cucumber 59p, Pears 35p, Avocado 69p, Tenderstem 89p (Lidl Plus Price)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lidl-northern-ireland-salad-trio-99p-baby-potatoes-69p-cucumber-59p-pears-35p-avocado-69p-tenderstem-89p-5075188?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lidl-northern-ireland-salad-trio-99p-baby-potatoes-69p-cucumber-59p-pears-35p-avocado-69p-tenderstem-89p-5075188",
+        "heat": 235,
+        "velocity": 224.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Willow Spread - 200g",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/willow-200g-in-store-5-day-special-2-to-6-january-at-farmfoods-5079337?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=willow-200g-in-store-5-day-special-2-to-6-january-at-farmfoods-5079337",
+        "heat": 206,
+        "velocity": 197.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pringles Star Wars Mystery Flavour Light Side / Dark Side 165g – with Clubcard",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pringles-star-wars-mystery-flavour-light-side-dark-side-165g-with-clubcard-5079551?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pringles-star-wars-mystery-flavour-light-side-dark-side-165g-with-clubcard-5079551",
+        "heat": 218,
+        "velocity": 208.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Jordan Trunner Flow Men's shoes Metallic Gold - Free Delivery for Members",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/jordan-trunner-flow-mens-shoes-metallic-gold-5079702?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=jordan-trunner-flow-mens-shoes-metallic-gold-5079702",
+        "heat": 140,
+        "velocity": 119.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Harbour Housewares Glass Containers with Airtight Lids - 10 Pack in 2 Sizes 1040ml & 370ml - Sold by Rinkit Ltd / FBA",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/harbour-housewares-glass-containers-with-airtight-lids-10-pack-in-2-sizes-1040ml-370ml-sold-by-rinkit-ltd-fba-5078399?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=harbour-housewares-glass-containers-with-airtight-lids-10-pack-in-2-sizes-1040ml-370ml-sold-by-rinkit-ltd-fba-5078399",
+        "heat": 118,
+        "velocity": 98.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Swan Windsor 1.7L Rapid Boil Kettle, Pink 3kW rapid boil, 360° base, water window, boil-dry protection, SK14611PNK",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/swan-windsor-17l-rapid-boil-kettle-pink-3kw-rapid-boil-360-base-water-window-boil-dry-protection-sk14611pnk-5079760?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=swan-windsor-17l-rapid-boil-kettle-pink-3kw-rapid-boil-360-base-water-window-boil-dry-protection-sk14611pnk-5079760",
+        "heat": 189,
+        "velocity": 150.4,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Samsung HW-QS700F/XU QS700F Q-Series 3.1.2ch Soundbar with Subwoofer (2025) with code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/samsung-hw-qs700fxu-qs700f-q-series-312ch-soundbar-with-subwoofer-2025-5079204?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=samsung-hw-qs700fxu-qs700f-q-series-312ch-soundbar-with-subwoofer-2025-5079204",
+        "heat": 112,
+        "velocity": 88.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pampers Premium Protection New Baby Size 1, 50 Nappies",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pampers-premium-protection-new-baby-size-1-50-nappies-5077326?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pampers-premium-protection-new-baby-size-1-50-nappies-5077326",
+        "heat": 113,
+        "velocity": 83.9,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Dairylea Lunchers Ham n Cheese 65g / Dairylea Lunchers Chicken 'N' Cheese 60g (Also 4 For 3) - Clubcard Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/dairylea-lunchers-ham-n-cheese-chicken-n-cheese-only-ps1-but-also-4-for-3-tesco-club-card-price-5079665?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=dairylea-lunchers-ham-n-cheese-chicken-n-cheese-only-ps1-but-also-4-for-3-tesco-club-card-price-5079665",
+        "heat": 122,
+        "velocity": 85.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "VIOFO A119 V3 2K Dashcam - Parking Mode G-Sensor Rota Lens 2560 *1600P DVR Super Night Vision - W/code - Sold by eAuto Global Store",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/viofo-a119-v3-2k-dashcam-parking-mode-g-sensor-rota-lens-2560-1600p-dvr-super-night-vision-by-eauto-global-store-5079503?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=viofo-a119-v3-2k-dashcam-parking-mode-g-sensor-rota-lens-2560-1600p-dvr-super-night-vision-by-eauto-global-store-5079503",
+        "heat": 132,
+        "velocity": 91.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Apple Watch Ultra 3 (2025) GPS + Cellular 49mm Titanium Black Blue Ocean Band - Excellent Refurbished @ ReFind Tech",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/apple-watch-ultra-3-2025-gps-cellular-49mm-titanium-black-blue-ocean-band-excellent-refurbished-ps36949-at-back-market-5079738?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=apple-watch-ultra-3-2025-gps-cellular-49mm-titanium-black-blue-ocean-band-excellent-refurbished-ps36949-at-back-market-5079738",
+        "heat": 166,
+        "velocity": 114.0,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Divinity: Original Sin 2 - Definitive Edition (PC) - DRM-Free",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/divinity-original-sin-2-definitive-edition-pc-drm-free-5079675?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=divinity-original-sin-2-definitive-edition-pc-drm-free-5079675",
+        "heat": 111,
+        "velocity": 73.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Amazon Basics 9-Piece Bi-Metal HSS Hole Saw Kit for Cutting Plasterboard, Plastic and Metal, with Mandrel, Pilot Drill",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/amazon-basics-9-piece-bi-metal-hss-hole-saw-kit-for-cutting-plasterboard-plastic-and-metal-with-mandrel-pilot-drill-5079646?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=amazon-basics-9-piece-bi-metal-hss-hole-saw-kit-for-cutting-plasterboard-plastic-and-metal-with-mandrel-pilot-drill-5079646",
+        "heat": 132,
+        "velocity": 86.3,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Pro Fitness Cast Iron 8kg Kettlebell - Black (free C&C)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/pro-fitness-cast-iron-8kg-kettlebell-5078435?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=pro-fitness-cast-iron-8kg-kettlebell-5078435",
+        "heat": 119,
+        "velocity": 66.1,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "SockWaddles Diabetic Socks, 6 Pairs, 97% cotton. White (all sizes) or Grey (9/11 or 12/15) - Sold by Canbao Store / FBA",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/sockwaddles-diabetic-socks-for-men-women-6-pairs-97-cotton-white-all-sizes-or-grey-911-or-1215-sb-canbao-storefba-5078385?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=sockwaddles-diabetic-socks-for-men-women-6-pairs-97-cotton-white-all-sizes-or-grey-911-or-1215-sb-canbao-storefba-5078385",
+        "heat": 110,
+        "velocity": 59.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Walkers Oven Baked Crisps Tomato & Basil Snacks 150g (£1.35 / £1.27 max S&S)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/walkers-oven-baked-crisps-tomato-basil-snacks-150g-5078814?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=walkers-oven-baked-crisps-tomato-basil-snacks-150g-5078814",
+        "heat": 118,
+        "velocity": 63.5,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "GRIFEMA Kitchen Sink Taps Mixer, Stainless Steel Brushed Single Lever Tap",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/grifema-kitchen-sink-taps-mixer-stainless-steel-brushed-single-lever-tap-5079430?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=grifema-kitchen-sink-taps-mixer-stainless-steel-brushed-single-lever-tap-5079430",
+        "heat": 128,
+        "velocity": 65.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Samsung HW-Q990H/XU 11.1.4ch Q-Series Soundbar with Subwoofer & Rear Speaker - Titan Black",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/samsung-hw-q990hxu-1114ch-q-series-soundbar-with-subwoofer-rear-speaker-titan-black-5079157?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=samsung-hw-q990hxu-1114ch-q-series-soundbar-with-subwoofer-rear-speaker-titan-black-5079157",
+        "heat": 118,
+        "velocity": 57.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "The Elder Scrolls IV: Oblivion GOTY Deluxe Edition (PC) - DRM-Free",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/the-elder-scrolls-iv-oblivion-goty-deluxe-edition-pc-drm-free-5079670?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=the-elder-scrolls-iv-oblivion-goty-deluxe-edition-pc-drm-free-5079670",
+        "heat": 157,
+        "velocity": 73.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Buffalo Springfield - Buffalo Springfield - CD Album",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/buffalo-springfield-buffalo-springfield-cd-album-5078542?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=buffalo-springfield-buffalo-springfield-cd-album-5078542",
+        "heat": 108,
+        "velocity": 50.2,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Now Up to 70% Off John Lewis Cook & Dine Clearance (Over 890 Lines, From £2.40) + Free Delivery Over £50",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/now-up-to-70-off-john-lewis-cook-dine-clearance-over-890-lines-from-ps240-free-delivery-over-ps50-5079610?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=now-up-to-70-off-john-lewis-cook-dine-clearance-over-890-lines-from-ps240-free-delivery-over-ps50-5079610",
+        "heat": 155,
+        "velocity": 68.7,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "New York Bakery Sliced Protein Boost NYC Bagels, 5 Bagels - Nectar Price",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/new-york-bakery-sliced-protein-boost-nyc-bagels-5079708?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=new-york-bakery-sliced-protein-boost-nyc-bagels-5079708",
+        "heat": 178,
+        "velocity": 71.8,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "LG 50NU800B6LC (2026) LED HDR NANO 4K Ultra HD Smart AI TV, 50 Inch, Black - 5 Year Warranty - Free Delivery With Code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/lg-50nu800b6lc-2026-led-hdr-nano-4k-ultra-hd-smart-ai-tv-50-inch-black-5-year-warranty-free-delivery-with-code-5079796?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=lg-50nu800b6lc-2026-led-hdr-nano-4k-ultra-hd-smart-ai-tv-50-inch-black-5-year-warranty-free-delivery-with-code-5079796",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": true
+      },
+      {
+        "title": "Capcom Arcade Stadium Bundle (Nintendo Switch Game)",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/capcom-arcade-stadium-bundle-nintendo-switch-game-5079793?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=capcom-arcade-stadium-bundle-nintendo-switch-game-5079793",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      },
+      {
+        "title": "Skechers Verdict Mens Leather Waterproof Boots with code",
+        "source": "hotukdeals",
+        "link": "https://www.hotukdeals.com/deals/skechers-verdict-mens-leather-waterproof-boots-with-code-5078425?utm_source=rss&utm_medium=rss&utm_campaign=all&utm_content=skechers-verdict-mens-leather-waterproof-boots-with-code-5078425",
+        "heat": null,
+        "velocity": null,
+        "code": null,
+        "picked": false
+      }
+    ],
+    "model_used": "gemini-flash-lite-latest",
+    "sent": [
+      {
+        "title": "LG 50NU800B6LC (2026) LED HDR NANO 4K Ultra HD Smart AI TV, 50 Inch, Black - 5 Year Warranty - Free Delivery With Code",
+        "source": "hotukdeals",
+        "category": "Electronics",
+        "merchant": "John Lewis &amp; Partners",
+        "price": "£256",
+        "code": null,
+        "reason": "An LG 50-inch 4K NanoCell TV with a 5-year warranty for £256 is an exceptionally rare price point, though the code is unverified.",
+        "pushed": false
+      },
+      {
+        "title": "soundcore by Anker P20i True Wireless Earbuds 10mm Drivers with Big Bass IPX5 AI - W/code - Sold By Anker Official Shop",
+        "source": "hotukdeals",
+        "category": "Electronics",
+        "merchant": "eBay",
+        "price": "£15.92",
+        "code": null,
+        "reason": "Anker P20i true wireless earbuds down to £15.92 is a solid drop on well-regarded budget audio gear, though the code is unverified.",
+        "pushed": false
+      }
+    ],
+    "capped_out": []
   }
 ]
